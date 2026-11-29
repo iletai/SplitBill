@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "app": "SplitBill",
+  "platform": "ios",
+  "designer": "expert-designer",
+  "direction": "Night Market (dark) / Paper Lantern (light)",
+  "opendesign": {
+    "projectId": "splitbill-1596",
+    "runId": "82d81bb4-7d1e-4341-b253-a27b452e66ed",
+    "runs": [
+      "d76c71a7-b9e7-4819-9e6a-8b2cc86319cf",
+      "b905c6e6-56fc-4f2f-9f7f-2f0d36e328ff",
+      "78856b50-7653-4777-94b0-180cba53c245",
+      "82d81bb4-7d1e-4341-b253-a27b452e66ed"
+    ],
+    "projectPath": "~/Library/Application Support/Open Design/namespaces/release-stable/data/projects/splitbill-1596",
+    "entry": "index-a.html",
+    "model": "claude-sonnet-5"
+  },
+  "coverage": {
+    "onboarding": ["P2", "P6"],
+    "groups": ["P1", "P2", "P3", "P4", "P5", "P6"],
+    "group-detail": ["P1", "P2", "P3", "P4", "P5", "P6"],
+    "group-edit": ["P2", "P4", "P6"],
+    "scan": ["P2", "P3", "P4", "P5", "P6"],
+    "review": ["P2", "P3", "P4", "P5", "P6"],
+    "assign": ["P1", "P2", "P3", "P5", "P6"],
+    "expense": ["P2", "P3", "P4", "P5", "P6"],
+    "balances": ["P1", "P2", "P3", "P4", "P5", "P6"],
+    "settle": ["P2", "P3", "P4", "P5", "P6"],
+    "invite": ["P2", "P6"],
+    "activity": ["P1", "P2", "P3", "P4", "P5", "P6"],
+    "person": ["P2", "P6"],
+    "paywall": ["P1", "P2", "P3", "P4", "P5", "P6"],
+    "settings": ["P1", "P2", "P3", "P4", "P5", "P6"],
+    "help": ["P2", "P5", "P6"],
+    "about": ["P2", "P5", "P6"],
+    "widgets": ["P2", "P6"],
+    "export": ["P2", "P3", "P4", "P5", "P6"]
+  },
+  "assets": [
+    "docs/brand/app-icon.svg",
+    "docs/design/assets/app-icon-dark.svg",
+    "docs/design/assets/onboarding-1-table.svg",
+    "docs/design/assets/onboarding-2-scan.svg",
+    "docs/design/assets/onboarding-3-qr.svg",
+    "docs/design/assets/empty-groups.svg",
+    "docs/design/assets/empty-expenses.svg",
+    "docs/design/assets/empty-activity.svg",
+    "docs/design/assets/settled-stamp.svg",
+    "docs/design/assets/paywall-hero.svg"
+  ],
+  "repo": {"designDir": "docs/design", "screensDir": "docs/design/screens"},
+  "unresolved": [
+    "Gate verdict fail (acceptance.json): HIG 18/24, aesthetic 9/12",
+    "Fix run d stopped on a rate limit (rate_limit_429) after repairing only run-c frames; remaining items are in ~/orca/.design-runs/splitbill-2026-11-30/fix-run.md (items 1-10, 13)",
+    "Sheets invite/group-edit: no dimmed parent, content under status bar",
+    "P5 frames are not at AX Dynamic Type sizes",
+    "Invented copy in P3/invite/widgets frames (see acceptance.json content)",
+    "Review screen not on the Lantern Receipt paper (signature)",
+    "Onboarding P6 derived mechanically, not designed by a run",
+    "Missing frames: person P1/P3/P4/P5, invite P3/P5, group-edit P3/P5, scan-reading/settle-paid/expense-detail P6",
+    "App icon PNG not rendered yet: run scripts/render_app_icon.py (reads docs/brand/app-icon.svg)",
+    "Icon Composer layers (background/foreground split) not produced; appearance brief in DESIGN.md",
+    "All copy is [copy: proposed]; paywall prices are mock displayPrice and must come from StoreKit",
+    "docs/brand/screenshots-manifest.json still holds SleepLoop copy"
+  ]
+}

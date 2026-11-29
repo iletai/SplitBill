@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="vi" class="">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>group-edit · P2 default (new)</title>
+<style>
+/* ─────────────────────────────────────────────────────────────────────────
+ * design-systems/ios-native/tokens.css
+ *
+ * Machine-readable form of DESIGN.md for native iPhone screens rendered as
+ * HTML. Every value is measured on an iPhone 17/18 Pro simulator (iOS 27.2)
+ * or taken from the iOS 27 semantic colour palette.
+ *
+ * Contract for agents:
+ *   1. Paste the whole `:root { … }` block into the first <style> of every
+ *      artifact. Never redefine a token inside a component.
+ *   2. Reference tokens via var(--name). Raw hex outside this block is a
+ *      defect unless it is a brand override declared in the artifact's own
+ *      `:root` with a comment naming the app.
+ *   3. The frame is 402 CSS px wide (iPhone 18 Pro). Small device = 390,
+ *      large = 440. Never hard-code a width in a component; the frame sets it.
+ *
+ * Light is the default. Dark is opt-in per screen via [data-appearance="dark"]
+ * so one page can show the light and dark perspective side by side, and also
+ * follows the OS preference when no attribute is set.
+ * ───────────────────────────────────────────────────────────────────────── */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── Surfaces ───────────────────────────────────────────────────────── */
+  --bg: #F2F2F7;                 /* systemGroupedBackground */
+  --bg-elevated: #FFFFFF;        /* systemBackground (full-bleed screens) */
+  --surface: #FFFFFF;            /* secondarySystemGroupedBackground: rows, cards */
+  --surface-warm: #FFFFFF;       /* alias kept for schema compatibility */
+  --fill-1: rgba(120, 120, 128, 0.20);  /* systemFill */
+  --fill-2: rgba(120, 120, 128, 0.16);  /* secondarySystemFill */
+  --fill-3: rgba(118, 118, 128, 0.12);  /* tertiarySystemFill */
+  --fill-4: rgba(116, 116, 128, 0.08);  /* quaternarySystemFill */
+
+  /* ── Text ───────────────────────────────────────────────────────────── */
+  --fg: #000000;                 /* label */
+  --fg-2: #6C6C70;               /* secondaryLabel, WCAG-safe down to 11pt */
+  --meta: #8A8A8E;               /* tertiaryLabel — never body copy */
+  --muted: #C7C7CC;              /* quaternaryLabel / disabled */
+  --fg-on-accent: #FFFFFF;
+
+  /* ── Separators and borders ─────────────────────────────────────────── */
+  --sep: #E3E3E8;                /* 0.5pt hairline between rows */
+  --border: #D1D1D6;             /* control outline */
+  --border-soft: #E5E5EA;
+  --field-stroke: #CCCCCC;
+  --chevron: #C4C4C7;
+
+  /* ── Accent (override per app; this is systemBlue) ──────────────────── */
+  --accent: #007AFF;
+  --accent-hover: #0071E3;
+  --accent-active: #0060DF;
+  --accent-on: #FFFFFF;
+  --accent-soft: rgba(0, 122, 255, 0.12);
+  --focus-ring: rgba(0, 122, 255, 0.45);
+  --danger: #FF3B30;
+  --success: #34C759;
+  --warn: #FF9500;
+
+  /* ── Type ramp (pt == CSS px at 1x) ─────────────────────────────────── */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+
+  --text-large-title: 34px;  --leading-large-title: 41px;  --tracking-large-title: 0.37px;
+  --text-title-1: 28px;      --leading-title-1: 34px;
+  --text-title-2: 22px;      --leading-title-2: 28px;
+  --text-title-3: 20px;      --leading-title-3: 25px;
+  --text-headline: 17px;     --leading-headline: 22px;
+  --text-body: 17px;         --leading-body: 22px;
+  --text-callout: 16px;      --leading-callout: 21px;
+  --text-subheadline: 15px;  --leading-subheadline: 20px;
+  --text-footnote: 13px;     --leading-footnote: 18px;
+  --text-caption-1: 12px;    --leading-caption-1: 16px;
+  --text-caption-2: 11px;    --leading-caption-2: 13px;
+  --leading-tight: 1.15;
+  --tracking-display: -0.41px;
+
+  /* ── Spacing (4pt grid) ─────────────────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ── Radii ──────────────────────────────────────────────────────────── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-card: 20px;           /* inset grouped list / sheet card */
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* ── Elevation ──────────────────────────────────────────────────────── */
+  --elev-flat: none;
+  --elev-raised: 0 2px 10px rgba(0, 0, 0, 0.10);
+  --elev-ring: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+
+  /* ── Liquid Glass (navigation layer only) ───────────────────────────── */
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.86);
+  --glass-rim: inset 0 0.5px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --glass-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
+  --glass-blur: blur(20px) saturate(180%);
+
+  /* ── Motion ─────────────────────────────────────────────────────────── */
+  --motion-fast: 120ms;
+  --motion-base: 250ms;
+  --motion-slow: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+  /* ── Layout ─────────────────────────────────────────────────────────── */
+  --container-max: 440px;
+  --container-gutter-phone: 16px;
+  --container-gutter-tablet: 20px;
+  --container-gutter-desktop: 24px;
+  --section-y-phone: 24px;
+  --section-y-tablet: 32px;
+  --section-y-desktop: 40px;
+
+  /* ── Device frame ───────────────────────────────────────────────────── */
+  --device-w: 402px;             /* iPhone 18 Pro */
+  --device-h: 874px;
+  --device-w-small: 390px;       /* iPhone 17e */
+  --device-h-small: 844px;
+  --device-w-max: 440px;         /* iPhone 18 Pro Max */
+  --device-h-max: 956px;
+  --device-radius: 55px;
+
+  /* ── System chrome (measured, do not invent) ────────────────────────── */
+  --chrome-status-h: 62px;
+  --chrome-status-h-notch: 47px;   /* iPhone 17e, 390 x 844 */
+  --chrome-time-x-notch: 41px;     /* text box left; measured ink starts 42.7 */
+  --chrome-trailing-notch: 27px;   /* icons end 27 px from the right edge */
+  --chrome-nav-h: 44px;
+  --chrome-home-inset: 34px;
+  --chrome-time-x: 57px;
+  --chrome-trailing: 40px;
+  --chrome-icon-gap: 8.5px;
+  --chrome-island-w: 126px;
+  --chrome-island-h: 37.33px;
+  --chrome-island-y: 11px;
+  --chrome-home-w: 134px;
+  --chrome-home-h: 5px;
+  --chrome-home-bottom: 8px;
+}
+
+/* ── Dark appearance ──────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-appearance="light"]) {
+    --bg: #000000;
+    --bg-elevated: #000000;
+    --surface: #1C1C1E;
+    --surface-warm: #1C1C1E;
+    --fill-1: rgba(120, 120, 128, 0.36);
+    --fill-2: rgba(120, 120, 128, 0.32);
+    --fill-3: rgba(118, 118, 128, 0.24);
+    --fill-4: rgba(118, 118, 128, 0.18);
+
+    --fg: #FFFFFF;
+    --fg-2: #AEAEB2;
+    --meta: #8E8E93;
+    --muted: #48484A;
+
+    --sep: #38383A;
+    --border: #48484A;
+    --border-soft: #2C2C2E;
+    --field-stroke: #48484A;
+    --chevron: #5A5A5E;
+
+    --accent: #0A84FF;
+    --accent-hover: #409CFF;
+    --accent-active: #0060DF;
+    --accent-on: #FFFFFF;
+    --accent-soft: rgba(10, 132, 255, 0.18);
+    --focus-ring: rgba(10, 132, 255, 0.55);
+    --danger: #FF453A;
+    --success: #30D158;
+    --warn: #FF9F0A;
+
+    --elev-raised: 0 2px 12px rgba(0, 0, 0, 0.45);
+    --elev-ring: inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+
+    --glass: rgba(44, 44, 46, 0.72);
+    --glass-strong: rgba(44, 44, 46, 0.88);
+    --glass-rim: inset 0 0.5px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+  }
+}
+
+[data-appearance="dark"] {
+  --bg: #000000;
+  --bg-elevated: #000000;
+  --surface: #1C1C1E;
+  --surface-warm: #1C1C1E;
+  --fill-1: rgba(120, 120, 128, 0.36);
+  --fill-2: rgba(120, 120, 128, 0.32);
+  --fill-3: rgba(118, 118, 128, 0.24);
+  --fill-4: rgba(118, 118, 128, 0.18);
+
+  --fg: #FFFFFF;
+  --fg-2: #AEAEB2;
+  --meta: #8E8E93;
+  --muted: #48484A;
+
+  --sep: #38383A;
+  --border: #48484A;
+  --border-soft: #2C2C2E;
+  --field-stroke: #48484A;
+  --chevron: #5A5A5E;
+
+  --accent: #0A84FF;
+  --accent-hover: #409CFF;
+  --accent-active: #0060DF;
+  --accent-on: #FFFFFF;
+  --accent-soft: rgba(10, 132, 255, 0.18);
+  --focus-ring: rgba(10, 132, 255, 0.55);
+  --danger: #FF453A;
+  --success: #30D158;
+  --warn: #FF9F0A;
+
+  --elev-raised: 0 2px 12px rgba(0, 0, 0, 0.45);
+  --elev-ring: inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+
+  --glass: rgba(44, 44, 46, 0.72);
+  --glass-strong: rgba(44, 44, 46, 0.88);
+  --glass-rim: inset 0 0.5px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+}
+
+/* Accessibility: system settings the artifact must respect. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --fg-2: #3A3A3C;
+    --sep: #8E8E93;
+    --border: #8E8E93;
+  }
+}
+
+[data-appearance="dark"] {
+  color-scheme: dark;
+}
+
+/* ===== STYLE LAYER (Night Market) — overrides colour/type tokens above. P6: <html class="dark" data-appearance="dark"> ===== */
+/* SplitBill "Night Market" style layer. Paste AFTER the ios-native geometry :root block.
+   Light = Paper Lantern (daytime rice paper), Dark = Night Market (indigo night). Contrast pairs in DESIGN.md. */
+:root {
+  /* canvas + surfaces */
+  --bg: #FFF6E9;              /* rice paper */
+  --bg-elevated: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-warm: #FFE7C2;    /* lantern-lit paper */
+  --fg: #2A1A12;              /* lacquer ink */
+  --fg-2: #6B5446;
+  --muted: #7A6457;
+  --meta: #7A6457;
+  --sep: rgba(42, 26, 18, 0.12);
+  --border: rgba(42, 26, 18, 0.14);
+  --border-soft: rgba(42, 26, 18, 0.08);
+  --fill-1: rgba(42, 26, 18, 0.06);
+  --fill-2: rgba(42, 26, 18, 0.10);
+
+  /* brand hues (roles) */
+  --amber: #FFB547;           /* lantern: focal fill, selection, hero numerals (dark) */
+  --amber-ink: #A34B06;       /* amber as text/icon on light canvas */
+  --chili: #B8301E;           /* you owe / destructive / VietQR frame (light) */
+  --jade: #0B7356;            /* owed to you / paid */
+  --sky: #2F7FD1;             /* support, person hue */
+  --plum: #7B4FD6;            /* support, person hue */
+  --night: #120E24;
+
+  --accent: var(--amber);
+  --accent-on: #2A1A12;       /* text on amber fill: 9.52:1 */
+  --accent-soft: rgba(255, 181, 71, 0.22);
+  --success: var(--jade);
+  --danger: var(--chili);
+  --warn: var(--amber-ink);
+  --owe: var(--chili);
+  --owed: var(--jade);
+
+  /* person identity hues (avatar ring + chip fill) */
+  --person-1: #FFB547; --person-2: #FF6B5E; --person-3: #3FD9A6;
+  --person-4: #6FB8FF; --person-5: #B98CFF; --person-6: #FF8FB8;
+  --person-ink: #2A1A12;      /* initials on any person hue (all >= 6:1) */
+
+  /* gradients + texture (canvas, hero, signature, artwork, one CTA only) */
+  --grad-lantern: linear-gradient(135deg, #FFC56B 0%, #FF8A3D 55%, #E8452F 100%);
+  --grad-canvas: radial-gradient(120% 60% at 50% -10%, #FFE2B0 0%, #FFF6E9 55%);
+  --grad-glow: radial-gradient(closest-side, rgba(255, 181, 71, 0.45), rgba(255, 181, 71, 0));
+  --grain-opacity: 0.05;
+  --receipt-paper: #FFFDF7;
+  --receipt-ink: #2A1A12;
+
+  /* type voice */
+  --font-display: "SF Pro Rounded", ui-rounded, -apple-system, system-ui, sans-serif;
+  --numerals: tabular-nums;
+}
+
+html.dark, html[data-appearance="dark"] {
+  --bg: #120E24;              /* indigo night */
+  --bg-elevated: #241C42;
+  --surface: #1C1636;
+  --surface-warm: #2E2350;
+  --fg: #FFF4E2;              /* warm lantern cream: 17.32:1 */
+  --fg-2: #C9BBD9;            /* 10.41:1 */
+  --muted: #8E80A8;           /* 5.21:1 */
+  --meta: #8E80A8;
+  --sep: rgba(255, 244, 226, 0.12);
+  --border: rgba(255, 244, 226, 0.14);
+  --border-soft: rgba(255, 244, 226, 0.08);
+  --fill-1: rgba(255, 244, 226, 0.06);
+  --fill-2: rgba(255, 244, 226, 0.10);
+
+  --amber-ink: #FFB547;       /* 10.73:1 */
+  --chili: #FF6B5E;           /* 6.75:1 */
+  --jade: #3FD9A6;            /* 10.49:1 */
+  --sky: #6FB8FF;
+  --plum: #B98CFF;
+  --accent-on: #1A0F05;
+
+  --grad-canvas: radial-gradient(120% 60% at 50% -10%, #3A2A5E 0%, #120E24 60%);
+  --grad-glow: radial-gradient(closest-side, rgba(255, 181, 71, 0.35), rgba(255, 181, 71, 0));
+  --grain-opacity: 0.07;
+  --receipt-paper: #FFF4E2;   /* the receipt stays paper at night: lit by the lantern */
+  --receipt-ink: #2A1A12;
+}
+
+
+/* ===== SplitBill shared components (Night Market / Paper Lantern) ===== */
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:#0b0a12;
+  font-family:var(--font-body);
+  display:flex; flex-wrap:wrap; gap:40px; justify-content:center; align-items:flex-start;
+  padding:48px 24px 96px;
+}
+.frame-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;}
+.frame-cap{font:600 13px var(--font-body);color:#cfc8e6;letter-spacing:.02em;}
+.device{
+  position:relative; width:var(--device-w); height:var(--device-h);
+  background:var(--bg); border-radius:var(--device-radius); overflow:hidden;
+  box-shadow:0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.05);
+  color:var(--fg);
+}
+.device.small{width:var(--device-w-small);height:var(--device-h-small);}
+.canvas-glow{position:absolute;inset:0;background:var(--grad-canvas);pointer-events:none;z-index:0;}
+.content{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:1;}
+.content::-webkit-scrollbar{display:none;}
+
+/* status bar */
+.status{position:absolute;top:0;left:0;right:0;height:var(--chrome-status-h);z-index:70;pointer-events:none;}
+.status .time{position:absolute;left:var(--chrome-time-x);top:0;height:100%;display:flex;align-items:center;font:600 15px var(--font-display);color:var(--fg);letter-spacing:-.2px;}
+.status .icons{position:absolute;right:var(--chrome-trailing);top:0;height:100%;display:flex;align-items:center;gap:var(--chrome-icon-gap);}
+.device.small .status{height:var(--chrome-status-h-notch);}
+.device.small .status .time{left:var(--chrome-time-x-notch);}
+.device.small .status .icons{right:var(--chrome-trailing-notch);}
+.sig{width:16px;height:11px;display:flex;align-items:flex-end;gap:1.5px;}
+.sig i{display:block;width:2.5px;background:var(--fg);border-radius:1px;}
+.sig i:nth-child(1){height:40%}.sig i:nth-child(2){height:60%}.sig i:nth-child(3){height:80%}.sig i:nth-child(4){height:100%}
+.wifi{width:15px;height:11px;}
+.batt{width:24px;height:12px;border:1.3px solid var(--fg);border-radius:3px;position:relative;opacity:.95;}
+.batt::after{content:"";position:absolute;right:-3px;top:3px;width:2px;height:6px;background:var(--fg);border-radius:1px;}
+.batt i{position:absolute;inset:1.5px;left:1.5px;width:70%;background:var(--fg);border-radius:1.5px;}
+.island{position:absolute;top:var(--chrome-island-y);left:50%;transform:translateX(-50%);width:var(--chrome-island-w);height:var(--chrome-island-h);background:#000;border-radius:999px;z-index:80;}
+.device.small .island{display:none;}
+.home-indicator{position:absolute;bottom:var(--chrome-home-bottom);left:50%;transform:translateX(-50%);width:var(--chrome-home-w);height:var(--chrome-home-h);border-radius:999px;background:var(--fg);opacity:.4;z-index:80;}
+
+.icon{display:inline-flex;color:currentColor;}
+.icon svg{width:100%;height:100%;display:block;}
+
+/* nav bar : liquid glass */
+.navbar{position:sticky;top:0;z-index:50;height:var(--chrome-nav-h);display:flex;align-items:center;justify-content:center;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-rim);}
+.navbar .nav-leading,.navbar .nav-trailing{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;}
+.navbar .nav-leading{left:8px;}
+.navbar .nav-trailing{right:8px;}
+.navbar .nav-title{font:600 var(--text-headline)/var(--leading-headline) var(--font-body);color:var(--fg);}
+.glass-circle{width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--glass-strong);box-shadow:var(--glass-rim);color:var(--amber-ink);border:none;}
+html.dark .glass-circle, [data-appearance="dark"] .glass-circle{color:var(--amber);}
+.glass-pill{height:36px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;background:var(--glass-strong);box-shadow:var(--glass-rim);color:var(--amber-ink);font:600 15px var(--font-body);border:none;}
+html.dark .glass-pill, [data-appearance="dark"] .glass-pill{color:var(--amber);}
+
+/* top offset for content under nav */
+.scroll-top-pad{padding-top:calc(var(--chrome-status-h) + var(--chrome-nav-h));}
+.scroll-top-pad-small{padding-top:calc(var(--chrome-status-h-notch) + var(--chrome-nav-h));}
+
+.large-title{padding:3px 16px 8px;font:700 var(--text-large-title)/var(--leading-large-title) var(--font-display);letter-spacing:var(--tracking-large-title);color:var(--fg);}
+
+/* tab bar */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:calc(49px + 34px);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:inset 0 0.5px 0 rgba(255,255,255,.4);display:flex;z-index:60;}
+.tabbar .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding-top:7px;color:var(--muted);}
+.tabbar .tab .icon{width:25px;height:25px;}
+.tabbar .tab span.lbl{font:510 10px var(--font-body);}
+.tabbar .tab.active{color:var(--amber-ink);}
+html.dark .tabbar .tab.active, [data-appearance="dark"] .tabbar .tab.active{color:var(--amber);}
+
+/* buttons */
+.btn{appearance:none;border:none;font:600 var(--text-headline)/1 var(--font-body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform var(--motion-fast) var(--ease-standard), filter var(--motion-fast) var(--ease-standard);}
+.btn:active{transform:scale(.97);}
+.btn-primary{height:50px;padding:0 24px;border-radius:999px;background:var(--amber);color:var(--accent-on);box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 8px 20px rgba(255,138,61,.28);}
+.btn-primary:active{background:#F2A033;}
+.btn-secondary{height:50px;padding:0 24px;border-radius:999px;background:var(--fill-2);color:var(--fg);}
+.btn-lantern{height:64px;border-radius:var(--radius-card);background:var(--grad-lantern);color:#2A1206;box-shadow:0 10px 26px rgba(232,69,47,.35), inset 0 1px 0 rgba(255,255,255,.35);}
+.btn-small{height:32px;padding:0 14px;border-radius:999px;background:var(--fill-2);color:var(--fg);font:600 15px var(--font-body);}
+.btn-destructive-text{color:var(--chili);background:none;font:600 var(--text-body) var(--font-body);}
+@media (prefers-reduced-motion:reduce){.btn{transition:none;}}
+
+/* cards + lists */
+.section-pad{padding:0 16px;}
+.group-pad{margin:0 16px;}
+.section-header{padding:32px 16px 8px;font:600 17px var(--font-body);color:var(--fg-2);}
+.section-footer{padding:8px 16px 0;font:13px/18px var(--font-body);color:var(--meta);}
+.card{background:var(--surface);border-radius:var(--radius-card);border:1px solid var(--border-soft);overflow:hidden;}
+html.dark .card, [data-appearance="dark"] .card{background:var(--bg-elevated);border-color:var(--border-soft);}
+.row{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;}
+.row + .row{border-top:.5px solid var(--sep);margin-left:16px;}
+.row.icon-row + .row.icon-row{margin-left:57px;}
+.row-title{flex:1;font:var(--text-body)/var(--leading-body) var(--font-body);color:var(--fg);}
+.row-value{font:var(--text-body)/var(--leading-body) var(--font-body);color:var(--fg-2);}
+.chev{color:var(--chevron);width:12px;height:20px;}
+
+/* avatars */
+.avatar{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--hue);color:var(--person-ink);font-weight:700;font-family:var(--font-display);flex-shrink:0;}
+.avatar-stack{display:flex;}
+.avatar-stack .avatar{margin-left:-10px;border:2px solid var(--bg);}
+.avatar-stack .avatar:first-child{margin-left:0;}
+.hh-badge{position:relative;display:inline-block;flex-shrink:0;}
+.hh-badge .avatar{position:absolute;top:0;border:2px solid var(--bg);}
+.hh-badge .hh-house{position:absolute;bottom:-3px;right:-3px;width:15px;height:15px;background:var(--amber);color:var(--accent-on);border-radius:999px;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg);}
+.hh-badge .hh-house svg{width:9px;height:9px;}
+
+/* owe/owed */
+.sign{display:inline-flex;align-items:center;gap:3px;font:600 var(--text-footnote) var(--font-body);}
+.sign.owe{color:var(--chili);}
+.sign.owed{color:var(--jade);}
+.sign .icon{width:13px;height:13px;}
+.amt{font:700 var(--text-title-3) var(--font-display);font-variant-numeric:tabular-nums;letter-spacing:-.2px;}
+.amt-hero{font:700 var(--text-large-title)/1.05 var(--font-display);font-variant-numeric:tabular-nums;letter-spacing:-.4px;}
+
+/* group cover card */
+.group-card{position:relative;border-radius:var(--radius-card);overflow:hidden;background:var(--surface-warm);border:1px solid var(--border-soft);margin-bottom:14px;}
+.group-cover{height:64px;position:relative;}
+.group-body{padding:14px 16px 16px;}
+.group-name{font:700 var(--text-title-3) var(--font-display);color:var(--fg);margin-bottom:6px;}
+.group-meta-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+
+/* eyebrow / pill */
+.pill{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;font:600 12px var(--font-body);background:var(--fill-2);color:var(--fg-2);}
+
+/* segmented control */
+.segment{position:relative;display:flex;height:32px;border-radius:10px;background:var(--fill-3);padding:2px;margin:12px 16px;}
+.segment .seg-opt{flex:1;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;font:600 13px var(--font-body);color:var(--fg-2);border-radius:8px;}
+.segment .seg-opt.active{color:var(--fg);}
+.segment .seg-pill{position:absolute;top:2px;bottom:2px;border-radius:8px;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.12);z-index:1;transition:left var(--motion-base) var(--ease-standard);}
+html.dark .segment .seg-pill, [data-appearance="dark"] .segment .seg-pill{background:var(--bg-elevated);}
+
+/* empty state */
+.empty-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding:48px 32px 24px;gap:16px;}
+.empty-wrap img{width:180px;height:auto;}
+.empty-title{font:700 var(--text-title-3) var(--font-display);color:var(--fg);}
+.empty-body{font:var(--text-subheadline)/var(--leading-subheadline) var(--font-body);color:var(--fg-2);max-width:280px;}
+
+/* fields */
+.field-label{padding:24px 16px 6px;font:600 13px var(--font-body);color:var(--fg-2);text-transform:none;}
+.field{height:44px;border-radius:10px;background:var(--fill-3);display:flex;align-items:center;padding:0 14px;font:var(--text-body) var(--font-body);color:var(--fg);}
+.field.error{box-shadow:0 0 0 1.5px var(--chili);background:color-mix(in oklab, var(--chili) 8%, var(--fill-3));}
+.field-error-text{padding:6px 16px 0;font:13px var(--font-body);color:var(--chili);display:flex;align-items:center;gap:6px;}
+
+/* hue swatches */
+.hue-row{display:flex;gap:10px;padding:14px 16px;}
+.hue-dot{width:34px;height:34px;border-radius:999px;}
+.hue-dot.selected{box-shadow:0 0 0 2.5px var(--bg), 0 0 0 4.5px var(--amber);}
+
+/* receipt / lantern signature */
+.receipt{background:var(--receipt-paper);color:var(--receipt-ink);border-radius:2px;position:relative;box-shadow:0 10px 24px rgba(0,0,0,.25);}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:14px;background:
+  linear-gradient(135deg, transparent 50%, var(--receipt-paper) 50%) 0 0/10px 14px repeat-x,
+  linear-gradient(-135deg, transparent 50%, var(--receipt-paper) 50%) 0 0/10px 14px repeat-x;
+}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;justify-content:center;height:44px;width:44px;border-radius:999px;background:var(--fill-2);color:var(--fg);font-weight:700;font-family:var(--font-display);}
+
+/* toolbar for sheets */
+.sheet-toolbar{position:sticky;top:0;z-index:50;height:var(--chrome-nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-rim);}
+.sheet-toolbar .nav-title{font:600 17px var(--font-body);}
+.sheet-action{font:600 17px var(--font-body);color:var(--amber-ink);background:none;border:none;}
+html.dark .sheet-action, [data-appearance="dark"] .sheet-action{color:var(--amber);}
+.sheet-grabber{width:36px;height:5px;border-radius:999px;background:var(--muted);margin:8px auto 0;}
+
+/* degraded banner */
+.banner{margin:12px 16px 0;padding:12px 14px;border-radius:14px;background:var(--fill-2);display:flex;align-items:flex-start;gap:10px;font:var(--text-subheadline) var(--font-body);color:var(--fg);}
+.banner .icon{color:var(--amber-ink);flex-shrink:0;margin-top:1px;}
+html.dark .banner .icon, [data-appearance="dark"] .banner .icon{color:var(--amber);}
+
+/* skeleton */
+.skel{background:var(--fill-2);border-radius:8px;}
+@keyframes shimmer{0%{opacity:.5}50%{opacity:.9}100%{opacity:.5}}
+.skel{animation:shimmer 1.3s ease-in-out infinite;}
+@media (prefers-reduced-motion:reduce){.skel{animation:none;opacity:.7;}}
+
+/* QR via CSS grid */
+.qr-grid{display:grid;background:#fff;padding:14px;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);}
+.qr-cell{background:#120E24;}
+.qr-cell.off{background:transparent;}
+
+/* AX5 helpers */
+.ax5 .row-title, .ax5 .row-value, .ax5 .amt, .ax5 .large-title, .ax5 .empty-title, .ax5 .empty-body, .ax5 .group-name{font-size:1.5em !important;}
+.ax5 .row{min-height:64px;align-items:flex-start;flex-direction:column;gap:4px;padding-top:12px;padding-bottom:12px;}
+.ax5 .row-value{align-self:flex-start;}
+
+/* focus ring */
+:focus-visible{outline:2px solid var(--amber-ink);outline-offset:2px;}
+html.dark :focus-visible, [data-appearance="dark"] :focus-visible{outline-color:var(--amber);}
+
+</style>
+<style id="handoff-patch">
+/* PATCH-1 font fallback: invalid var() font shorthands fell back to the UA serif; give body a system stack to inherit. */
+html,body{font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
+/* PATCH-2 run a: nav bars sat inside the status bar; pin them under the status bar (402: 62, 390: 47). */
+.device>.navbar,.device>.sheet-toolbar{position:absolute!important;top:var(--chrome-status-h);left:0;right:0}
+.device.small>.navbar,.device.small>.sheet-toolbar,.device.device--small>.navbar{top:var(--chrome-status-h-notch)}
+.device>.sheet-toolbar~.content{top:calc(var(--chrome-status-h) + var(--chrome-nav-h))}
+/* PATCH-3 run b: undefined .btn-ghost rendered as a UA button; make it a 44pt text button. */
+.btn-ghost{background:none;border:0;color:var(--amber-ink);font-weight:600;min-height:44px;cursor:pointer}
+/* PATCH-4 run b: the paper receipt stays paper at night, so its text keeps light-mode ink. */
+html.dark .receipt{--fg:#2A1A12;--fg-2:#6B5446;--meta:#7A6457;--muted:#7A6457;color:var(--fg)}
+/* PATCH-5 run c: auto-renew disclosure ran under the home indicator. */
+.pw-disclosure{margin-bottom:calc(var(--chrome-home-bottom) + var(--chrome-home-h) + 8px)}
+</style></head>
+<body class="">
+<div class="frame-wrap">
+<div class="frame-cap">group-edit · P2 default (new)</div>
+<div class="device">
+<div class="canvas-glow"></div>
+<div class="sheet-toolbar"><span class="sheet-action">Hủy</span><span class="nav-title">Nhóm mới</span><span class="sheet-action" style="font-weight:700"><span style="">Tạo</span></span></div>
+<div class="content">
+  <div class="sheet-grabber"></div>
+  <div class="field-label">Tên nhóm</div>
+  <div class="section-pad"><div class="field"><span style="color:var(--muted)">Ví dụ: Lẩu thứ Sáu</span></div></div>
+  
+  <div class="field-label">Ảnh bìa</div>
+  <span class="hue-dot selected" style="background:var(--person-1)"></span><span class="hue-dot" style="background:var(--person-2)"></span><span class="hue-dot" style="background:var(--person-3)"></span><span class="hue-dot" style="background:var(--person-4)"></span><span class="hue-dot" style="background:var(--person-5)"></span><span class="hue-dot" style="background:var(--person-6)"></span>
+  <div class="section-header" style="padding-top:8px">Tiền tệ</div>
+  <div class="group-pad"><div class="card"><div class="row"><div class="row-title">Tiền tệ</div><div class="row-value">VND</div><span class="chev"><span class="icon" style="width:16px;height:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></span></div></div></div>
+  <div class="section-header">Thành viên</div>
+  <div class="group-pad"><div class="card"><div class="row icon-row"><span class="avatar" style="--hue:var(--person-1);width:32px;height:32px;font-size:13px">A</span><div class="row-title">An</div></div><div class="row icon-row"><span class="avatar" style="--hue:var(--person-2);width:32px;height:32px;font-size:13px">B</span><div class="row-title">Bình</div></div><div class="row icon-row"><span class="avatar" style="--hue:var(--person-3);width:32px;height:32px;font-size:13px">C</span><div class="row-title">Chi</div></div><div class="row icon-row" style="color:var(--amber-ink)"><span class="icon" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><div class="row-title" style="color:var(--amber-ink)">Thêm thành viên</div></div></div></div>
+  <div class="section-header">Hộ gia đình</div>
+  <div class="section-footer" style="padding-top:0 ;padding-bottom:8px">Hộ trả và nhận như một. Vẫn thấy từng người.</div>
+  <div class="group-pad"><div class="card">
+    <div class="row icon-row"><span class="hh-badge" style="width:44px;height:30px"><span class="avatar" style="--hue:var(--person-1);width:30px;height:30px;left:0">A</span><span class="avatar" style="--hue:var(--person-2);width:30px;height:30px;left:14px">B</span><span class="hh-house"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.3 3.5 10v10.2a.8.8 0 0 0 .8.8H9v-6.4h6V21h4.7a.8.8 0 0 0 .8-.8V10z"/></svg></span></span><div class="row-title">An &amp; Bình</div></div>
+    <div class="row icon-row" style="justify-content:space-between">
+      <div class="row-title" style="flex:0">Tỉ lệ chia</div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <button class="btn-small" style="width:32px;height:32px;padding:0;font-size:18px">–</button>
+        <span style="font:600 17px var(--font-display)">1×</span>
+        <button class="btn-small" style="width:32px;height:32px;padding:0;font-size:18px">+</button>
+      </div>
+    </div>
+    <div class="row icon-row" style="color:var(--amber-ink)"><span class="icon" style="width:18px;height:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><div class="row-title" style="color:var(--amber-ink)">Tạo hộ</div></div>
+  </div></div>
+  <div style="height:32px"></div>
+</div>
+<div class="status"><span class="time">9:41</span><span class="icons"><span class="sig"><i></i><i></i><i></i><i></i></span><svg class="wifi" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1 4.5c4-3.3 10-3.3 14 0M3.4 7.2c2.9-2.3 6.3-2.3 9.2 0M5.9 9.8a3.6 3.6 0 0 1 4.2 0"/><circle cx="8" cy="11" r=".6" fill="currentColor"/></svg><span class="batt"><i></i></span></span></div><div class="island"></div><div class="home-indicator"></div>
+</div>
+</div>
+</body>
+</html>

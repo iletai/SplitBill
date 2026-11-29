@@ -1,0 +1,82 @@
+/* SplitBill "Night Market" style layer. Paste AFTER the ios-native geometry :root block.
+   Light = Paper Lantern (daytime rice paper), Dark = Night Market (indigo night). Contrast pairs in DESIGN.md. */
+:root {
+  /* canvas + surfaces */
+  --bg: #FFF6E9;              /* rice paper */
+  --bg-elevated: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-warm: #FFE7C2;    /* lantern-lit paper */
+  --fg: #2A1A12;              /* lacquer ink */
+  --fg-2: #6B5446;
+  --muted: #7A6457;
+  --meta: #7A6457;
+  --sep: rgba(42, 26, 18, 0.12);
+  --border: rgba(42, 26, 18, 0.14);
+  --border-soft: rgba(42, 26, 18, 0.08);
+  --fill-1: rgba(42, 26, 18, 0.06);
+  --fill-2: rgba(42, 26, 18, 0.10);
+
+  /* brand hues (roles) */
+  --amber: #FFB547;           /* lantern: focal fill, selection, hero numerals (dark) */
+  --amber-ink: #A34B06;       /* amber as text/icon on light canvas */
+  --chili: #B8301E;           /* you owe / destructive / VietQR frame (light) */
+  --jade: #0B7356;            /* owed to you / paid */
+  --sky: #2F7FD1;             /* support, person hue */
+  --plum: #7B4FD6;            /* support, person hue */
+  --night: #120E24;
+
+  --accent: var(--amber);
+  --accent-on: #2A1A12;       /* text on amber fill: 9.52:1 */
+  --accent-soft: rgba(255, 181, 71, 0.22);
+  --success: var(--jade);
+  --danger: var(--chili);
+  --warn: var(--amber-ink);
+  --owe: var(--chili);
+  --owed: var(--jade);
+
+  /* person identity hues (avatar ring + chip fill) */
+  --person-1: #FFB547; --person-2: #FF6B5E; --person-3: #3FD9A6;
+  --person-4: #6FB8FF; --person-5: #B98CFF; --person-6: #FF8FB8;
+  --person-ink: #2A1A12;      /* initials on any person hue (all >= 6:1) */
+
+  /* gradients + texture (canvas, hero, signature, artwork, one CTA only) */
+  --grad-lantern: linear-gradient(135deg, #FFC56B 0%, #FF8A3D 55%, #E8452F 100%);
+  --grad-canvas: radial-gradient(120% 60% at 50% -10%, #FFE2B0 0%, #FFF6E9 55%);
+  --grad-glow: radial-gradient(closest-side, rgba(255, 181, 71, 0.45), rgba(255, 181, 71, 0));
+  --grain-opacity: 0.05;
+  --receipt-paper: #FFFDF7;
+  --receipt-ink: #2A1A12;
+
+  /* type voice */
+  --font-display: "SF Pro Rounded", ui-rounded, -apple-system, system-ui, sans-serif;
+  --numerals: tabular-nums;
+}
+
+html.dark, html[data-appearance="dark"] {
+  --bg: #120E24;              /* indigo night */
+  --bg-elevated: #241C42;
+  --surface: #1C1636;
+  --surface-warm: #2E2350;
+  --fg: #FFF4E2;              /* warm lantern cream: 17.32:1 */
+  --fg-2: #C9BBD9;            /* 10.41:1 */
+  --muted: #8E80A8;           /* 5.21:1 */
+  --meta: #8E80A8;
+  --sep: rgba(255, 244, 226, 0.12);
+  --border: rgba(255, 244, 226, 0.14);
+  --border-soft: rgba(255, 244, 226, 0.08);
+  --fill-1: rgba(255, 244, 226, 0.06);
+  --fill-2: rgba(255, 244, 226, 0.10);
+
+  --amber-ink: #FFB547;       /* 10.73:1 */
+  --chili: #FF6B5E;           /* 6.75:1 */
+  --jade: #3FD9A6;            /* 10.49:1 */
+  --sky: #6FB8FF;
+  --plum: #B98CFF;
+  --accent-on: #1A0F05;
+
+  --grad-canvas: radial-gradient(120% 60% at 50% -10%, #3A2A5E 0%, #120E24 60%);
+  --grad-glow: radial-gradient(closest-side, rgba(255, 181, 71, 0.35), rgba(255, 181, 71, 0));
+  --grain-opacity: 0.07;
+  --receipt-paper: #FFF4E2;   /* the receipt stays paper at night: lit by the lantern */
+  --receipt-ink: #2A1A12;
+}

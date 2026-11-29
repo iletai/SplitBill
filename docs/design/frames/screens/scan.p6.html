@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark" data-appearance="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Scan · P6 dark</title>
+<style>
+/* ─────────────────────────────────────────────────────────────────────────
+ * design-systems/ios-native/tokens.css
+ *
+ * Machine-readable form of DESIGN.md for native iPhone screens rendered as
+ * HTML. Every value is measured on an iPhone 17/18 Pro simulator (iOS 27.2)
+ * or taken from the iOS 27 semantic colour palette.
+ *
+ * Contract for agents:
+ *   1. Paste the whole `:root { … }` block into the first <style> of every
+ *      artifact. Never redefine a token inside a component.
+ *   2. Reference tokens via var(--name). Raw hex outside this block is a
+ *      defect unless it is a brand override declared in the artifact's own
+ *      `:root` with a comment naming the app.
+ *   3. The frame is 402 CSS px wide (iPhone 18 Pro). Small device = 390,
+ *      large = 440. Never hard-code a width in a component; the frame sets it.
+ *
+ * Light is the default. Dark is opt-in per screen via [data-appearance="dark"]
+ * so one page can show the light and dark perspective side by side, and also
+ * follows the OS preference when no attribute is set.
+ * ───────────────────────────────────────────────────────────────────────── */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── Surfaces ───────────────────────────────────────────────────────── */
+  --bg: #F2F2F7;                 /* systemGroupedBackground */
+  --bg-elevated: #FFFFFF;        /* systemBackground (full-bleed screens) */
+  --surface: #FFFFFF;            /* secondarySystemGroupedBackground: rows, cards */
+  --surface-warm: #FFFFFF;       /* alias kept for schema compatibility */
+  --fill-1: rgba(120, 120, 128, 0.20);  /* systemFill */
+  --fill-2: rgba(120, 120, 128, 0.16);  /* secondarySystemFill */
+  --fill-3: rgba(118, 118, 128, 0.12);  /* tertiarySystemFill */
+  --fill-4: rgba(116, 116, 128, 0.08);  /* quaternarySystemFill */
+
+  /* ── Text ───────────────────────────────────────────────────────────── */
+  --fg: #000000;                 /* label */
+  --fg-2: #6C6C70;               /* secondaryLabel, WCAG-safe down to 11pt */
+  --meta: #8A8A8E;               /* tertiaryLabel — never body copy */
+  --muted: #C7C7CC;              /* quaternaryLabel / disabled */
+  --fg-on-accent: #FFFFFF;
+
+  /* ── Separators and borders ─────────────────────────────────────────── */
+  --sep: #E3E3E8;                /* 0.5pt hairline between rows */
+  --border: #D1D1D6;             /* control outline */
+  --border-soft: #E5E5EA;
+  --field-stroke: #CCCCCC;
+  --chevron: #C4C4C7;
+
+  /* ── Accent (override per app; this is systemBlue) ──────────────────── */
+  --accent: #007AFF;
+  --accent-hover: #0071E3;
+  --accent-active: #0060DF;
+  --accent-on: #FFFFFF;
+  --accent-soft: rgba(0, 122, 255, 0.12);
+  --focus-ring: rgba(0, 122, 255, 0.45);
+  --danger: #FF3B30;
+  --success: #34C759;
+  --warn: #FF9500;
+
+  /* ── Type ramp (pt == CSS px at 1x) ─────────────────────────────────── */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+
+  --text-large-title: 34px;  --leading-large-title: 41px;  --tracking-large-title: 0.37px;
+  --text-title-1: 28px;      --leading-title-1: 34px;
+  --text-title-2: 22px;      --leading-title-2: 28px;
+  --text-title-3: 20px;      --leading-title-3: 25px;
+  --text-headline: 17px;     --leading-headline: 22px;
+  --text-body: 17px;         --leading-body: 22px;
+  --text-callout: 16px;      --leading-callout: 21px;
+  --text-subheadline: 15px;  --leading-subheadline: 20px;
+  --text-footnote: 13px;     --leading-footnote: 18px;
+  --text-caption-1: 12px;    --leading-caption-1: 16px;
+  --text-caption-2: 11px;    --leading-caption-2: 13px;
+  --leading-tight: 1.15;
+  --tracking-display: -0.41px;
+
+  /* ── Spacing (4pt grid) ─────────────────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ── Radii ──────────────────────────────────────────────────────────── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-card: 20px;           /* inset grouped list / sheet card */
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* ── Elevation ──────────────────────────────────────────────────────── */
+  --elev-flat: none;
+  --elev-raised: 0 2px 10px rgba(0, 0, 0, 0.10);
+  --elev-ring: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+
+  /* ── Liquid Glass (navigation layer only) ───────────────────────────── */
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.86);
+  --glass-rim: inset 0 0.5px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --glass-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
+  --glass-blur: blur(20px) saturate(180%);
+
+  /* ── Motion ─────────────────────────────────────────────────────────── */
+  --motion-fast: 120ms;
+  --motion-base: 250ms;
+  --motion-slow: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+  /* ── Layout ─────────────────────────────────────────────────────────── */
+  --container-max: 440px;
+  --container-gutter-phone: 16px;
+  --container-gutter-tablet: 20px;
+  --container-gutter-desktop: 24px;
+  --section-y-phone: 24px;
+  --section-y-tablet: 32px;
+  --section-y-desktop: 40px;
+
+  /* ── Device frame ───────────────────────────────────────────────────── */
+  --device-w: 402px;             /* iPhone 18 Pro */
+  --device-h: 874px;
+  --device-w-small: 390px;       /* iPhone 17e */
+  --device-h-small: 844px;
+  --device-w-max: 440px;         /* iPhone 18 Pro Max */
+  --device-h-max: 956px;
+  --device-radius: 55px;
+
+  /* ── System chrome (measured, do not invent) ────────────────────────── */
+  --chrome-status-h: 62px;
+  --chrome-status-h-notch: 47px;   /* iPhone 17e, 390 x 844 */
+  --chrome-time-x-notch: 41px;     /* text box left; measured ink starts 42.7 */
+  --chrome-trailing-notch: 27px;   /* icons end 27 px from the right edge */
+  --chrome-nav-h: 44px;
+  --chrome-home-inset: 34px;
+  --chrome-time-x: 57px;
+  --chrome-trailing: 40px;
+  --chrome-icon-gap: 8.5px;
+  --chrome-island-w: 126px;
+  --chrome-island-h: 37.33px;
+  --chrome-island-y: 11px;
+  --chrome-home-w: 134px;
+  --chrome-home-h: 5px;
+  --chrome-home-bottom: 8px;
+}
+
+/* ── Dark appearance ──────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-appearance="light"]) {
+    --bg: #000000;
+    --bg-elevated: #000000;
+    --surface: #1C1C1E;
+    --surface-warm: #1C1C1E;
+    --fill-1: rgba(120, 120, 128, 0.36);
+    --fill-2: rgba(120, 120, 128, 0.32);
+    --fill-3: rgba(118, 118, 128, 0.24);
+    --fill-4: rgba(118, 118, 128, 0.18);
+
+    --fg: #FFFFFF;
+    --fg-2: #AEAEB2;
+    --meta: #8E8E93;
+    --muted: #48484A;
+
+    --sep: #38383A;
+    --border: #48484A;
+    --border-soft: #2C2C2E;
+    --field-stroke: #48484A;
+    --chevron: #5A5A5E;
+
+    --accent: #0A84FF;
+    --accent-hover: #409CFF;
+    --accent-active: #0060DF;
+    --accent-on: #FFFFFF;
+    --accent-soft: rgba(10, 132, 255, 0.18);
+    --focus-ring: rgba(10, 132, 255, 0.55);
+    --danger: #FF453A;
+    --success: #30D158;
+    --warn: #FF9F0A;
+
+    --elev-raised: 0 2px 12px rgba(0, 0, 0, 0.45);
+    --elev-ring: inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+
+    --glass: rgba(44, 44, 46, 0.72);
+    --glass-strong: rgba(44, 44, 46, 0.88);
+    --glass-rim: inset 0 0.5px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+  }
+}
+
+[data-appearance="dark"] {
+  --bg: #000000;
+  --bg-elevated: #000000;
+  --surface: #1C1C1E;
+  --surface-warm: #1C1C1E;
+  --fill-1: rgba(120, 120, 128, 0.36);
+  --fill-2: rgba(120, 120, 128, 0.32);
+  --fill-3: rgba(118, 118, 128, 0.24);
+  --fill-4: rgba(118, 118, 128, 0.18);
+
+  --fg: #FFFFFF;
+  --fg-2: #AEAEB2;
+  --meta: #8E8E93;
+  --muted: #48484A;
+
+  --sep: #38383A;
+  --border: #48484A;
+  --border-soft: #2C2C2E;
+  --field-stroke: #48484A;
+  --chevron: #5A5A5E;
+
+  --accent: #0A84FF;
+  --accent-hover: #409CFF;
+  --accent-active: #0060DF;
+  --accent-on: #FFFFFF;
+  --accent-soft: rgba(10, 132, 255, 0.18);
+  --focus-ring: rgba(10, 132, 255, 0.55);
+  --danger: #FF453A;
+  --success: #30D158;
+  --warn: #FF9F0A;
+
+  --elev-raised: 0 2px 12px rgba(0, 0, 0, 0.45);
+  --elev-ring: inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+
+  --glass: rgba(44, 44, 46, 0.72);
+  --glass-strong: rgba(44, 44, 46, 0.88);
+  --glass-rim: inset 0 0.5px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+}
+
+/* Accessibility: system settings the artifact must respect. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --fg-2: #3A3A3C;
+    --sep: #8E8E93;
+    --border: #8E8E93;
+  }
+}
+
+[data-appearance="dark"] {
+  color-scheme: dark;
+}
+
+/* ===== STYLE LAYER (Night Market) — overrides colour/type tokens above. P6: <html class="dark" data-appearance="dark"> ===== */
+/* SplitBill "Night Market" style layer. Paste AFTER the ios-native geometry :root block.
+   Light = Paper Lantern (daytime rice paper), Dark = Night Market (indigo night). Contrast pairs in DESIGN.md. */
+:root {
+  /* canvas + surfaces */
+  --bg: #FFF6E9;              /* rice paper */
+  --bg-elevated: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-warm: #FFE7C2;    /* lantern-lit paper */
+  --fg: #2A1A12;              /* lacquer ink */
+  --fg-2: #6B5446;
+  --muted: #7A6457;
+  --meta: #7A6457;
+  --sep: rgba(42, 26, 18, 0.12);
+  --border: rgba(42, 26, 18, 0.14);
+  --border-soft: rgba(42, 26, 18, 0.08);
+  --fill-1: rgba(42, 26, 18, 0.06);
+  --fill-2: rgba(42, 26, 18, 0.10);
+
+  /* brand hues (roles) */
+  --amber: #FFB547;           /* lantern: focal fill, selection, hero numerals (dark) */
+  --amber-ink: #A34B06;       /* amber as text/icon on light canvas */
+  --chili: #B8301E;           /* you owe / destructive / VietQR frame (light) */
+  --jade: #0B7356;            /* owed to you / paid */
+  --sky: #2F7FD1;             /* support, person hue */
+  --plum: #7B4FD6;            /* support, person hue */
+  --night: #120E24;
+
+  --accent: var(--amber);
+  --accent-on: #2A1A12;       /* text on amber fill: 9.52:1 */
+  --accent-soft: rgba(255, 181, 71, 0.22);
+  --success: var(--jade);
+  --danger: var(--chili);
+  --warn: var(--amber-ink);
+  --owe: var(--chili);
+  --owed: var(--jade);
+
+  /* person identity hues (avatar ring + chip fill) */
+  --person-1: #FFB547; --person-2: #FF6B5E; --person-3: #3FD9A6;
+  --person-4: #6FB8FF; --person-5: #B98CFF; --person-6: #FF8FB8;
+  --person-ink: #2A1A12;      /* initials on any person hue (all >= 6:1) */
+
+  /* gradients + texture (canvas, hero, signature, artwork, one CTA only) */
+  --grad-lantern: linear-gradient(135deg, #FFC56B 0%, #FF8A3D 55%, #E8452F 100%);
+  --grad-canvas: radial-gradient(120% 60% at 50% -10%, #FFE2B0 0%, #FFF6E9 55%);
+  --grad-glow: radial-gradient(closest-side, rgba(255, 181, 71, 0.45), rgba(255, 181, 71, 0));
+  --grain-opacity: 0.05;
+  --receipt-paper: #FFFDF7;
+  --receipt-ink: #2A1A12;
+
+  /* type voice */
+  --font-display: "SF Pro Rounded", ui-rounded, -apple-system, system-ui, sans-serif;
+  --numerals: tabular-nums;
+}
+
+html.dark, html[data-appearance="dark"] {
+  --bg: #120E24;              /* indigo night */
+  --bg-elevated: #241C42;
+  --surface: #1C1636;
+  --surface-warm: #2E2350;
+  --fg: #FFF4E2;              /* warm lantern cream: 17.32:1 */
+  --fg-2: #C9BBD9;            /* 10.41:1 */
+  --muted: #8E80A8;           /* 5.21:1 */
+  --meta: #8E80A8;
+  --sep: rgba(255, 244, 226, 0.12);
+  --border: rgba(255, 244, 226, 0.14);
+  --border-soft: rgba(255, 244, 226, 0.08);
+  --fill-1: rgba(255, 244, 226, 0.06);
+  --fill-2: rgba(255, 244, 226, 0.10);
+
+  --amber-ink: #FFB547;       /* 10.73:1 */
+  --chili: #FF6B5E;           /* 6.75:1 */
+  --jade: #3FD9A6;            /* 10.49:1 */
+  --sky: #6FB8FF;
+  --plum: #B98CFF;
+  --accent-on: #1A0F05;
+
+  --grad-canvas: radial-gradient(120% 60% at 50% -10%, #3A2A5E 0%, #120E24 60%);
+  --grad-glow: radial-gradient(closest-side, rgba(255, 181, 71, 0.35), rgba(255, 181, 71, 0));
+  --grain-opacity: 0.07;
+  --receipt-paper: #FFF4E2;   /* the receipt stays paper at night: lit by the lantern */
+  --receipt-ink: #2A1A12;
+}
+
+/* local brand override (SplitBill): fixed-white system control ink + QR print ink, independent of light/dark */
+:root { --fixed-white: #FFFFFF; --qr-ink: #171014; }
+
+/* ===== SplitBill component layer (owner-approved custom controls) ===== */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: #e9e4da;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+.gallery-pad { padding: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+figure.frame-fig { margin: 0; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+figcaption {
+  font: 600 12px/1.3 var(--font-body); color: #55504a; letter-spacing: 0.02em;
+  text-align: center; max-width: 402px;
+}
+
+.device-frame {
+  position: relative;
+  width: var(--device-w);
+  height: var(--device-h);
+  border-radius: var(--device-radius);
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: 0 1.5px 0 rgba(0,0,0,0.35), 0 30px 60px rgba(0,0,0,0.30);
+  isolation: isolate;
+}
+.device-frame.device--small { width: var(--device-w-small); height: var(--device-h-small); }
+
+.canvas-glow { position: absolute; inset: 0; background: var(--grad-canvas); z-index: 0; pointer-events: none; }
+.grain { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: var(--grain-opacity); mix-blend-mode: overlay;
+  background-image: radial-gradient(circle at 20% 30%, #000 0.5px, transparent 0.5px), radial-gradient(circle at 70% 60%, #000 0.5px, transparent 0.5px);
+  background-size: 3px 3px, 4px 4px;
+}
+
+/* status bar */
+.status { position: absolute; top: 0; left: 0; width: 100%; height: var(--chrome-status-h); z-index: 40; display: flex; align-items: center; color: var(--fg); pointer-events: none; }
+.status .time { position: absolute; left: var(--chrome-time-x); font: 600 15px/1 var(--font-display); letter-spacing: 0.02em; }
+.status .cluster { position: absolute; right: var(--chrome-trailing); display: flex; align-items: center; gap: var(--chrome-icon-gap); }
+.status .cluster svg { display: block; }
+.device--small .status { height: var(--chrome-status-h-notch); }
+.device--small .status .time { left: var(--chrome-time-x-notch); }
+.device--small .status .cluster { right: var(--chrome-trailing-notch); }
+
+.island { position: absolute; top: var(--chrome-island-y); left: 50%; transform: translateX(-50%); width: var(--chrome-island-w); height: var(--chrome-island-h); border-radius: 999px; background: #000; z-index: 50; }
+.device--small .island { display: none; }
+
+.home-indicator { position: absolute; bottom: var(--chrome-home-bottom); left: 50%; transform: translateX(-50%); width: var(--chrome-home-w); height: var(--chrome-home-h); border-radius: 999px; background: var(--fg); opacity: 0.4; z-index: 50; }
+
+/* nav bar: system liquid glass, amber tint */
+.navbar { position: absolute; top: var(--chrome-status-h); left: 0; width: 100%; height: var(--chrome-nav-h); z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 var(--space-3);
+  background: var(--glass); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-rim); }
+.device--small .navbar { top: var(--chrome-status-h-notch); }
+.navbar .nav-title { font: 600 var(--text-headline)/var(--leading-headline) var(--font-body); color: var(--fg); position: absolute; left: 50%; transform: translateX(-50%); max-width: 56%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nav-circle { width: 34px; height: 34px; min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--glass-strong); color: var(--amber-ink); box-shadow: var(--glass-rim); border: none; }
+html.dark .nav-circle, [data-appearance="dark"] .nav-circle { color: var(--amber-ink); }
+.nav-circle:active { transform: scale(0.94); }
+.nav-side { display:flex; align-items:center; min-width:44px; }
+.nav-side.trailing { justify-content: flex-end; }
+
+/* content slot */
+.content {
+  position: absolute; left: 0; width: 100%; z-index: 10;
+  top: calc(var(--chrome-status-h) + var(--chrome-nav-h));
+  bottom: 0; overflow-y: auto;
+}
+.device--small .content { top: calc(var(--chrome-status-h-notch) + var(--chrome-nav-h)); }
+.content.no-navbar { top: var(--chrome-status-h); }
+.device--small .content.no-navbar { top: var(--chrome-status-h-notch); }
+.content::-webkit-scrollbar { display: none; }
+
+.pad { padding: var(--space-4) var(--space-4) calc(var(--chrome-home-inset) + var(--space-5)); }
+
+h1.lt { font: 700 var(--text-large-title)/var(--leading-large-title) var(--font-display); letter-spacing: var(--tracking-large-title); color: var(--fg); margin: var(--space-2) 0 var(--space-1); }
+.eyebrow { font: 600 var(--text-footnote)/var(--leading-footnote) var(--font-body); color: var(--fg-2); margin: 0 0 var(--space-1); }
+.hint { font: 400 var(--text-subheadline)/var(--leading-subheadline) var(--font-body); color: var(--fg-2); margin: 0 0 var(--space-4); }
+
+/* card */
+.card { background: var(--surface); border-radius: var(--radius-card); border: 1px solid var(--border-soft); padding: var(--space-4); margin-bottom: var(--space-4); }
+.card + .card { margin-top: 0; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.row + .row { margin-top: var(--space-3); }
+.div-line { height: 1px; background: var(--sep); margin: var(--space-3) 0; border: none; }
+
+/* buttons */
+.btn { font: 600 var(--text-headline)/1 var(--font-body); border-radius: 999px; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform var(--motion-fast) var(--ease-standard), filter var(--motion-fast) var(--ease-standard); -webkit-tap-highlight-color: transparent; }
+.btn-primary { background: var(--amber); color: var(--accent-on); height: 50px; width: 100%; }
+.btn-primary:active { transform: scale(0.97); filter: brightness(0.94); }
+.btn-secondary { background: var(--fill-2); color: var(--fg); height: 50px; width: 100%; }
+.btn-secondary:active { transform: scale(0.97); }
+.btn-ghost { background: transparent; color: var(--amber-ink); height: 44px; padding: 0 4px; }
+.btn-destructive { background: transparent; color: var(--chili); height: 44px; }
+.btn-sm { height: 36px; padding: 0 16px; font-size: var(--text-subheadline); }
+.btn-block-wrap { position: sticky; bottom: 0; padding: var(--space-3) var(--space-4) calc(var(--chrome-home-inset) + var(--space-3)); background: linear-gradient(to top, var(--bg) 60%, transparent); }
+
+/* avatars */
+.avatar { width: 44px; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font: 700 15px/1 var(--font-display); color: var(--person-ink); flex: none; }
+.avatar.sm { width: 32px; height: 32px; font-size: 13px; }
+.avatar-stack { display: flex; }
+.avatar-stack .avatar { border: 2px solid var(--surface); }
+.avatar-stack .avatar:not(:first-child) { margin-left: -12px; }
+.hh-badge { display: inline-flex; align-items: center; background: var(--fill-2); border-radius: 999px; padding: 4px 12px 4px 4px; gap: 6px; }
+.hh-badge .house-ic { color: var(--amber-ink); margin-left: 2px; }
+
+/* item-assign chips */
+.chip-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: var(--space-2); }
+.chip { width: 44px; height: 44px; border-radius: 999px; display: flex; align-items: center; justify-content: center; position: relative; border: none; font: 700 14px/1 var(--font-display); cursor: pointer; transition: transform var(--motion-fast) var(--ease-standard); }
+.chip:active { transform: scale(0.94); }
+.chip.off { color: var(--person-ink); opacity: 0.42; }
+.chip.on { color: var(--person-ink); box-shadow: 0 0 0 3px var(--amber), 0 0 0 5px color-mix(in srgb, var(--amber) 35%, transparent); }
+.chip .check { position: absolute; bottom: -3px; right: -3px; width: 16px; height: 16px; border-radius: 999px; background: var(--amber); color: var(--accent-on); display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--surface); }
+.chip .check svg { width: 10px; height: 10px; }
+
+/* lantern receipt */
+.receipt {
+  background: var(--receipt-paper); color: var(--receipt-ink); border-radius: 14px 14px 0 0;
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  position: relative;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.22), inset 0 0 0 1px rgba(0,0,0,0.05);
+}
+.receipt::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 18px;
+  background: var(--receipt-paper);
+  -webkit-mask-image: linear-gradient(135deg, transparent 50%, #000 50%), linear-gradient(-135deg, transparent 50%, #000 50%);
+  -webkit-mask-size: 14px 14px; -webkit-mask-position: 0 0; -webkit-mask-repeat: repeat-x;
+  mask-image: linear-gradient(135deg, transparent 50%, #000 50%), linear-gradient(-135deg, transparent 50%, #000 50%);
+  mask-size: 14px 14px; mask-position: 0 0; mask-repeat: repeat-x;
+}
+.receipt-glow { position: absolute; top: -40px; left: 50%; transform: translateX(-50%); width: 220px; height: 120px; background: var(--grad-glow); filter: blur(2px); pointer-events: none; z-index: -1; }
+.receipt .r-head { text-align: center; font: 700 var(--text-subheadline)/1.3 var(--font-display); letter-spacing: 0.06em; margin-bottom: var(--space-2); }
+.receipt .r-line { display: flex; justify-content: space-between; gap: 10px; font: 400 var(--text-subheadline)/1.4 var(--font-body); padding: 5px 0; border-bottom: 1px dashed rgba(42,26,18,0.14); }
+.receipt .r-line .amt { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-weight: 600; }
+.receipt .r-total { display: flex; justify-content: space-between; font: 700 var(--text-title-3)/1.3 var(--font-display); margin-top: var(--space-2); }
+.receipt .r-ghost { opacity: 0.25; }
+
+/* VND keypad */
+.amount-hero { text-align: center; padding: var(--space-6) 0 var(--space-4); }
+.amount-hero .num { font: 700 44px/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--fg); letter-spacing: -0.01em; }
+.amount-hero .unit { font: 600 20px/1 var(--font-display); color: var(--fg-2); margin-left: 6px; }
+.keypad { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--sep); border-radius: var(--radius-lg); overflow: hidden; }
+.keypad button { background: var(--surface); border: none; height: 56px; font: 500 24px/1 var(--font-display); color: var(--fg); display: flex; align-items: center; justify-content: center; }
+.keypad button:active { background: var(--fill-1); }
+
+/* split-mode picker */
+.split-picker { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--fill-3); border-radius: 999px; padding: 3px; }
+.split-picker .pill { position: absolute; top: 3px; bottom: 3px; border-radius: 999px; background: var(--amber); transition: left var(--motion-base) var(--ease-standard), width var(--motion-base) var(--ease-standard); z-index: 0; }
+.split-picker .seg { position: relative; z-index: 1; text-align: center; padding: 7px 0; font: 600 13px/1.2 var(--font-body); color: var(--fg-2); }
+.split-picker .seg.active { color: var(--accent-on); }
+
+/* chips: owe/owed word+arrow */
+.sign { display: inline-flex; align-items: center; gap: 4px; font: 600 var(--text-subheadline)/1 var(--font-body); }
+.sign.owe { color: var(--chili); }
+.sign.owed { color: var(--jade); }
+.sign svg { width: 14px; height: 14px; }
+
+/* toggle */
+.toggle { width: 51px; height: 31px; border-radius: 999px; background: var(--fill-2); position: relative; flex: none; border: none; }
+.toggle.on { background: var(--jade); }
+.toggle .knob { position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 999px; background: var(--fixed-white); box-shadow: 0 1px 3px rgba(0,0,0,0.3); transition: left var(--motion-fast) var(--ease-standard); }
+.toggle.on .knob { left: 22px; }
+
+/* camera overlay */
+.camera-bg { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 10%, #2a2a33 0%, #0c0c10 70%); z-index: 2; }
+.corner-guides { position: absolute; inset: 70px 22px 190px; z-index: 3; }
+.corner-guides span { position: absolute; width: 30px; height: 30px; border: 3px solid var(--amber); }
+.corner-guides span.tl { top: 0; left: 0; border-right: none; border-bottom: none; border-radius: 8px 0 0 0; }
+.corner-guides span.tr { top: 0; right: 0; border-left: none; border-bottom: none; border-radius: 0 8px 0 0; }
+.corner-guides span.bl { bottom: 0; left: 0; border-right: none; border-top: none; border-radius: 0 0 0 8px; }
+.corner-guides span.br { bottom: 0; right: 0; border-left: none; border-top: none; border-radius: 0 0 8px 0; }
+.scan-hint-pill { position: absolute; top: 78px; left: 50%; transform: translateX(-50%); z-index: 4; background: rgba(0,0,0,0.5); color: var(--fixed-white); font: 500 var(--text-footnote)/1.3 var(--font-body); padding: 7px 14px; border-radius: 999px; white-space: nowrap; }
+.scan-controls { position: absolute; left: 0; right: 0; bottom: calc(var(--chrome-home-inset) + 10px); z-index: 4; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; }
+.scan-side-btn { width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; color: var(--fixed-white); border: none; }
+.capture-ring { width: 76px; height: 76px; border-radius: 999px; border: 4px solid var(--fixed-white); display: flex; align-items: center; justify-content: center; background: transparent; }
+.capture-ring .fill { width: 60px; height: 60px; border-radius: 999px; background: var(--grad-lantern); }
+.capture-ring:active .fill { transform: scale(0.9); }
+
+/* stamp */
+.stamp { position: absolute; z-index: 25; border: 5px solid var(--chili); color: var(--chili); border-radius: 14px; padding: 8px 22px; font: 800 22px/1 var(--font-display); letter-spacing: 0.08em; transform: rotate(-11deg); opacity: 0.92; text-transform: uppercase; background: color-mix(in srgb, var(--chili) 6%, transparent); }
+
+/* qr grid */
+.qr-frame { border: 4px solid var(--chili); border-radius: 14px; padding: 10px; display: inline-block; background: var(--fixed-white); }
+.qr-grid { display: grid; grid-template-columns: repeat(21, 1fr); width: 168px; height: 168px; }
+.qr-grid i { background: transparent; }
+.qr-grid i.on { background: var(--qr-ink); }
+
+/* banners */
+.banner { display: flex; align-items: center; gap: 10px; background: var(--fill-2); color: var(--fg-2); border-radius: var(--radius-lg); padding: 10px 12px; font: 500 var(--text-footnote)/1.4 var(--font-body); margin-bottom: var(--space-3); }
+.banner.warn { color: var(--amber-ink); background: color-mix(in srgb, var(--amber) 16%, var(--surface)); }
+.banner svg { flex: none; }
+
+.empty-state { display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--space-8) var(--space-5) var(--space-5); gap: var(--space-3); }
+.empty-state img { width: 168px; height: auto; }
+.empty-state h2 { font: 700 var(--text-title-2)/var(--leading-title-2) var(--font-display); color: var(--fg); margin: 0; }
+.empty-state p { font: 400 var(--text-subheadline)/var(--leading-subheadline) var(--font-body); color: var(--fg-2); margin: 0; max-width: 280px; }
+
+.field-label { font: 600 var(--text-footnote)/1.3 var(--font-body); color: var(--fg-2); margin-bottom: 6px; display: block; }
+.field { background: var(--fill-3); border-radius: 10px; padding: 11px 14px; font: 400 var(--text-body)/1.3 var(--font-body); color: var(--fg); border: 1px solid transparent; }
+.field.ro { background: transparent; border: 1px solid var(--border-soft); color: var(--fg-2); }
+
+/* AX5 large type override */
+.ax5 h1.lt { font-size: 44px; line-height: 1.1; }
+.ax5 .eyebrow, .ax5 .hint { font-size: 19px; line-height: 1.4; }
+.ax5 .card { font-size: 1.1em; }
+.ax5 .row { flex-wrap: wrap; }
+.ax5 .amount-hero .num { font-size: 56px; }
+
+html { font-family: "SF Pro Rounded", -apple-system, system-ui, sans-serif; }
+</style>
+<style id="handoff-patch">
+/* PATCH-1 font fallback: invalid var() font shorthands fell back to the UA serif; give body a system stack to inherit. */
+html,body{font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
+/* PATCH-2 run a: nav bars sat inside the status bar; pin them under the status bar (402: 62, 390: 47). */
+.device>.navbar,.device>.sheet-toolbar{position:absolute!important;top:var(--chrome-status-h);left:0;right:0}
+.device.small>.navbar,.device.small>.sheet-toolbar,.device.device--small>.navbar{top:var(--chrome-status-h-notch)}
+.device>.sheet-toolbar~.content{top:calc(var(--chrome-status-h) + var(--chrome-nav-h))}
+/* PATCH-3 run b: undefined .btn-ghost rendered as a UA button; make it a 44pt text button. */
+.btn-ghost{background:none;border:0;color:var(--amber-ink);font-weight:600;min-height:44px;cursor:pointer}
+/* PATCH-4 run b: the paper receipt stays paper at night, so its text keeps light-mode ink. */
+html.dark .receipt{--fg:#2A1A12;--fg-2:#6B5446;--meta:#7A6457;--muted:#7A6457;color:var(--fg)}
+/* PATCH-5 run c: auto-renew disclosure ran under the home indicator. */
+.pw-disclosure{margin-bottom:calc(var(--chrome-home-bottom) + var(--chrome-home-h) + 8px)}
+</style></head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif !important;">
+<div class="gallery-pad">
+  <figure class="frame-fig">
+    <figcaption>scan · P6 dark (vi)</figcaption>
+    <div class="device-frame ">
+    <div class="canvas-glow"></div>
+    <div class="grain"></div>
+    <div class="status">
+      <span class="time">9:41</span>
+      <span class="cluster"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="6" width="3" height="5" rx="0.6" fill="currentColor"/><rect x="4.5" y="4" width="3" height="7" rx="0.6" fill="currentColor"/><rect x="9" y="2" width="3" height="9" rx="0.6" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="0.6" fill="currentColor" opacity="0.35"/></svg><svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 9.6a1.1 1.1 0 100 2.2 1.1 1.1 0 000-2.2zM3.6 6.3a5.4 5.4 0 017.8 0M.9 3.6a9 9 0 0113.2 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.75" y="0.75" width="20.5" height="10.5" rx="2.7" fill="none" stroke="currentColor" stroke-opacity="0.4"/><rect x="2.25" y="2.25" width="17.5" height="7.5" rx="1.6" fill="currentColor"/><rect x="22.5" y="4" width="1.6" height="4" rx="0.8" fill="currentColor" opacity="0.4"/></svg></span>
+    </div>
+    <div class="island"></div>
+    <div class="navbar">
+      <span class="nav-side"><span class="nav-side"><button class="nav-circle" aria-label="Hủy"><svg class="icon " width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span></span>
+      <span class="nav-title">Quét hóa đơn</span>
+      <span class="nav-side trailing"></span>
+    </div>
+    <div class="content">
+    <div class="camera-bg"></div>
+    <div class="corner-guides"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+    <div class="scan-hint-pill">Đặt cả hóa đơn trong khung</div>
+    <div style="position:absolute; left:16px; right:16px; bottom:120px; z-index:6;">
+          <div class="scan-hint-pill" style="position:static; margin:0 auto 8px; width:max-content; display:flex; align-items:center; gap:6px;">
+            <span style="width:6px;height:6px;border-radius:999px;background:var(--amber);display:inline-block;"></span>Đang đọc hóa đơn
+          </div>
+          <div class="receipt" style="position:relative;">
+            <div class="receipt-glow"></div>
+            <div class="r-head">LẨU THỨ SÁU</div>
+            <div class="r-line"><span>Lẩu Thái</span><span class="amt">289.000 ₫</span></div><div class="r-line"><span>Bò nhúng giấm</span><span class="amt">185.000 ₫</span></div><div class="r-line"><span>Rau thập cẩm</span><span class="amt">65.000 ₫</span></div><div class="r-line"><span>Bia Sài Gòn x6</span><span class="amt">120.000 ₫</span></div><div class="r-line"><span>Trà đá x4</span><span class="amt">20.000 ₫</span></div>
+          </div>
+        </div>
+    <div class="scan-controls">
+      <button class="scan-side-btn" aria-label="Ảnh"><svg class="icon " width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="8.5" cy="10" r="1.6" fill="currentColor"/><path d="M4.5 16.5l5-5 3.5 3.5 2.5-2.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="capture-ring" aria-label="Chụp"><span class="fill"></span></button>
+      <button class="scan-side-btn" aria-label="Đèn"><svg class="icon " width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h5l-1 8 8-12h-5l1-8z" fill="currentColor"/></svg></button>
+    </div></div>
+    <div class="home-indicator"></div>
+  </div>
+  </figure>
+</div>
+</body>
+</html>

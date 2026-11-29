@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<title>SplitBill — Run B: Signature moments (scan, assign, settle up)</title>
+<style>
+/* ─────────────────────────────────────────────────────────────────────────
+ * design-systems/ios-native/tokens.css
+ *
+ * Machine-readable form of DESIGN.md for native iPhone screens rendered as
+ * HTML. Every value is measured on an iPhone 17/18 Pro simulator (iOS 27.2)
+ * or taken from the iOS 27 semantic colour palette.
+ *
+ * Contract for agents:
+ *   1. Paste the whole `:root { … }` block into the first <style> of every
+ *      artifact. Never redefine a token inside a component.
+ *   2. Reference tokens via var(--name). Raw hex outside this block is a
+ *      defect unless it is a brand override declared in the artifact's own
+ *      `:root` with a comment naming the app.
+ *   3. The frame is 402 CSS px wide (iPhone 18 Pro). Small device = 390,
+ *      large = 440. Never hard-code a width in a component; the frame sets it.
+ *
+ * Light is the default. Dark is opt-in per screen via [data-appearance="dark"]
+ * so one page can show the light and dark perspective side by side, and also
+ * follows the OS preference when no attribute is set.
+ * ───────────────────────────────────────────────────────────────────────── */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── Surfaces ───────────────────────────────────────────────────────── */
+  --bg: #F2F2F7;                 /* systemGroupedBackground */
+  --bg-elevated: #FFFFFF;        /* systemBackground (full-bleed screens) */
+  --surface: #FFFFFF;            /* secondarySystemGroupedBackground: rows, cards */
+  --surface-warm: #FFFFFF;       /* alias kept for schema compatibility */
+  --fill-1: rgba(120, 120, 128, 0.20);  /* systemFill */
+  --fill-2: rgba(120, 120, 128, 0.16);  /* secondarySystemFill */
+  --fill-3: rgba(118, 118, 128, 0.12);  /* tertiarySystemFill */
+  --fill-4: rgba(116, 116, 128, 0.08);  /* quaternarySystemFill */
+
+  /* ── Text ───────────────────────────────────────────────────────────── */
+  --fg: #000000;                 /* label */
+  --fg-2: #6C6C70;               /* secondaryLabel, WCAG-safe down to 11pt */
+  --meta: #8A8A8E;               /* tertiaryLabel — never body copy */
+  --muted: #C7C7CC;              /* quaternaryLabel / disabled */
+  --fg-on-accent: #FFFFFF;
+
+  /* ── Separators and borders ─────────────────────────────────────────── */
+  --sep: #E3E3E8;                /* 0.5pt hairline between rows */
+  --border: #D1D1D6;             /* control outline */
+  --border-soft: #E5E5EA;
+  --field-stroke: #CCCCCC;
+  --chevron: #C4C4C7;
+
+  /* ── Accent (override per app; this is systemBlue) ──────────────────── */
+  --accent: #007AFF;
+  --accent-hover: #0071E3;
+  --accent-active: #0060DF;
+  --accent-on: #FFFFFF;
+  --accent-soft: rgba(0, 122, 255, 0.12);
+  --focus-ring: rgba(0, 122, 255, 0.45);
+  --danger: #FF3B30;
+  --success: #34C759;
+  --warn: #FF9500;
+
+  /* ── Type ramp (pt == CSS px at 1x) ─────────────────────────────────── */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+
+  --text-large-title: 34px;  --leading-large-title: 41px;  --tracking-large-title: 0.37px;
+  --text-title-1: 28px;      --leading-title-1: 34px;
+  --text-title-2: 22px;      --leading-title-2: 28px;
+  --text-title-3: 20px;      --leading-title-3: 25px;
+  --text-headline: 17px;     --leading-headline: 22px;
+  --text-body: 17px;         --leading-body: 22px;
+  --text-callout: 16px;      --leading-callout: 21px;
+  --text-subheadline: 15px;  --leading-subheadline: 20px;
+  --text-footnote: 13px;     --leading-footnote: 18px;
+  --text-caption-1: 12px;    --leading-caption-1: 16px;
+  --text-caption-2: 11px;    --leading-caption-2: 13px;
+  --leading-tight: 1.15;
+  --tracking-display: -0.41px;
+
+  /* ── Spacing (4pt grid) ─────────────────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ── Radii ──────────────────────────────────────────────────────────── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-card: 20px;           /* inset grouped list / sheet card */
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* ── Elevation ──────────────────────────────────────────────────────── */
+  --elev-flat: none;
+  --elev-raised: 0 2px 10px rgba(0, 0, 0, 0.10);
+  --elev-ring: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+
+  /* ── Liquid Glass (navigation layer only) ───────────────────────────── */
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-strong: rgba(255, 255, 255, 0.86);
+  --glass-rim: inset 0 0.5px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --glass-shadow: 0 2px 10px rgba(0, 0, 0, 0.10);
+  --glass-blur: blur(20px) saturate(180%);
+
+  /* ── Motion ─────────────────────────────────────────────────────────── */
+  --motion-fast: 120ms;
+  --motion-base: 250ms;
+  --motion-slow: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+  /* ── Layout ─────────────────────────────────────────────────────────── */
+  --container-max: 440px;
+  --container-gutter-phone: 16px;
+  --container-gutter-tablet: 20px;
+  --container-gutter-desktop: 24px;
+  --section-y-phone: 24px;
+  --section-y-tablet: 32px;
+  --section-y-desktop: 40px;
+
+  /* ── Device frame ───────────────────────────────────────────────────── */
+  --device-w: 402px;             /* iPhone 18 Pro */
+  --device-h: 874px;
+  --device-w-small: 390px;       /* iPhone 17e */
+  --device-h-small: 844px;
+  --device-w-max: 440px;         /* iPhone 18 Pro Max */
+  --device-h-max: 956px;
+  --device-radius: 55px;
+
+  /* ── System chrome (measured, do not invent) ────────────────────────── */
+  --chrome-status-h: 62px;
+  --chrome-status-h-notch: 47px;   /* iPhone 17e, 390 x 844 */
+  --chrome-time-x-notch: 41px;     /* text box left; measured ink starts 42.7 */
+  --chrome-trailing-notch: 27px;   /* icons end 27 px from the right edge */
+  --chrome-nav-h: 44px;
+  --chrome-home-inset: 34px;
+  --chrome-time-x: 57px;
+  --chrome-trailing: 40px;
+  --chrome-icon-gap: 8.5px;
+  --chrome-island-w: 126px;
+  --chrome-island-h: 37.33px;
+  --chrome-island-y: 11px;
+  --chrome-home-w: 134px;
+  --chrome-home-h: 5px;
+  --chrome-home-bottom: 8px;
+}
+
+/* ── Dark appearance ──────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-appearance="light"]) {
+    --bg: #000000;
+    --bg-elevated: #000000;
+    --surface: #1C1C1E;
+    --surface-warm: #1C1C1E;
+    --fill-1: rgba(120, 120, 128, 0.36);
+    --fill-2: rgba(120, 120, 128, 0.32);
+    --fill-3: rgba(118, 118, 128, 0.24);
+    --fill-4: rgba(118, 118, 128, 0.18);
+
+    --fg: #FFFFFF;
+    --fg-2: #AEAEB2;
+    --meta: #8E8E93;
+    --muted: #48484A;
+
+    --sep: #38383A;
+    --border: #48484A;
+    --border-soft: #2C2C2E;
+    --field-stroke: #48484A;
+    --chevron: #5A5A5E;
+
+    --accent: #0A84FF;
+    --accent-hover: #409CFF;
+    --accent-active: #0060DF;
+    --accent-on: #FFFFFF;
+    --accent-soft: rgba(10, 132, 255, 0.18);
+    --focus-ring: rgba(10, 132, 255, 0.55);
+    --danger: #FF453A;
+    --success: #30D158;
+    --warn: #FF9F0A;
+
+    --elev-raised: 0 2px 12px rgba(0, 0, 0, 0.45);
+    --elev-ring: inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+
+    --glass: rgba(44, 44, 46, 0.72);
+    --glass-strong: rgba(44, 44, 46, 0.88);
+    --glass-rim: inset 0 0.5px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+  }
+}
+
+[data-appearance="dark"] {
+  --bg: #000000;
+  --bg-elevated: #000000;
+  --surface: #1C1C1E;
+  --surface-warm: #1C1C1E;
+  --fill-1: rgba(120, 120, 128, 0.36);
+  --fill-2: rgba(120, 120, 128, 0.32);
+  --fill-3: rgba(118, 118, 128, 0.24);
+  --fill-4: rgba(118, 118, 128, 0.18);
+
+  --fg: #FFFFFF;
+  --fg-2: #AEAEB2;
+  --meta: #8E8E93;
+  --muted: #48484A;
+
+  --sep: #38383A;
+  --border: #48484A;
+  --border-soft: #2C2C2E;
+  --field-stroke: #48484A;
+  --chevron: #5A5A5E;
+
+  --accent: #0A84FF;
+  --accent-hover: #409CFF;
+  --accent-active: #0060DF;
+  --accent-on: #FFFFFF;
+  --accent-soft: rgba(10, 132, 255, 0.18);
+  --focus-ring: rgba(10, 132, 255, 0.55);
+  --danger: #FF453A;
+  --success: #30D158;
+  --warn: #FF9F0A;
+
+  --elev-raised: 0 2px 12px rgba(0, 0, 0, 0.45);
+  --elev-ring: inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+
+  --glass: rgba(44, 44, 46, 0.72);
+  --glass-strong: rgba(44, 44, 46, 0.88);
+  --glass-rim: inset 0 0.5px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+}
+
+/* Accessibility: system settings the artifact must respect. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --fg-2: #3A3A3C;
+    --sep: #8E8E93;
+    --border: #8E8E93;
+  }
+}
+
+[data-appearance="dark"] {
+  color-scheme: dark;
+}
+
+/* ===== STYLE LAYER (Night Market) — overrides colour/type tokens above. P6: <html class="dark" data-appearance="dark"> ===== */
+/* SplitBill "Night Market" style layer. Paste AFTER the ios-native geometry :root block.
+   Light = Paper Lantern (daytime rice paper), Dark = Night Market (indigo night). Contrast pairs in DESIGN.md. */
+:root {
+  /* canvas + surfaces */
+  --bg: #FFF6E9;              /* rice paper */
+  --bg-elevated: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-warm: #FFE7C2;    /* lantern-lit paper */
+  --fg: #2A1A12;              /* lacquer ink */
+  --fg-2: #6B5446;
+  --muted: #7A6457;
+  --meta: #7A6457;
+  --sep: rgba(42, 26, 18, 0.12);
+  --border: rgba(42, 26, 18, 0.14);
+  --border-soft: rgba(42, 26, 18, 0.08);
+  --fill-1: rgba(42, 26, 18, 0.06);
+  --fill-2: rgba(42, 26, 18, 0.10);
+
+  /* brand hues (roles) */
+  --amber: #FFB547;           /* lantern: focal fill, selection, hero numerals (dark) */
+  --amber-ink: #A34B06;       /* amber as text/icon on light canvas */
+  --chili: #B8301E;           /* you owe / destructive / VietQR frame (light) */
+  --jade: #0B7356;            /* owed to you / paid */
+  --sky: #2F7FD1;             /* support, person hue */
+  --plum: #7B4FD6;            /* support, person hue */
+  --night: #120E24;
+
+  --accent: var(--amber);
+  --accent-on: #2A1A12;       /* text on amber fill: 9.52:1 */
+  --accent-soft: rgba(255, 181, 71, 0.22);
+  --success: var(--jade);
+  --danger: var(--chili);
+  --warn: var(--amber-ink);
+  --owe: var(--chili);
+  --owed: var(--jade);
+
+  /* person identity hues (avatar ring + chip fill) */
+  --person-1: #FFB547; --person-2: #FF6B5E; --person-3: #3FD9A6;
+  --person-4: #6FB8FF; --person-5: #B98CFF; --person-6: #FF8FB8;
+  --person-ink: #2A1A12;      /* initials on any person hue (all >= 6:1) */
+
+  /* gradients + texture (canvas, hero, signature, artwork, one CTA only) */
+  --grad-lantern: linear-gradient(135deg, #FFC56B 0%, #FF8A3D 55%, #E8452F 100%);
+  --grad-canvas: radial-gradient(120% 60% at 50% -10%, #FFE2B0 0%, #FFF6E9 55%);
+  --grad-glow: radial-gradient(closest-side, rgba(255, 181, 71, 0.45), rgba(255, 181, 71, 0));
+  --grain-opacity: 0.05;
+  --receipt-paper: #FFFDF7;
+  --receipt-ink: #2A1A12;
+
+  /* type voice */
+  --font-display: "SF Pro Rounded", ui-rounded, -apple-system, system-ui, sans-serif;
+  --numerals: tabular-nums;
+}
+
+html.dark, html[data-appearance="dark"] {
+  --bg: #120E24;              /* indigo night */
+  --bg-elevated: #241C42;
+  --surface: #1C1636;
+  --surface-warm: #2E2350;
+  --fg: #FFF4E2;              /* warm lantern cream: 17.32:1 */
+  --fg-2: #C9BBD9;            /* 10.41:1 */
+  --muted: #8E80A8;           /* 5.21:1 */
+  --meta: #8E80A8;
+  --sep: rgba(255, 244, 226, 0.12);
+  --border: rgba(255, 244, 226, 0.14);
+  --border-soft: rgba(255, 244, 226, 0.08);
+  --fill-1: rgba(255, 244, 226, 0.06);
+  --fill-2: rgba(255, 244, 226, 0.10);
+
+  --amber-ink: #FFB547;       /* 10.73:1 */
+  --chili: #FF6B5E;           /* 6.75:1 */
+  --jade: #3FD9A6;            /* 10.49:1 */
+  --sky: #6FB8FF;
+  --plum: #B98CFF;
+  --accent-on: #1A0F05;
+
+  --grad-canvas: radial-gradient(120% 60% at 50% -10%, #3A2A5E 0%, #120E24 60%);
+  --grad-glow: radial-gradient(closest-side, rgba(255, 181, 71, 0.35), rgba(255, 181, 71, 0));
+  --grain-opacity: 0.07;
+  --receipt-paper: #FFF4E2;   /* the receipt stays paper at night: lit by the lantern */
+  --receipt-ink: #2A1A12;
+}
+
+body { margin:0; font-family:-apple-system,system-ui,sans-serif; background:#efe9de; color:var(--fg); }
+header { padding:32px 40px 8px; }
+header h1 { font:700 28px/1.3 var(--font-display); margin:0 0 4px; }
+header p { font:400 15px/1.5 var(--font-body); color:#5b554c; max-width:720px; margin:0; }
+main { padding: 8px 40px 60px; }
+section { margin-top: 36px; }
+section h2 { font:700 20px/1.3 var(--font-display); margin:0 0 14px; color:#2a1a12; }
+.th-grid { display:flex; flex-wrap:wrap; gap:22px; }
+.th { display:flex; flex-direction:column; gap:8px; text-decoration:none; width:201px; }
+.th iframe { width:201px; height:437px; border:1px solid rgba(0,0,0,0.12); border-radius:24px; background:#fff; pointer-events:none; }
+.th-cap { font:600 12px/1.3 var(--font-body); color:#55504a; text-align:center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SplitBill — Run B: the three signature moments</h1>
+  <p>Night Market (dark) / Paper Lantern (light). This run owns Scan (incl. the receipt-printing moment), Assign (tap-to-assign hero) and Settle up (VietQR ticket), plus their P1–P6 perspectives. See states-b.md, motion-b.md, strings-b.md and acceptance-b.json alongside this file.</p>
+</header>
+<main>
+<section>
+          <h2>Scan</h2>
+          <div class="th-grid"><a class="th" href="screens/scan.p2.html">
+              <iframe src="screens/scan.p2.html" loading="lazy"></iframe>
+              <span class="th-cap">P2 default (vi)</span>
+            </a><a class="th" href="screens/scan-reading.p2.html">
+              <iframe src="screens/scan-reading.p2.html" loading="lazy"></iframe>
+              <span class="th-cap">P2 reading · signature 1 (vi)</span>
+            </a><a class="th" href="screens/scan.p3.html">
+              <iframe src="screens/scan.p3.html" loading="lazy"></iframe>
+              <span class="th-cap">P3 dense &amp; edge (en, 390)</span>
+            </a><a class="th" href="screens/scan.p4.html">
+              <iframe src="screens/scan.p4.html" loading="lazy"></iframe>
+              <span class="th-cap">P4 permission denied (vi)</span>
+            </a><a class="th" href="screens/scan.p5.html">
+              <iframe src="screens/scan.p5.html" loading="lazy"></iframe>
+              <span class="th-cap">P5 accessibility AX5 (vi)</span>
+            </a><a class="th" href="screens/scan.p6.html">
+              <iframe src="screens/scan.p6.html" loading="lazy"></iframe>
+              <span class="th-cap">P6 dark (vi)</span>
+            </a></div>
+        </section><section>
+          <h2>Receipt review</h2>
+          <div class="th-grid"><a class="th" href="screens/review.p2.html">
+              <iframe src="screens/review.p2.html" loading="lazy"></iframe>
+              <span class="th-cap">P2 default · match (vi)</span>
+            </a><a class="th" href="screens/review.p3.html">
+              <iframe src="screens/review.p3.html" loading="lazy"></iframe>
+              <span class="th-cap">P3 dense &amp; edge · mismatch (en, 390)</span>
+            </a><a class="th" href="screens/review.p4.html">
+              <iframe src="screens/review.p4.html" loading="lazy"></iframe>
+              <span class="th-cap">P4 OCR failed (vi)</span>
+            </a><a class="th" href="screens/review.p5.html">
+              <iframe src="screens/review.p5.html" loading="lazy"></iframe>
+              <span class="th-cap">P5 accessibility AX5 (vi)</span>
+            </a><a class="th" href="screens/review.p6.html">
+              <iframe src="screens/review.p6.html" loading="lazy"></iframe>
+              <span class="th-cap">P6 dark (vi)</span>
+            </a></div>
+        </section><section>
+          <h2>Assign (hero)</h2>
+          <div class="th-grid"><a class="th" href="screens/assign.p1.html">
+              <iframe src="screens/assign.p1.html" loading="lazy"></iframe>
+              <span class="th-cap">P1 nothing assigned (vi)</span>
+            </a><a class="th" href="screens/assign.p2.html">
+              <iframe src="screens/assign.p2.html" loading="lazy"></iframe>
+              <span class="th-cap">P2 default · signature 2 (vi)</span>
+            </a><a class="th" href="screens/assign.p3.html">
+              <iframe src="screens/assign.p3.html" loading="lazy"></iframe>
+              <span class="th-cap">P3 dense &amp; edge (en, 390)</span>
+            </a><a class="th" href="screens/assign.p5.html">
+              <iframe src="screens/assign.p5.html" loading="lazy"></iframe>
+              <span class="th-cap">P5 accessibility AX5 (vi)</span>
+            </a><a class="th" href="screens/assign.p6.html">
+              <iframe src="screens/assign.p6.html" loading="lazy"></iframe>
+              <span class="th-cap">P6 dark (vi)</span>
+            </a></div>
+        </section><section>
+          <h2>Expense editor</h2>
+          <div class="th-grid"><a class="th" href="screens/expense.p2.html">
+              <iframe src="screens/expense.p2.html" loading="lazy"></iframe>
+              <span class="th-cap">P2 manual add (vi)</span>
+            </a><a class="th" href="screens/expense-detail.p2.html">
+              <iframe src="screens/expense-detail.p2.html" loading="lazy"></iframe>
+              <span class="th-cap">expense-detail P2 read mode (vi)</span>
+            </a><a class="th" href="screens/expense.p3.html">
+              <iframe src="screens/expense.p3.html" loading="lazy"></iframe>
+              <span class="th-cap">P3 Exact mode edge (en, 390)</span>
+            </a><a class="th" href="screens/expense.p4.html">
+              <iframe src="screens/expense.p4.html" loading="lazy"></iframe>
+              <span class="th-cap">P4 offline (vi)</span>
+            </a><a class="th" href="screens/expense.p5.html">
+              <iframe src="screens/expense.p5.html" loading="lazy"></iframe>
+              <span class="th-cap">P5 accessibility AX5 (vi)</span>
+            </a><a class="th" href="screens/expense.p6.html">
+              <iframe src="screens/expense.p6.html" loading="lazy"></iframe>
+              <span class="th-cap">P6 dark (vi)</span>
+            </a></div>
+        </section><section>
+          <h2>Balances</h2>
+          <div class="th-grid"><a class="th" href="screens/balances.p1.html">
+              <iframe src="screens/balances.p1.html" loading="lazy"></iframe>
+              <span class="th-cap">P1 all settled (vi)</span>
+            </a><a class="th" href="screens/balances.p2.html">
+              <iframe src="screens/balances.p2.html" loading="lazy"></iframe>
+              <span class="th-cap">P2 default (vi)</span>
+            </a><a class="th" href="screens/balances.p3.html">
+              <iframe src="screens/balances.p3.html" loading="lazy"></iframe>
+              <span class="th-cap">P3 dense &amp; edge (en, 390)</span>
+            </a><a class="th" href="screens/balances.p4.html">
+              <iframe src="screens/balances.p4.html" loading="lazy"></iframe>
+              <span class="th-cap">P4 offline/loading (vi)</span>
+            </a><a class="th" href="screens/balances.p5.html">
+              <iframe src="screens/balances.p5.html" loading="lazy"></iframe>
+              <span class="th-cap">P5 accessibility AX5 (vi)</span>
+            </a><a class="th" href="screens/balances.p6.html">
+              <iframe src="screens/balances.p6.html" loading="lazy"></iframe>
+              <span class="th-cap">P6 dark (vi)</span>
+            </a></div>
+        </section><section>
+          <h2>Settle up</h2>
+          <div class="th-grid"><a class="th" href="screens/settle.p2.html">
+              <iframe src="screens/settle.p2.html" loading="lazy"></iframe>
+              <span class="th-cap">P2 VietQR ticket · signature 3 (vi)</span>
+            </a><a class="th" href="screens/settle-paid.p2.html">
+              <iframe src="screens/settle-paid.p2.html" loading="lazy"></iframe>
+              <span class="th-cap">settle-paid P2 after mark as paid (vi)</span>
+            </a><a class="th" href="screens/settle.p3.html">
+              <iframe src="screens/settle.p3.html" loading="lazy"></iframe>
+              <span class="th-cap">P3 dense &amp; edge (en, 390)</span>
+            </a><a class="th" href="screens/settle.p4.html">
+              <iframe src="screens/settle.p4.html" loading="lazy"></iframe>
+              <span class="th-cap">P4 no bank linked (vi)</span>
+            </a><a class="th" href="screens/settle.p5.html">
+              <iframe src="screens/settle.p5.html" loading="lazy"></iframe>
+              <span class="th-cap">P5 accessibility AX5 (vi)</span>
+            </a><a class="th" href="screens/settle.p6.html">
+              <iframe src="screens/settle.p6.html" loading="lazy"></iframe>
+              <span class="th-cap">P6 dark (vi)</span>
+            </a></div>
+        </section>
+</main>
+</body>
+</html>
