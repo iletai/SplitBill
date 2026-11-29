@@ -1,0 +1,30 @@
+name: Deploy Dev (TestFlight)
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    uses: iletai/ios-shared/.github/workflows/ios-testflight.yml@main
+    with:
+      environment: dev
+      xcode-version: latest-stable
+      xcconfig-secrets: MICROCMS_API_KEY
+    secrets: inherit
+
+  # Sibling job: shows the screens on this run page; never gates the build.
+  gallery:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/ui-gallery.yml
+    with:
+      xcode-version: latest-stable
+      xcconfig-secrets: MICROCMS_API_KEY
+    secrets: inherit
