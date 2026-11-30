@@ -27,6 +27,7 @@ struct SplitBillApp: App {
                 .environment(deepLinks)
                 .environment(sync)
                 .task { sync.startWatching(context: container.mainContext) }
+                .onAppear { KeyboardDismisser.install() }
                 .onReceive(NotificationCenter.default.publisher(for: ModelContext.didSave)) { _ in
                     SnapshotWriter.write(context: container.mainContext)
                     Task { await sync.pushShared(context: container.mainContext) }

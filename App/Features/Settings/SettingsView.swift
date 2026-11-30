@@ -20,6 +20,7 @@ struct SettingsView: View {
             aboutSection
             PurchasesSection()
         }
+        .keyboardDismissible()
         .scrollContentBackground(.hidden)
         .canvasBackground()
         .navigationTitle("settings.title")

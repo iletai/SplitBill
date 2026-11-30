@@ -36,6 +36,7 @@ struct ReceiptReviewView: View {
             }
             .padding(Spacing.lg)
         }
+        .keyboardDismissible()
         .canvasBackground()
         .navigationTitle("rv.title")
         .navigationBarTitleDisplayMode(.inline)

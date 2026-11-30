@@ -36,7 +36,7 @@ struct ExpenseEditorView: View {
                 }
                 .padding(Spacing.lg)
             }
-            .scrollDismissesKeyboard(.interactively)
+            .keyboardDismissible()
             .canvasBackground()
             .navigationTitle(expense == nil ? "ex.title.new" : "ex.title.edit")
             .navigationBarTitleDisplayMode(.inline)

@@ -28,4 +28,37 @@ final nonisolated class CoreFlowUITests: XCTestCase {
         app.buttons["expense.save"].tap()
         XCTAssertTrue(app.staticTexts["Cafe"].waitForExistence(timeout: 10))
     }
+
+    /// Keyboard must release on tap outside the field and via the Done button above the keyboard.
+    @MainActor
+    func testKeyboardDismissesOnTapOutsideAndDone() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-hasCompletedOnboarding", "YES", "-seedDemo"]
+        app.launch()
+
+        let card = app.buttons["group.Lẩu thứ Sáu"]
+        XCTAssertTrue(card.waitForExistence(timeout: 15))
+        card.tap()
+        app.buttons["group.add"].tap()
+
+        let title = app.textFields["expense.title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        title.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+
+        app.navigationBars.firstMatch.tap()   // tap outside the field
+        XCTAssertTrue(waitForKeyboardToHide(app), "keyboard stays after tapping outside the field")
+
+        title.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        app.buttons["keyboard.done"].tap()
+        XCTAssertTrue(waitForKeyboardToHide(app), "keyboard stays after Done")
+    }
+
+    @MainActor
+    private func waitForKeyboardToHide(_ app: XCUIApplication) -> Bool {
+        let gone = NSPredicate(format: "exists == false")
+        let wait = XCTNSPredicateExpectation(predicate: gone, object: app.keyboards.firstMatch)
+        return XCTWaiter().wait(for: [wait], timeout: 5) == .completed
+    }
 }
