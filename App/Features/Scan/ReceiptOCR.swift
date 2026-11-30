@@ -16,11 +16,17 @@ enum ReceiptOCR {
             request.usesLanguageCorrection = true
             request.recognitionLanguages = supportedLanguages(for: request)
             request.customWords = receiptVocabulary
-            try VNImageRequestHandler(cgImage: cgImage, orientation: .up).perform([request])
-            let boxes = (request.results ?? []).compactMap { observation -> TextBox? in
+            try VNImageRequestHandler(cgImage: cgImage, orientation: CGImagePropertyOrientation(image.imageOrientation)).perform([request])
+            // Vision reports boxes in the upright image; rotate swaps width/height for the sideways orientations.
+            let sideways = [.left, .leftMirrored, .right, .rightMirrored].contains(image.imageOrientation)
+            let size = sideways ? CGSize(width: cgImage.height, height: cgImage.width) : CGSize(width: cgImage.width, height: cgImage.height)
+            let observations = request.results ?? []
+            let boxes = observations.compactMap { observation -> TextBox? in
                 observation.topCandidates(1).first.map { TextBox(text: $0.string, rect: observation.boundingBox) }
             }
-            lines += TextRows.group(boxes)
+            // Photos of receipts are rarely level: straighten by the median baseline angle before grouping rows.
+            let angles = observations.map { atan2(($0.topRight.y - $0.topLeft.y) * size.height, ($0.topRight.x - $0.topLeft.x) * size.width) }
+            lines += TextRows.group(TextRows.deskew(boxes, angle: TextRows.medianAngle(angles), imageSize: size))
         }
         return lines
     }
@@ -34,5 +40,21 @@ enum ReceiptOCR {
         let supported = (try? request.supportedRecognitionLanguages()) ?? []
         let wanted = ["vi-VT", "en-US"].filter { supported.contains($0) }
         return wanted.isEmpty ? ["en-US"] : wanted
+    }
+}
+
+private extension CGImagePropertyOrientation {
+    init(_ orientation: UIImage.Orientation) {
+        switch orientation {
+        case .up: self = .up
+        case .upMirrored: self = .upMirrored
+        case .down: self = .down
+        case .downMirrored: self = .downMirrored
+        case .left: self = .left
+        case .leftMirrored: self = .leftMirrored
+        case .right: self = .right
+        case .rightMirrored: self = .rightMirrored
+        @unknown default: self = .up
+        }
     }
 }

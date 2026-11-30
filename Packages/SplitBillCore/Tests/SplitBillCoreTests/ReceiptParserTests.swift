@@ -113,4 +113,115 @@ struct ReceiptParserTests {
         #expect(parsed.items[0].price == dec("4.50"))
         #expect(parsed.printedTotal == dec("8.37"))
     }
+
+    // MARK: Real bill: GYU SACHI (iPOS), photographed 2026-11-30. Lines are the exact Vision output.
+
+    static let gyuSachi = [
+        "GYU SACHI", "404 Nguyễn Tri Phương, Đà Năng", "Tel:096 46 96465", "Bàn: PHIẾU TẠM TINH",
+        "KHU B - B0З SL khách: 6", "Ngày: 19/11/2026 T.Ngân: Thu Ngân 1", "Số HĐ: Phục vụ: THẢO MY-PV",
+        "Giờ vào: 19:24 Giờ ra: 19/11/2026 21:18", "Tên món SL Đ. Giá • VAT T. Tiền",
+        "BUFFET 389K 4 389 000 8% 1 680 480", "Cocacola 2 25 000 10% 55 000",
+        "Thành tiên: 1 735 480", "Chiết khấu tiền mặt : 420 120", "Tổng Tiền Thanh Toán : 1 315 360",
+        "Lưu ý : Hóa đơn chỉ xuất trong ngày!!", "Xin quý khách vui lòng cung cấp Voucher trước", "khi thanh toán",
+        "Xin cám ơn và hẹn gặp lại !", "Phần mềm iPOS www.iPOSDaNang.vn Tel: 07 0708 0708"
+    ]
+
+    @Test func gyuSachiBill() {
+        let parsed = ReceiptParser.parse(lines: Self.gyuSachi)
+        #expect(parsed.items.map(\.name) == ["BUFFET 389K", "Cocacola"])
+        #expect(parsed.items.map(\.quantity) == [4, 2])
+        #expect(parsed.items.map(\.price) == [dec("1680480"), dec("55000")])
+        #expect(parsed.subtotal == dec("1735480"))
+        #expect(parsed.charges == [Charge(kind: .discount, value: .fixed(420120))])
+        #expect(parsed.printedTotal == dec("1315360"))
+    }
+
+    @Test func spaceGroupedThousands() {
+        #expect(ReceiptParser.parse(lines: ["Phở bò 2 65 000 130 000", "Tổng cộng 130 000"]).items.first?.price == dec("130000"))
+        #expect(ReceiptParser.parse(lines: ["Lẩu 1 489 000"]).items.first?.price == dec("489000"))
+    }
+
+    @Test func europeanAndNegativeAmounts() {
+        #expect(ReceiptParser.amount("1.234,56") == dec("1234.56"))
+        #expect(ReceiptParser.amount("1,234.56") == dec("1234.56"))
+        let parsed = ReceiptParser.parse(lines: ["Pasta 12,50", "Promo -2,00", "Total 10,50"])
+        #expect(parsed.items.count == 1)
+        #expect(parsed.charges == [Charge(kind: .discount, value: .fixed(2))])
+        #expect(parsed.printedTotal == dec("10.50"))
+    }
+
+    @Test func currencySymbolsAndSuggestedTipAreHandled() {
+        let parsed = ReceiptParser.parse(lines: [
+            "Burger $14.00", "2 Fries $7.00", "Subtotal $21.00", "Tax 8.25% $1.73", "Tip 18% $3.78",
+            "Suggested tip 18% $3.78 20% $4.20 22% $4.62", "Total $26.51"
+        ])
+        #expect(parsed.items.map(\.name) == ["Burger", "Fries"])
+        #expect(parsed.items[1].quantity == 2)
+        #expect(parsed.charges.count == 2)
+        #expect(parsed.printedTotal == dec("26.51"))
+    }
+
+    @Test func paymentLinesAreNotItems() {
+        let parsed = ReceiptParser.parse(lines: ["Sữa tươi 18 000", "Tổng tiền 18 000", "Tiền khách đưa 20 000", "Tiền thừa 2 000", "Cash 20.00", "Change 2.00"])
+        #expect(parsed.items.map(\.name) == ["Sữa tươi"])
+        #expect(parsed.printedTotal == dec("18000"))
+    }
+
+    // MARK: Layouts found with rendered receipts (Vision OCR of rotated, noisy images)
+
+    @Test func vatIncludedNoteIsInformationOnly() {
+        let parsed = ReceiptParser.parse(lines: ["2 x Fish & Chips £26.00", "Subtotal £26.00", "Service charge 12.5% £3.25", "Total £29.25", "VAT 20% included £4.88"])
+        #expect(parsed.charges == [Charge(kind: .service, value: .percent(12.5))])
+        #expect(parsed.printedTotal == dec("29.25"))
+    }
+
+    @Test func amountPayableIsTheTotalAndMerchandiseTotalIsTheSubtotal() {
+        let parsed = ReceiptParser.parse(lines: ["Cơm tấm 2 45,000 90,000", "Trà đá 4 5,000 20,000", "Tổng tiền hàng: 110,000", "Giảm giá: 10,000", "Khách cần trả: 100,000", "Tiền khách đưa: 150,000"])
+        #expect(parsed.items.count == 2)
+        #expect(parsed.subtotal == dec("110000"))
+        #expect(parsed.charges == [Charge(kind: .discount, value: .fixed(10000))])
+        #expect(parsed.printedTotal == dec("100000"))
+    }
+
+    @Test func twoLineSupermarketItems() {
+        let parsed = ReceiptParser.parse(lines: ["Sữa tươi TH 1L", "2 x 32.500 65.000", "Bánh mì sandwich", "1 x 18.000 18.000", "TỔNG TIỀN: 83.000"])
+        #expect(parsed.items.map(\.name) == ["Sữa tươi TH 1L", "Bánh mì sandwich"])
+        #expect(parsed.items.map(\.quantity) == [2, 1])
+        #expect(parsed.items.map(\.price) == [dec("65000"), dec("18000")])
+    }
+
+    @Test func germanAndFrenchKeywords() {
+        let de = ReceiptParser.parse(lines: ["2 Cappuccino 7,60 EUR", "Zwischensumme 7,60 EUR", "MwSt 19% 1,44 EUR", "Gesamt 9,04 EUR"])
+        #expect(de.items.count == 1)
+        #expect(de.subtotal == dec("7.60"))
+        #expect(de.charges == [Charge(kind: .tax, value: .percent(19))])
+        #expect(de.printedTotal == dec("9.04"))
+        let fr = ReceiptParser.parse(lines: ["1 Café 2,50", "Sous-total 2,50", "TVA 10% 0,25", "Pourboire 0,50", "Total TTC 2,75"])
+        #expect(fr.items.count == 1)
+        #expect(fr.charges.count == 2)
+        #expect(fr.printedTotal == dec("2.75"))
+    }
+
+    @Test func toppingPlusSignIsDropped() {
+        #expect(ReceiptParser.parse(lines: ["+ Thạch Cà Phê 10,000"]).items.first?.name == "Thạch Cà Phê")
+    }
+
+    @Test func inclusiveTaxIsNotAddedTwice() {
+        let de = ReceiptParser.parse(lines: ["2 Cappuccino 7,60 EUR", "1 Apfelstrudel 4,90 EUR", "Zwischensumme 12,50 EUR", "MwSt 19% 2,00 EUR", "Total 12,50 EUR"])
+        #expect(de.charges.isEmpty)
+        let us = ReceiptParser.parse(lines: ["Burger $10.00", "Subtotal $10.00", "Tax 10% $1.00", "Total $11.00"])
+        #expect(us.charges == [Charge(kind: .tax, value: .percent(10))])
+    }
+
+    /// Exact Vision rows of rendered, tilted receipts before deskew: labels and values on separate rows, values above labels.
+    @Test func splitRowsFromTiltedPhotos() {
+        let uk = ReceiptParser.parse(lines: ["2 x Fish & Chips £26.00", "1 x Sticky Toffee Pudding £6.50", "Subtotal", "£43.50", "Service charge 12.5% £5.44", "Total", "£48.94", "VAT 20% included", "£8.16", "Card ending 4242"])
+        #expect(uk.items.count == 2)
+        #expect(uk.subtotal == dec("43.50"))
+        #expect(uk.charges == [Charge(kind: .service, value: .percent(12.5))])
+        #expect(uk.printedTotal == dec("48.94"))
+        let vn = ReceiptParser.parse(lines: ["Sữa tươi TH 1L", "2 x 32.500 65.000", "Nước suôi Aquafina", "3 x 6.000 18.000", "TỔNG TIỀN : 83.000", "200.000", "Tiền mặt :", "99.000", "Tiền thừa:", "Điểm tích lũy: 101"])
+        #expect(vn.items.map(\.price) == [dec("65000"), dec("18000")])
+        #expect(vn.printedTotal == dec("83000"))
+    }
 }
