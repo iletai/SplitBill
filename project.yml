@@ -124,6 +124,14 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: SplitBill
         INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 iletai"
+      configs:
+        # The shared fastlane lane only signs targets listed by the scheme build settings (the app), so the widget
+        # must pin its own match profile for Release-* archives.
+        release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: Apple Distribution
+          DEVELOPMENT_TEAM: AP58YLHQ2S
+          PROVISIONING_PROFILE_SPECIFIER: match AppStore $(APP_BUNDLE_IDENTIFIER).widgets
     info:
       path: Widgets/Info.plist
       properties:
