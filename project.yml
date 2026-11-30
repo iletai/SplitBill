@@ -35,6 +35,8 @@ configFiles:
 
 # Own libraries (versions + integration snippets): skill `iletai-libs`; new_app.sh --with adds them here.
 packages:
+  SplitBillCore:
+    path: Packages/SplitBillCore
   BaseNavigationStack:
     url: https://github.com/iletai/BaseNavigationStack.git
     from: 2.1.0
@@ -58,6 +60,7 @@ targets:
         debug:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) DEBUG
     dependencies:
+      - package: SplitBillCore
       - package: BaseNavigationStack
       - package: AppUpdateKit
     info:
@@ -132,6 +135,7 @@ schemes:
       targets:
         - SplitBillTests
         - SplitBillUITests
+        - package: SplitBillCore/SplitBillCoreTests
     profile:
       config: Release-Dev
     analyze:
