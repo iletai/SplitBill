@@ -9,6 +9,6 @@ CODE_SIGN_ENTITLEMENTS = Config/Entitlements/SplitBill-Dev.entitlements
 SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) DEV
 APP_STORE_URL =
 // Dev ASC record's subscription group id; keep App/StoreKit/Products.storekit's group id identical.
-SUBSCRIPTION_GROUP_ID = 21000001
+SUBSCRIPTION_GROUP_ID = 22645647
 // microCMS tenant serving the `app-update` object API (Dev backend); the GET-only key goes in Secrets.xcconfig.
 MICROCMS_SERVICE_DOMAIN = splitbill
