@@ -15,6 +15,7 @@ enum ReceiptOCR {
             request.recognitionLevel = .accurate
             request.usesLanguageCorrection = true
             request.recognitionLanguages = supportedLanguages(for: request)
+            request.customWords = receiptVocabulary
             try VNImageRequestHandler(cgImage: cgImage, orientation: .up).perform([request])
             let boxes = (request.results ?? []).compactMap { observation -> TextBox? in
                 observation.topCandidates(1).first.map { TextBox(text: $0.string, rect: observation.boundingBox) }
@@ -23,6 +24,10 @@ enum ReceiptOCR {
         }
         return lines
     }
+
+    /// Terms the parser keys on; biases the language model away from near-miss words on thermal paper.
+    private static let receiptVocabulary = ["Tổng cộng", "Tạm tính", "Thành tiền", "Đơn giá", "Số lượng", "Phí dịch vụ", "Phụ thu",
+                                            "Giảm giá", "Khuyến mãi", "Chiết khấu", "VAT", "GTGT", "Thuế", "Hóa đơn", "Thanh toán"]
 
     /// Vietnamese first, English as fallback; only languages this OS build supports are requested.
     private static func supportedLanguages(for request: VNRecognizeTextRequest) -> [String] {
