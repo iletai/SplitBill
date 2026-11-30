@@ -1,48 +1,48 @@
 [
   {
-    "screenshot": "raw/01-home.png",
-    "title": "Transform Your Sleep",
-    "subtitle": "AI-powered sleep experiments",
-    "gradient": "purple-night",
-    "device": "iphone-17-pro",
-    "filename": "01-home.png"
-  },
-  {
-    "screenshot": "raw/02-stats.png",
-    "title": "Deep Insights",
-    "subtitle": "Understand your sleep patterns",
-    "gradient": "teal-ocean",
-    "device": "iphone-17-pro",
-    "filename": "02-stats.png"
-  },
-  {
-    "screenshot": "raw/03-detail.png",
-    "title": "Every Detail Matters",
-    "subtitle": "Hour-by-hour breakdown",
-    "gradient": "rose-gold",
-    "device": "iphone-17-pro",
-    "filename": "03-detail.png"
-  },
-  {
-    "screenshot": "raw/04-settings.png",
-    "title": "Your Preferences",
-    "subtitle": "Personalized for you",
-    "gradient": "morning-sky",
-    "device": "iphone-17-pro",
-    "filename": "04-settings.png"
-  },
-  {
-    "screenshot": "raw/05-onboarding.png",
-    "title": "Get Started in Seconds",
-    "subtitle": "No setup required",
+    "screenshot": "raw/01-groups.png",
+    "title": "Split every bill",
+    "subtitle": "Groups, balances and who owes whom",
     "gradient": "coral-burst",
     "device": "iphone-17-pro",
-    "filename": "05-onboarding.png"
+    "filename": "01-groups.png"
+  },
+  {
+    "screenshot": "raw/02-scan.png",
+    "title": "Scan the receipt",
+    "subtitle": "Items, VAT and service read for you",
+    "gradient": "purple-night",
+    "device": "iphone-17-pro",
+    "filename": "02-scan.png"
+  },
+  {
+    "screenshot": "raw/03-assign.png",
+    "title": "Tap who had what",
+    "subtitle": "Everyone sees their exact share",
+    "gradient": "morning-sky",
+    "device": "iphone-17-pro",
+    "filename": "03-assign.png"
+  },
+  {
+    "screenshot": "raw/04-settle.png",
+    "title": "Pay with VietQR",
+    "subtitle": "Amount and note filled in",
+    "gradient": "teal-ocean",
+    "device": "iphone-17-pro",
+    "filename": "04-settle.png"
+  },
+  {
+    "screenshot": "raw/05-balances.png",
+    "title": "Fewer transfers",
+    "subtitle": "Households count as one",
+    "gradient": "rose-gold",
+    "device": "iphone-17-pro",
+    "filename": "05-balances.png"
   },
   {
     "screenshot": "raw/06-paywall.png",
-    "title": "Unlock Everything",
-    "subtitle": "Premium features await",
+    "title": "SplitBill Pro",
+    "subtitle": "Unlimited scans, export and charts",
     "gradient": "deep-space",
     "device": "iphone-17-pro",
     "filename": "06-paywall.png"

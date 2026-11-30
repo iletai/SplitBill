@@ -7,8 +7,8 @@ Usage:
   # Single screenshot
   python3 compose_screenshot.py \
     --screenshot raw-home.png \
-    --title "Transform Your Sleep" \
-    --subtitle "AI-powered sleep experiments" \
+    --title "Split every bill" \
+    --subtitle "Groups, balances and who owes whom" \
     --gradient "purple-night" \
     --device "iphone-17-pro" \
     --output 01-home.png

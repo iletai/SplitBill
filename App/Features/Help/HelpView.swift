@@ -38,6 +38,8 @@ struct HelpView: View {
 
             legalSection
         }
+        .scrollContentBackground(.hidden)
+        .canvasBackground()
         .navigationTitle("help.title")
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("help.root")
@@ -65,10 +67,12 @@ private struct FAQ: Identifiable {
 
     static var all: [FAQ] {
         [
-            FAQ(id: 0, questionKey: "help.question.1", answerKey: "help.answer.1"),
-            FAQ(id: 1, questionKey: "help.question.2", answerKey: "help.answer.2"),
-            FAQ(id: 2, questionKey: "help.question.3", answerKey: "help.answer.3"),
-            FAQ(id: 3, questionKey: "help.question.4", answerKey: "help.answer.4")
+            FAQ(id: 0, questionKey: "help.q1", answerKey: "help.a1"),
+            FAQ(id: 1, questionKey: "help.q2", answerKey: "help.a2"),
+            FAQ(id: 2, questionKey: "help.q3", answerKey: "help.a3"),
+            FAQ(id: 3, questionKey: "help.q4", answerKey: "help.a4"),
+            FAQ(id: 4, questionKey: "help.q5", answerKey: "help.a5"),
+            FAQ(id: 5, questionKey: "help.q6", answerKey: "help.a6")
         ]
     }
 }

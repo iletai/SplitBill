@@ -21,6 +21,8 @@ struct AboutView: View {
                     .foregroundStyle(.secondary)
             }
         }
+        .scrollContentBackground(.hidden)
+        .canvasBackground()
         .navigationTitle("about.title")
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("about.root")

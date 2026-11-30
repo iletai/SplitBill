@@ -17,7 +17,7 @@ struct OnboardingView: View {
             HStack {
                 Spacer()
                 if page < pages.count - 1 {
-                    Button("onboarding.skip") { onFinish() }
+                    Button("onb.skip") { onFinish() }
                         .accessibilityIdentifier("onboarding.skip")
                 }
             }
@@ -35,14 +35,14 @@ struct OnboardingView: View {
             HStack(spacing: 8) {
                 ForEach(pages) { item in
                     Circle()
-                        .fill(item.id == page ? Color.accentColor : Color.secondary.opacity(0.3))
+                        .fill(item.id == page ? Color(.lantern) : Color(.fill2))
                         .frame(width: 8, height: 8)
                         .accessibilityHidden(true)
                 }
             }
             .padding(.bottom, 24)
 
-            Button(page == pages.count - 1 ? "onboarding.getStarted" : "onboarding.continue") {
+            Button(page == pages.count - 1 ? "onb.start" : "onb.next") {
                 if page == pages.count - 1 {
                     onFinish()
                 } else {
@@ -51,27 +51,26 @@ struct OnboardingView: View {
                     }
                 }
             }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
+            .buttonStyle(.lantern)
             .padding(.horizontal, 24)
             .padding(.bottom, 32)
             .accessibilityIdentifier("onboarding.primary")
         }
-        .background(Color(uiColor: .systemBackground))
+        .canvasBackground()
     }
 }
 
 private struct OnboardingPage: Identifiable {
     let id: Int
-    let systemImage: String
+    let image: ImageResource
     let titleKey: LocalizedStringKey
     let bodyKey: LocalizedStringKey
 
     static var all: [OnboardingPage] {
         [
-            OnboardingPage(id: 0, systemImage: "sparkles", titleKey: "onboarding.title.1", bodyKey: "onboarding.body.1"),
-            OnboardingPage(id: 1, systemImage: "lock.shield", titleKey: "onboarding.title.2", bodyKey: "onboarding.body.2"),
-            OnboardingPage(id: 2, systemImage: "slider.horizontal.3", titleKey: "onboarding.title.3", bodyKey: "onboarding.body.3")
+            OnboardingPage(id: 0, image: .onboarding1Table, titleKey: "onb.1.title", bodyKey: "onb.1.body"),
+            OnboardingPage(id: 1, image: .onboarding2Scan, titleKey: "onb.2.title", bodyKey: "onb.2.body"),
+            OnboardingPage(id: 2, image: .onboarding3Qr, titleKey: "onb.3.title", bodyKey: "onb.3.body")
         ]
     }
 }
@@ -79,20 +78,19 @@ private struct OnboardingPage: Identifiable {
 private struct OnboardingPageView: View {
     let page: OnboardingPage
 
-    @ScaledMetric(relativeTo: .largeTitle) private var iconSize = 64
-
     var body: some View {
         VStack(spacing: 24) {
-            Image(systemName: page.systemImage)
-                .font(.system(size: iconSize, weight: .semibold))
-                .foregroundStyle(.tint)
+            Image(page.image)
+                .resizable()
+                .scaledToFit()
+                .frame(maxHeight: 280)
                 .accessibilityHidden(true)
             Text(page.titleKey)
-                .font(.largeTitle.bold())
+                .displayFont(.largeTitle)
                 .multilineTextAlignment(.center)
             Text(page.bodyKey)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color(.inkSecondary))
                 .multilineTextAlignment(.center)
         }
         .padding(.horizontal, 32)

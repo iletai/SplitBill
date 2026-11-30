@@ -35,6 +35,7 @@ struct GroupDetailView: View {
                     Button("exp.title", systemImage: "square.and.arrow.up") {
                         _ = isPro ? router.present(sheet: .export(group.id)) : router.present(cover: .paywall)
                     }
+                    .accessibilityIdentifier("group.export")
                 } label: {
                     Label("common.more", systemImage: "ellipsis.circle")
                 }

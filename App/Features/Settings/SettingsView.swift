@@ -8,21 +8,27 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.requestReview) private var requestReview
     @AppStorage(AppAppearance.storageKey) private var appearance = AppAppearance.system.rawValue
+    var showsDone = true
 
     var body: some View {
         Form {
+            ProfileSection()
             appearanceSection
+            ThemeSection()
             supportSection
             legalSection
             aboutSection
             PurchasesSection()
         }
+        .scrollContentBackground(.hidden)
+        .canvasBackground()
         .navigationTitle("settings.title")
-        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .confirmationAction) {
-                Button("settings.done") { dismiss() }
-                    .accessibilityIdentifier("settings.done")
+            if showsDone {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("settings.done") { dismiss() }
+                        .accessibilityIdentifier("settings.done")
+                }
             }
         }
     }

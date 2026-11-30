@@ -1,0 +1,60 @@
+balance.owed.label	You are owed	Bạn được nhận
+balance.owe.label	You owe	Bạn cần trả
+common.more	More	Thêm
+common.none	None	Không
+gd.transfers %lld	%lld transfers to settle	Còn %lld lần chuyển
+ge.emoji	Emoji	Biểu tượng
+ge.cover.option %lld	Cover %lld	Ảnh bìa %lld
+keypad.delete	Delete digit	Xóa một số
+keypad.clear	Clear amount	Xóa hết
+keypad.thousand	Three zeros	Ba số không
+chip.assigned	assigned	đã gán
+chip.notAssigned	not assigned	chưa gán
+ex.cat.drinks	Drinks	Đồ uống
+ex.cat.transport	Transport	Đi lại
+ex.cat.stay	Stay	Lưu trú
+ex.cat.shopping	Shopping	Mua sắm
+ex.cat.other	Other	Khác
+rv.itemName	Item name	Tên món
+ex.percentTotal %@	Percentages total %@%%, need 100%%	Tổng phần trăm là %@%%, cần 100%%
+set.profile.name	Your name	Tên của bạn
+set.profile.account	Account number	Số tài khoản
+set.profile.holder	Account holder	Chủ tài khoản
+rv.addCharge	Add VAT, service or tip	Thêm VAT, phí dịch vụ hoặc tip
+inv.qr.alt	QR code to join this group	Mã QR để vào nhóm này
+inv.syncOff	Live sync is off on this device. Friends can still pay you with VietQR.	Đồng bộ trực tiếp đang tắt. Bạn bè vẫn trả cho bạn được bằng VietQR.
+st.qr.alt %@	VietQR code to pay %@	Mã VietQR để trả cho %@
+st.note %@	Note: %@	Nội dung: %@
+common.close	Close	Đóng
+pw.f6	Custom colour themes	Giao diện màu tùy chọn
+set.theme	Colour theme	Màu giao diện
+theme.lantern	Lantern	Đèn lồng
+theme.jade	Jade	Ngọc
+theme.plum	Plum	Mận
+theme.sky	Sky	Trời
+gd.charts	Spending by category	Chi tiêu theo danh mục
+exp.range.all	All time	Tất cả
+exp.range.30	Last 30 days	30 ngày qua
+exp.range.90	Last 90 days	90 ngày qua
+exp.pdf.total %@	Total %@	Tổng %@
+widget.empty	Create a group in SplitBill to see its balance here.	Tạo nhóm trong SplitBill để xem số dư ở đây.
+widget.owed	You are owed	Bạn được nhận
+widget.owe	You owe	Bạn cần trả
+widget.add	Add expense	Thêm khoản chi
+widget.name	Group balance	Số dư nhóm
+widget.description	Your balance in a group, with a shortcut to add an expense.	Số dư của bạn trong một nhóm, kèm lối tắt thêm khoản chi.
+intent.add.description	Adds an expense split equally between all members of a group.	Thêm một khoản chi chia đều cho mọi thành viên của nhóm.
+intent.added	Expense added.	Đã thêm khoản chi.
+intent.invalid	Could not add that expense. Check the group and amount.	Không thêm được khoản chi. Kiểm tra nhóm và số tiền.
+inv.live	Share live with friends	Chia sẻ trực tiếp với bạn bè
+inv.live.on	Live sync is on for this group	Đồng bộ trực tiếp đang bật cho nhóm này
+inv.live.pro	Live sharing is part of Pro	Chia sẻ trực tiếp thuộc gói Pro
+help.q3	How does scanning work?	Quét hóa đơn hoạt động thế nào?
+help.a3	Receipts are read on your device with Apple's text recognition. Check the items and totals, fix anything, then assign who had what.	Hóa đơn được đọc ngay trên máy bằng nhận dạng chữ của Apple. Kiểm tra món và tổng tiền, sửa nếu cần, rồi chia ai ăn gì.
+help.q4	How do I pay a friend?	Làm sao để trả tiền cho bạn?
+help.a4	Open Balances, tap a transfer and show or share the VietQR code. Your friend's bank account is added on their profile.	Mở Số dư, chạm vào một khoản cần trả rồi đưa hoặc gửi mã VietQR. Tài khoản ngân hàng của bạn bè được thêm trong hồ sơ của họ.
+help.q5	Where is my data stored?	Dữ liệu của tôi được lưu ở đâu?
+help.a5	On your device. Only groups you choose to share live are copied to the sync service, without bank details.	Trên thiết bị của bạn. Chỉ nhóm bạn chọn chia sẻ trực tiếp mới được sao chép lên dịch vụ đồng bộ, không kèm thông tin ngân hàng.
+help.q6	What does Simplify debts do?	Gộp nợ làm gì?
+help.a6	It cuts the number of transfers. Turn it off to pay only the people you shared expenses with.	Giảm số lần chuyển tiền. Tắt đi để chỉ trả cho những người cùng chia khoản chi.
+about.acknowledgments.body	Built with SwiftUI, VisionKit, Vision, StoreKit 2, WidgetKit and Supabase. Icons are SF Symbols.	Được xây dựng bằng SwiftUI, VisionKit, Vision, StoreKit 2, WidgetKit và Supabase. Biểu tượng là SF Symbols.

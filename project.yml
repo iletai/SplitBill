@@ -37,6 +37,9 @@ configFiles:
 packages:
   SplitBillCore:
     path: Packages/SplitBillCore
+  Supabase:
+    url: https://github.com/supabase/supabase-swift.git
+    from: 2.0.0
   BaseNavigationStack:
     url: https://github.com/iletai/BaseNavigationStack.git
     from: 2.1.0
@@ -50,17 +53,21 @@ targets:
     platform: iOS
     sources:
       - path: App
+      - path: Shared
     settings:
       base:
         # Own variable: a project-level PRODUCT_BUNDLE_IDENTIFIER would also give the test bundles the app's id.
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_IDENTIFIER)
         TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
       configs:
         # Debug-* keep DEBUG on top of the env condition from the xcconfig (partial match on config name).
         debug:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) DEBUG
     dependencies:
+      - target: SplitBillWidgets
       - package: SplitBillCore
+      - package: Supabase
       - package: BaseNavigationStack
       - package: AppUpdateKit
     info:
@@ -82,13 +89,50 @@ targets:
         PRIVACY_POLICY_URL: https://www.iletai.dev/apps/splitbill/privacy
         SUPPORT_URL: https://www.iletai.dev/apps/splitbill/support
         TERMS_OF_USE_URL: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+        NSCameraUsageDescription: Scan receipts so SplitBill can read the items and totals. Photos stay on your device.
         NSHumanReadableCopyright: "© 2026 iletai"
+        # App Group shared with the widget extension (snapshot file); see GATES.md for portal registration.
+        APP_GROUP_ID: group.$(APP_BUNDLE_IDENTIFIER)
+        CFBundleURLTypes:
+          - CFBundleURLName: $(APP_BUNDLE_IDENTIFIER)
+            CFBundleURLSchemes: [splitbill]
+        # Supabase sync (optional): both come from Config/Secrets.xcconfig, generated from .env by scripts/sync-env.sh.
+        SUPABASE_URL: $(SUPABASE_URL)
+        SUPABASE_ANON_KEY: $(SUPABASE_ANON_KEY)
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         # Subscription group of this environment's ASC record (Dev: same id as App/StoreKit/Products.storekit).
         SUBSCRIPTION_GROUP_ID: $(SUBSCRIPTION_GROUP_ID)
         MICROCMS_API_KEY: $(MICROCMS_API_KEY)
         MICROCMS_SERVICE_DOMAIN: $(MICROCMS_SERVICE_DOMAIN)
+
+  SplitBillWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_IDENTIFIER).widgets
+        # The extension has its own colour catalog and must not inherit the app icon/accent names from the xcconfig.
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: Config/Entitlements/SplitBillWidgets.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: SplitBill
+        INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 iletai"
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: SplitBill
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        APP_GROUP_ID: group.$(APP_BUNDLE_IDENTIFIER)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
 
   SplitBillTests:
     type: bundle.unit-test
