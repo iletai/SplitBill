@@ -58,3 +58,5 @@ help.a5	On your device. Only groups you choose to share live are copied to the s
 help.q6	What does Simplify debts do?	Gộp nợ làm gì?
 help.a6	It cuts the number of transfers. Turn it off to pay only the people you shared expenses with.	Giảm số lần chuyển tiền. Tắt đi để chỉ trả cho những người cùng chia khoản chi.
 about.acknowledgments.body	Built with SwiftUI, VisionKit, Vision, StoreKit 2, WidgetKit and Supabase. Icons are SF Symbols.	Được xây dựng bằng SwiftUI, VisionKit, Vision, StoreKit 2, WidgetKit và Supabase. Biểu tượng là SF Symbols.
+pw.autorenew	Monthly and yearly plans renew automatically; cancel anytime in Apple ID Settings.	Gói hằng tháng/hằng năm tự động gia hạn, hủy bất kỳ lúc nào trong Cài đặt Apple ID.
+set.profile.empty	Not added yet	Chưa thêm tài khoản

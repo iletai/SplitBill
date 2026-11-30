@@ -3105,6 +3105,22 @@
         }
       }
     },
+    "pw.autorenew": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly and yearly plans renew automatically; cancel anytime in Apple ID Settings."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gói hằng tháng/hằng năm tự động gia hạn, hủy bất kỳ lúc nào trong Cài đặt Apple ID."
+          }
+        }
+      }
+    },
     "pw.cta": {
       "localizations": {
         "en": {
@@ -3965,6 +3981,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Số tài khoản"
+          }
+        }
+      }
+    },
+    "set.profile.empty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not added yet"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa thêm tài khoản"
           }
         }
       }

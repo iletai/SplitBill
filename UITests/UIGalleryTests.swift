@@ -45,7 +45,7 @@ final nonisolated class UIGalleryTests: XCTestCase {
     func testExpenseDetail() {
         shoot("expense-detail") { app in
             openDemoGroup(app)
-            app.staticTexts["Lẩu thứ Sáu"].firstMatch.tap()
+            app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Lẩu thứ Sáu,'")).firstMatch.tap()
             XCTAssertTrue(app.buttons["expense.edit"].waitForExistence(timeout: 10))
         }
     }
@@ -62,7 +62,7 @@ final nonisolated class UIGalleryTests: XCTestCase {
     func testSettings() {
         shoot("settings") { app in
             app.tabBars.buttons.element(boundBy: 2).tap()
-            XCTAssertTrue(app.buttons["settings.help"].waitForExistence(timeout: 10))
+            XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 10))
         }
     }
 
@@ -70,7 +70,9 @@ final nonisolated class UIGalleryTests: XCTestCase {
     func testHelp() {
         shoot("help") { app in
             app.tabBars.buttons.element(boundBy: 2).tap()
-            app.buttons["settings.help"].tap()
+            let help = app.buttons["settings.help"]
+            for _ in 0..<5 where !(help.exists && help.isHittable) { app.swipeUp() }
+            help.tap()
             XCTAssertTrue(app.descendants(matching: .any)["help.root"].waitForExistence(timeout: 10))
         }
     }
@@ -208,12 +210,13 @@ final nonisolated class UIGalleryTests: XCTestCase {
         for variant in ["light", "dark"] {
             let app = XCUIApplication()
             app.launchArguments += [
-                "-hasCompletedOnboarding", "YES",  // skip the first-run tour
                 "-seedDemo",                       // in-memory store with the demo groups
                 "-appAppearance", variant,         // AppAppearance.storageKey
                 "-AppleLanguages", "(\(locale))",
                 "-AppleLocale", locale
             ]
+            // The argument domain beats the reset flag, so the tour is only skipped when the shot is not the tour itself.
+            if !extra.contains("-resetOnboarding") { app.launchArguments += ["-hasCompletedOnboarding", "YES"] }
             app.launchArguments += extra
             app.launch()
             XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10))

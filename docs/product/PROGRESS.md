@@ -13,7 +13,8 @@ Strings: edit scripts/l10n/extra.tsv then `python3 scripts/l10n/merge_strings.py
 | M4 | balances, person, VietQR settle, invite | merged |
 | M5 | paywall, themes, charts, entitlement gating | merged |
 | M6 | widget, App Intent, CSV/PDF export | merged |
-| M7 | Supabase sync (SyncService, SupabaseSyncService, SyncCoordinator, SQL migration), icon, manifest, gallery, polish | uncommitted in working tree; build + tests were green before the polish edits (onboarding/help/about restyle, gallery shoots, icon render) |
+| M7 | Supabase sync, icon render, manifest, gallery shoots (all 20 pass with UI_GALLERY=1), onboarding/help/about restyle | merged |
 
-Open: re-run lint + full tests after polish edits, commit M7, screenshot check (light/dark) of key screens.
+Verified 2026-11-30: swift test 54 pass; xcodebuild test SplitBill-Dev 78 pass / 0 fail / 20 skipped (gallery, opt-in); swiftlint --strict clean.
+Open: owner gates only (GATES.md G4-G10); paywall shows a spinner without StoreKit products (sim/UI tests) - check in Xcode with Products.storekit.
 Owner tasks and caveats: docs/product/GATES.md (G4-G10).

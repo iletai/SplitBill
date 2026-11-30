@@ -24,6 +24,7 @@ struct PaywallView: View {
                         .subscriptionStoreButtonLabel(.multiline)
                         .storeButton(.visible, for: .restorePurchases)
                         .storeButton(.hidden, for: .cancellation)
+                        .containerBackground(.clear, for: .subscriptionStore)
                         .frame(minHeight: 420)
                     ProductView(id: Store.lifetimeID) { Image(systemName: "infinity").font(.title) }
                         .productViewStyle(.compact)
@@ -54,9 +55,11 @@ struct PaywallView: View {
     private var features: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             ForEach(["pw.f1", "pw.f2", "pw.f3", "pw.f4", "pw.f5", "pw.f6"], id: \.self) { key in
-                Label(LocalizedStringKey(key), systemImage: "checkmark.circle.fill")
-                    .foregroundStyle(Color(.ink))
-                    .symbolRenderingMode(.hierarchical)
+                Label {
+                    Text(LocalizedStringKey(key)).foregroundStyle(Color(.ink))
+                } icon: {
+                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Color(.owed))
+                }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
