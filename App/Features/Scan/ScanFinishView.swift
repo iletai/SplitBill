@@ -28,6 +28,7 @@ struct ScanFinishView: View {
             }
             .padding(Spacing.lg)
         }
+        .keyboardDismissible()
         .canvasBackground()
         .navigationTitle("ex.title.new")
         .navigationBarTitleDisplayMode(.inline)

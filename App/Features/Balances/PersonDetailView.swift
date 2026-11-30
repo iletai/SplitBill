@@ -41,6 +41,7 @@ struct PersonDetailView: View {
             }
             .padding(Spacing.lg)
         }
+        .keyboardDismissible()
         .canvasBackground()
         .navigationTitle(member.name)
         .navigationBarTitleDisplayMode(.inline)

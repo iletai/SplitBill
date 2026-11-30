@@ -40,6 +40,7 @@ struct GroupEditView: View {
                 membersSection
                 householdsSection
             }
+            .keyboardDismissible()
             .scrollContentBackground(.hidden)
             .canvasBackground()
             .navigationTitle(isNew ? "ge.title.new" : "ge.title.edit")
