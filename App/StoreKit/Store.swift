@@ -7,6 +7,15 @@ enum Store {
     static let groupID = AppConfiguration.string("SUBSCRIPTION_GROUP_ID") ?? ""
     static let lifetimeID = "\(AppConfiguration.bundleIdentifier).pro.lifetime"
 
+    /// `-forcePro YES` unlocks Pro in DEBUG builds (UI gallery, UI tests); never compiled into Release.
+    static var forcePro: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-forcePro")
+        #else
+        false
+        #endif
+    }
+
     /// For gates outside SwiftUI (widgets, background work). Views read `\.isPro` instead.
     static func hasPro() async -> Bool {
         for await result in Transaction.currentEntitlements {

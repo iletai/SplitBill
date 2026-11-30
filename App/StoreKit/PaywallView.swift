@@ -1,32 +1,76 @@
 import StoreKit
 import SwiftUI
 
-/// Apple's paywall: subscriptions of the group + restore button, lifetime unlock underneath.
-/// Privacy Policy and Terms of Use are required on the paywall by App Review 3.1.2.
+/// Apple's SubscriptionStoreView (monthly / yearly, restore, offers) with SplitBill marketing on top and the
+/// lifetime unlock underneath. Prices always come from StoreKit. Privacy and Terms are required by App Review 3.1.2.
 struct PaywallView: View {
+    var limitReached = false
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.isPro) private var isPro
+
     var body: some View {
-        VStack(spacing: 0) {
-            SubscriptionStoreView(groupID: Store.groupID)
-                .storeButton(.visible, for: .restorePurchases)
-            ProductView(id: Store.lifetimeID)
-                .productViewStyle(.compact)
-                .padding()
-            legalLinks
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: Spacing.lg) {
+                    hero
+                    if limitReached {
+                        Text("pw.limit \(ScanQuotaStore.policy.freeScansPerMonth) \(ScanQuotaStore.policy.freeScansPerMonth)")
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(Color(.lanternInk))
+                            .multilineTextAlignment(.center)
+                    }
+                    features
+                    SubscriptionStoreView(groupID: Store.groupID)
+                        .subscriptionStoreControlStyle(.prominentPicker)
+                        .subscriptionStoreButtonLabel(.multiline)
+                        .storeButton(.visible, for: .restorePurchases)
+                        .storeButton(.hidden, for: .cancellation)
+                        .frame(minHeight: 420)
+                    ProductView(id: Store.lifetimeID) { Image(systemName: "infinity").font(.title) }
+                        .productViewStyle(.compact)
+                        .card()
+                    Text("pw.autorenew").font(.footnote).foregroundStyle(Color(.inkMeta)).multilineTextAlignment(.center)
+                    legalLinks
+                }
+                .padding(Spacing.lg)
+            }
+            .canvasBackground()
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("common.close") { dismiss() }.accessibilityIdentifier("paywall.close")
+                }
+            }
+            .onChange(of: isPro) { _, nowPro in if nowPro { dismiss() } }
         }
+    }
+
+    private var hero: some View {
+        VStack(spacing: Spacing.sm) {
+            Image(.paywallHero).resizable().scaledToFit().frame(maxHeight: 180).accessibilityHidden(true)
+            Text("pw.title").displayFont(.largeTitle)
+            Text("pw.subtitle").foregroundStyle(Color(.inkSecondary)).multilineTextAlignment(.center)
+        }
+    }
+
+    private var features: some View {
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            ForEach(["pw.f1", "pw.f2", "pw.f3", "pw.f4", "pw.f5", "pw.f6"], id: \.self) { key in
+                Label(LocalizedStringKey(key), systemImage: "checkmark.circle.fill")
+                    .foregroundStyle(Color(.ink))
+                    .symbolRenderingMode(.hierarchical)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card()
     }
 
     @ViewBuilder
     private var legalLinks: some View {
-        HStack(spacing: 16) {
-            if let url = AppConfiguration.privacyURL {
-                Link("settings.privacy", destination: url)
-            }
-            if let url = AppConfiguration.termsURL {
-                Link("settings.terms", destination: url)
-            }
+        HStack(spacing: Spacing.lg) {
+            if let url = AppConfiguration.privacyURL { Link("pw.privacy", destination: url) }
+            if let url = AppConfiguration.termsURL { Link("pw.terms", destination: url) }
         }
         .font(.footnote)
-        .padding(.bottom, 16)
+        .frame(minHeight: 44)
     }
 }
 
