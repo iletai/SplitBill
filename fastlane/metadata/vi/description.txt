@@ -1,1 +1,12 @@
-Mô tả đầy đủ: app làm gì, cho ai, tính năng chính.
+SplitBill chia hóa đơn nhà hàng và chi phí nhóm bạn bè, tính bằng đồng Việt Nam.
+
+Quét hóa đơn giấy bằng iPhone, kiểm tra các món, rồi chạm vào người đã gọi món đó. SplitBill tính số tiền chính xác của từng người theo đồng nguyên. Thuế, phí phục vụ và tiền tip được chia theo tỷ lệ. Các cặp đôi hoặc gia đình có thể tính như một hộ.
+
+- Quét hóa đơn bằng VisionKit và Vision. Nhận dạng chữ chạy trên thiết bị của bạn.
+- Chia đều, theo món, theo phần trăm, theo số phần hoặc theo số tiền cụ thể.
+- Nhiều người có thể cùng trả một hóa đơn.
+- Rút gọn công nợ để cả nhóm thanh toán ít lần nhất.
+- Thanh toán bằng mã VietQR được tạo trên thiết bị của bạn.
+- Pro thêm quét không giới hạn, xuất CSV và PDF, biểu đồ và giao diện.
+
+Dữ liệu của bạn nằm trên thiết bị. Không cần tài khoản.

@@ -1,1 +1,1 @@
-keyword,app
+bill split,expense,receipt scan,group expense,debt,VietQR,shared cost,restaurant,bill,payment

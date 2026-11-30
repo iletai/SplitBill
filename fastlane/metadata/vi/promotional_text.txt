@@ -1,1 +1,1 @@
-Văn bản quảng bá (≤170 ký tự), sửa được mà không cần bản build mới.
+Quét hóa đơn, chọn ai ăn món nào, và xem số tiền chính xác đến từng đồng. Không cần tài khoản.

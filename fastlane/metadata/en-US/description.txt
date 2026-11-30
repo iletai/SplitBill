@@ -1,1 +1,12 @@
-Full description: what the app does, for whom, key features.
+SplitBill splits restaurant and group bills for friends, in Vietnamese dong.
+
+Scan a paper receipt with your iPhone, check the items, and tap who had what. SplitBill works out each person's exact share in whole VND. Tax, tip and service are split in proportion. Couples and families can count as one household.
+
+- Scan receipts with VisionKit and Vision. Text recognition runs on your device.
+- Split equally, by item, by percentage, by shares or by exact amount.
+- Several people can pay the same bill.
+- Simplify debts so the group makes the fewest payments.
+- Settle with a VietQR code generated on your device.
+- Pro adds unlimited scans, CSV and PDF export, charts and themes.
+
+Your data stays on your device. No account is needed.

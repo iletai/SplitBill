@@ -1,1 +1,1 @@
-tu khoa,ung dung
+chia tiền,tách bill,chia hóa đơn,hóa đơn,nhóm,nợ,VietQR,quét hóa đơn,ăn uống,thanh toán
