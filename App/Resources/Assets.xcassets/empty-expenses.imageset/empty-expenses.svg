@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480" viewBox="0 0 600 480"><defs>
+<linearGradient id="lan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC56B"/><stop offset=".55" stop-color="#FF8A3D"/><stop offset="1" stop-color="#E8452F"/></linearGradient>
+<linearGradient id="lanV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD58A"/><stop offset=".6" stop-color="#FF8A3D"/><stop offset="1" stop-color="#C8321F"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFB547" stop-opacity=".55"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowS"><stop offset="0" stop-color="#FFE3A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#FFEBCC"/></linearGradient>
+<linearGradient id="steam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .08 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+</defs><g transform="rotate(4 300.0 235.0)">
+<polygon points="225,120 375,120 375.0,350.0 360.0,356.2 345.0,350.0 330.0,356.2 315.0,350.0 300.0,356.2 285.0,350.0 270.0,356.2 255.0,350.0 240.0,356.2 225.0,350.0" fill="url(#paper)"/>
+<rect x="243.0" y="135.0" width="45.0" height="10.500000000000002" rx="5.250000000000001" fill="#E8452F" opacity=".85"/>
+</g><circle cx="470" cy="120" r="62.400000000000006" fill="url(#glow)"/>
+<line x1="470" y1="70.80000000000001" x2="470" y2="86.4" stroke="#2A1A12" stroke-opacity=".5" stroke-width="1.5"/>
+<rect x="459.92" y="85.2" width="20.16" height="7.199999999999999" rx="1.92" fill="#2A1A12" opacity=".85"/>
+<rect x="446" y="92.4" width="48" height="55.199999999999996" rx="22.799999999999997" fill="url(#lanV)"/>
+<path d="M455.6 94.80000000000001 Q447.2 120 455.6 145.2" fill="none" stroke="#7A1E10" stroke-opacity=".35" stroke-width="1.2000000000000002"/>
+<path d="M470.0 94.80000000000001 Q470.0 120 470.0 145.2" fill="none" stroke="#7A1E10" stroke-opacity=".35" stroke-width="1.2000000000000002"/>
+<path d="M484.4 94.80000000000001 Q492.8 120 484.4 145.2" fill="none" stroke="#7A1E10" stroke-opacity=".35" stroke-width="1.2000000000000002"/>
+<ellipse cx="461.6" cy="112.8" rx="5.28" ry="14.399999999999999" fill="#FFF4E2" opacity=".35"/>
+<rect x="459.92" y="147.6" width="20.16" height="6.24" rx="1.92" fill="#2A1A12" opacity=".85"/>
+<path d="M470 153.84 v14.399999999999999" stroke="#E8452F" stroke-width="2.88" stroke-linecap="round"/><circle cx="300" cy="240" r="34" fill="#FFB547" opacity=".95"/><path d="M300 222 v36 M282 240 h36" stroke="#2A1A12" stroke-width="8" stroke-linecap="round"/></svg>

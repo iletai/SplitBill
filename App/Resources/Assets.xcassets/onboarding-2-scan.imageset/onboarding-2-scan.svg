@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480" viewBox="0 0 600 480"><defs>
+<linearGradient id="lan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC56B"/><stop offset=".55" stop-color="#FF8A3D"/><stop offset="1" stop-color="#E8452F"/></linearGradient>
+<linearGradient id="lanV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD58A"/><stop offset=".6" stop-color="#FF8A3D"/><stop offset="1" stop-color="#C8321F"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFB547" stop-opacity=".55"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient>
+<radialGradient id="glowS"><stop offset="0" stop-color="#FFE3A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#FFEBCC"/></linearGradient>
+<linearGradient id="steam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .08 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+</defs><circle cx="300" cy="230" r="230" fill="url(#glow)"/><rect x="190" y="40" width="220" height="410" rx="40" fill="#2A1A12"/><rect x="202" y="52" width="196" height="386" rx="30" fill="#1C1636"/><g transform="rotate(-3 300.0 235.0)">
+<polygon points="225,110 375,110 375.0,360.0 360.0,366.2 345.0,360.0 330.0,366.2 315.0,360.0 300.0,366.2 285.0,360.0 270.0,366.2 255.0,360.0 240.0,366.2 225.0,360.0" fill="url(#paper)"/>
+<rect x="243.0" y="166.28571428571428" width="75.0" height="7.5" rx="3.75" fill="#2A1A12" opacity=".22"/>
+<rect x="327.0" y="166.28571428571428" width="30.0" height="7.5" rx="3.75" fill="#2A1A12" opacity=".38"/>
+<rect x="243.0" y="195.57142857142856" width="63.0" height="7.5" rx="3.75" fill="#2A1A12" opacity=".22"/>
+<rect x="327.0" y="195.57142857142856" width="30.0" height="7.5" rx="3.75" fill="#2A1A12" opacity=".38"/>
+<rect x="243.0" y="224.85714285714286" width="75.0" height="7.5" rx="3.75" fill="#2A1A12" opacity=".22"/>
+<rect x="327.0" y="224.85714285714286" width="30.0" height="7.5" rx="3.75" fill="#2A1A12" opacity=".38"/>
+<rect x="243.0" y="254.14285714285714" width="63.0" height="7.5" rx="3.75" fill="#2A1A12" opacity=".22"/>
+<rect x="327.0" y="254.14285714285714" width="30.0" height="7.5" rx="3.75" fill="#2A1A12" opacity=".38"/>
+<rect x="243.0" y="283.42857142857144" width="75.0" height="7.5" rx="3.75" fill="#2A1A12" opacity=".22"/>
+<rect x="327.0" y="283.42857142857144" width="30.0" height="7.5" rx="3.75" fill="#2A1A12" opacity=".38"/>
+<rect x="243.0" y="312.7142857142857" width="63.0" height="7.5" rx="3.75" fill="#2A1A12" opacity=".22"/>
+<rect x="327.0" y="312.7142857142857" width="30.0" height="7.5" rx="3.75" fill="#2A1A12" opacity=".38"/>
+<rect x="243.0" y="125.0" width="45.0" height="10.500000000000002" rx="5.250000000000001" fill="#E8452F" opacity=".85"/>
+</g><path d="M215 95 h30 M215 95 v30" stroke="#FFB547" stroke-width="6" stroke-linecap="round"/><path d="M385 95 h-30 M385 95 v30" stroke="#FFB547" stroke-width="6" stroke-linecap="round"/><path d="M215 380 h30 M215 380 v-30" stroke="#FFB547" stroke-width="6" stroke-linecap="round"/><path d="M385 380 h-30 M385 380 v-30" stroke="#FFB547" stroke-width="6" stroke-linecap="round"/><rect x="212" y="235" width="176" height="4" rx="2" fill="#FFB547"/><rect x="212" y="225" width="176" height="24" fill="url(#glow)"/><rect x="430" y="120" width="130" height="40" rx="20" fill="#FFB547" opacity=".95"/><rect x="430" y="178" width="118" height="40" rx="20" fill="#3FD9A6" opacity=".95"/><rect x="430" y="236" width="106" height="40" rx="20" fill="#FF8FB8" opacity=".95"/><rect x="430" y="294" width="94" height="40" rx="20" fill="#6FB8FF" opacity=".95"/></svg>

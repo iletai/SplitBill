@@ -3,7 +3,7 @@ import Testing
 
 struct SmokeTests {
     @Test func appLaunchesContentView() {
-        _ = ContentView()
+        _ = RootView()
     }
 
     @Test func baselineScreensBuild() {

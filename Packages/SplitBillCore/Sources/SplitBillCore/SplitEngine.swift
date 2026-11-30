@@ -18,7 +18,7 @@ public struct Participant: Hashable, Sendable, Codable {
 }
 
 /// One receipt line. `price` is the line total; `assignees` maps people to their share count of this item.
-public struct ReceiptLine: Hashable, Sendable, Codable {
+public struct ReceiptLine: Hashable, Sendable, Codable, Identifiable {
     public var id: UUID
     public var name: String
     public var quantity: Decimal

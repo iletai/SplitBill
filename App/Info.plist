@@ -4,6 +4,8 @@
 <dict>
 	<key>APP_ENV</key>
 	<string>$(APP_ENV)</string>
+	<key>APP_GROUP_ID</key>
+	<string>group.$(APP_BUNDLE_IDENTIFIER)</string>
 	<key>APP_STORE_URL</key>
 	<string>$(APP_STORE_URL)</string>
 	<key>CFBundleDevelopmentRegion</key>
@@ -22,6 +24,17 @@
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(APP_BUNDLE_IDENTIFIER)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>splitbill</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
@@ -30,12 +43,18 @@
 	<string>$(MICROCMS_API_KEY)</string>
 	<key>MICROCMS_SERVICE_DOMAIN</key>
 	<string>$(MICROCMS_SERVICE_DOMAIN)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Scan receipts so SplitBill can read the items and totals. Photos stay on your device.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 iletai</string>
 	<key>PRIVACY_POLICY_URL</key>
 	<string>https://www.iletai.dev/apps/splitbill/privacy</string>
 	<key>SUBSCRIPTION_GROUP_ID</key>
 	<string>$(SUBSCRIPTION_GROUP_ID)</string>
+	<key>SUPABASE_ANON_KEY</key>
+	<string>$(SUPABASE_ANON_KEY)</string>
+	<key>SUPABASE_URL</key>
+	<string>$(SUPABASE_URL)</string>
 	<key>SUPPORT_EMAIL</key>
 	<string>$(SUPPORT_EMAIL)</string>
 	<key>SUPPORT_URL</key>

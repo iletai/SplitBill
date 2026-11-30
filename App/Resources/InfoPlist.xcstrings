@@ -1,7 +1,23 @@
 {
-  "sourceLanguage" : "vi",
-  "strings" : {
-
+  "sourceLanguage": "vi",
+  "strings": {
+    "NSCameraUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan receipts so SplitBill can read the items and totals. Photos stay on your device."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quét hóa đơn để SplitBill đọc món và tổng tiền. Ảnh chỉ lưu trên thiết bị của bạn."
+          }
+        }
+      }
+    }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }
