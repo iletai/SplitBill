@@ -5,29 +5,70 @@ import SwiftUI
 struct ReceiptReviewView: View {
     @Bindable var model: ScanFlowModel
     @State private var shown = false
+    @State private var editing: EditTarget?
+    @State private var showCharges = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var draft: ExpenseDraft { model.draft }
 
+    private struct EditTarget: Identifiable {
+        let id = UUID()
+        let lineID: UUID?
+    }
+
+    private var receipt: some View {
+        ReceiptSheet {
+            Text("rv.items").font(.system(.caption, design: .monospaced)).textCase(.uppercase)
+            ReceiptDivider()
+            ForEach(Array(draft.items.enumerated()), id: \.element.id) { index, line in
+                ReviewRow(line: line, currency: draft.currency, flagged: draft.flagged.contains(line.id),
+                          onEdit: { editing = EditTarget(lineID: line.id) },
+                          onDelete: { draft.items.removeAll { $0.id == line.id } })
+                    .opacity(shown ? 1 : 0)
+                    .offset(y: shown || reduceMotion ? 0 : 6)
+                    .animation(reduceMotion ? .easeIn(duration: 0.2) : .snappy(duration: 0.18).delay(Double(index) * 0.04), value: shown)
+            }
+            addButton
+            ReceiptDivider()
+            totals
+        }
+    }
+
+    private var addButton: some View {
+        Button { editing = EditTarget(lineID: nil) } label: {
+            Label("rv.addItem", systemImage: "plus").frame(minHeight: 44)
+        }
+        .accessibilityIdentifier("review.addItem")
+    }
+
+    private var lowConfidenceBanner: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            Label("ocr.lowconf.banner \(draft.flagged.count)", systemImage: "exclamationmark.magnifyingglass")
+                .font(.subheadline.weight(.semibold)).foregroundStyle(Color(.lanternInk))
+            Text("ocr.lowconf.body").font(.footnote).foregroundStyle(Color(.inkSecondary))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card()
+        .accessibilityElement(children: .combine)
+    }
+
+    private var emptyState: some View {
+        VStack(spacing: Spacing.md) {
+            Image(systemName: "list.bullet.rectangle").font(.largeTitle).foregroundStyle(Color(.inkMeta)).accessibilityHidden(true)
+            Text("rv.empty.title").font(.headline)
+            Text("rv.empty.body").font(.subheadline).foregroundStyle(Color(.inkSecondary)).multilineTextAlignment(.center)
+            Button("rv.addItem") { editing = EditTarget(lineID: nil) }.buttonStyle(.lantern).accessibilityIdentifier("review.addItem")
+            Button("rv.retake") { model.retake() }.buttonStyle(.soft)
+        }
+        .frame(maxWidth: .infinity)
+        .card()
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: Spacing.lg) {
-                ReceiptSheet {
-                    Text("rv.items").font(.system(.caption, design: .monospaced)).textCase(.uppercase)
-                    ReceiptDivider()
-                    ForEach(Array($model.draft.items.enumerated()), id: \.element.id) { index, $line in
-                        ReviewItemRow(line: $line, onDelete: { draft.items.removeAll { $0.id == line.id } })
-                            .opacity(shown ? 1 : 0)
-                            .offset(y: shown || reduceMotion ? 0 : 6)
-                            .animation(reduceMotion ? .easeIn(duration: 0.2) : .snappy(duration: 0.18).delay(Double(index) * 0.04), value: shown)
-                    }
-                    Button { draft.items.append(ReceiptLine(name: "", price: 0)) } label: {
-                        Label("rv.addItem", systemImage: "plus").frame(minHeight: 44)
-                    }
-                    .accessibilityIdentifier("review.addItem")
-                    ReceiptDivider()
-                    totals
-                }
+                if !draft.flagged.isEmpty { lowConfidenceBanner }
+                if draft.items.isEmpty { emptyState } else { receipt }
                 checkRow
                 Button("rv.next") { model.path.append(.assign) }
                     .buttonStyle(.lantern)
@@ -41,23 +82,25 @@ struct ReceiptReviewView: View {
         .navigationTitle("rv.title")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { shown = true }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("rv.retake") { model.retake() }.accessibilityIdentifier("review.retake")
+            }
+        }
+        .sheet(isPresented: $showCharges) { ChargesSheet(draft: draft) }
+        .sheet(item: $editing) { ReviewItemEditSheet(draft: draft, lineID: $0.lineID) }
     }
 
     @ViewBuilder
     private var totals: some View {
         row("rv.subtotal", Money.string(draft.itemsSubtotal, draft.currency))
-        ForEach($model.draft.charges.indices, id: \.self) { index in
-            ChargeRow(charge: $model.draft.charges[index], currency: draft.currency, subtotal: draft.itemsSubtotal) {
-                draft.charges.remove(at: index)
-            }
+        ForEach(Array(draft.charges.enumerated()), id: \.offset) { _, charge in
+            row(charge.kind.titleKey, Money.string(SplitEngine.chargesTotal([charge], subtotal: draft.itemsSubtotal, currency: draft.currency), draft.currency))
         }
-        Menu {
-            ForEach([ChargeKind.tax, .service, .tip, .discount], id: \.self) { kind in
-                Button(kind.titleKey) { draft.charges.append(Charge(kind: kind, value: .percent(kind == .tax ? 8 : 5))) }
-            }
-        } label: {
+        Button { showCharges = true } label: {
             Label("rv.addCharge", systemImage: "plus.circle").frame(minHeight: 44)
         }
+        .accessibilityIdentifier("review.charges")
         ReceiptDivider()
         row("common.total", Money.string(draft.result.total, draft.currency), bold: true)
     }
@@ -101,71 +144,37 @@ extension ChargeKind {
     }
 }
 
-private struct ReviewItemRow: View {
-    @Binding var line: ReceiptLine
-    let onDelete: () -> Void
-
-    var body: some View {
-        HStack(spacing: Spacing.sm) {
-            TextField("rv.itemName", text: $line.name, prompt: Text("rv.itemName").foregroundStyle(Color(.inkMeta))).frame(minHeight: 44)
-            TextField("0", value: $line.price, format: .number)
-                .keyboardType(.numberPad)
-                .multilineTextAlignment(.trailing)
-                .frame(maxWidth: 110, minHeight: 44)
-            Button(action: onDelete) { Image(systemName: "minus.circle.fill").frame(minWidth: 44, minHeight: 44) }
-                .accessibilityLabel("common.delete")
-        }
-    }
-}
-
-private struct ChargeRow: View {
-    @Binding var charge: Charge
+/// One receipt line: tap to edit, long-press for Delete. Flagged rows get an amber bar and a "Check" badge.
+private struct ReviewRow: View {
+    let line: ReceiptLine
     let currency: Currency
-    let subtotal: Decimal
+    let flagged: Bool
+    let onEdit: () -> Void
     let onDelete: () -> Void
 
     var body: some View {
-        HStack(spacing: Spacing.sm) {
-            Text(charge.kind.titleKey)
-            Spacer()
-            TextField("0", value: valueBinding, format: .number)
-                .keyboardType(.decimalPad)
-                .multilineTextAlignment(.trailing)
-                .frame(maxWidth: 90, minHeight: 44)
-            Button(isPercent ? "%" : currency.code) { toggleUnit() }
-                .frame(minWidth: 44, minHeight: 44)
-            Button(action: onDelete) { Image(systemName: "minus.circle.fill").frame(minWidth: 44, minHeight: 44) }
-                .accessibilityLabel("common.delete")
-        }
-    }
-
-    private var isPercent: Bool {
-        if case .percent = charge.value { true } else { false }
-    }
-
-    private var valueBinding: Binding<Decimal> {
-        Binding(get: {
-            switch charge.value {
-            case .percent(let value), .fixed(let value): value
+        Button(action: onEdit) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
+                Rectangle().fill(flagged ? Color(.lantern) : .clear).frame(width: 3).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(line.name.isEmpty ? " " : line.name).multilineTextAlignment(.leading)
+                    if flagged {
+                        Text("ocr.lowconf.badge").font(.caption.weight(.bold)).foregroundStyle(Color(.lanternInk))
+                    }
+                }
+                Spacer(minLength: Spacing.sm)
+                Text(line.quantity, format: .number).monospacedDigit().frame(minWidth: 24, alignment: .trailing)
+                    .accessibilityLabel("ocr.edit.qty")
+                    .accessibilityValue(Text(line.quantity, format: .number))
+                Text(Money.string(line.price, currency)).monospacedDigit().fixedSize(horizontal: true, vertical: false)
             }
-        }, set: { newValue in
-            charge.value = isPercent ? .percent(newValue) : .fixed(newValue)
-        })
-    }
-
-    private func toggleUnit() {
-        switch charge.value {
-        case .percent(let value): charge.value = .fixed(currency.round(subtotal * value / 100))
-        case .fixed(let value): charge.value = .percent(subtotal > 0 ? (value * 100 / subtotal).rounded(2) : 0)
+            .frame(minHeight: 44)
+            .contentShape(.rect)
         }
-    }
-}
-
-private extension Decimal {
-    func rounded(_ scale: Int) -> Decimal {
-        var input = self
-        var output = Decimal()
-        NSDecimalRound(&output, &input, scale, .plain)
-        return output
+        .buttonStyle(.plain)
+        .contextMenu { Button("ocr.row.delete", systemImage: "trash", role: .destructive, action: onDelete) }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("review.row")
     }
 }

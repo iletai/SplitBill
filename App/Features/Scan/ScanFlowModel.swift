@@ -66,7 +66,9 @@ final class ScanFlowModel {
         let parsed = ReceiptParser.parse(lines: lines)
         guard !parsed.items.isEmpty else { phase = .failed; return }
         draft.mode = .items
-        draft.items = parsed.items.map { ReceiptLine(name: $0.name, quantity: $0.quantity, price: $0.price) }
+        let lines = parsed.items.map { ReceiptLine(name: $0.name, quantity: $0.quantity, price: $0.price) }
+        draft.items = lines
+        draft.flagged = Set(zip(lines, parsed.items).filter(\.1.needsCheck).map(\.0.id))
         draft.charges = parsed.charges
         draft.printedTotal = parsed.printedTotal
         phase = .idle
@@ -75,9 +77,20 @@ final class ScanFlowModel {
 
     func enterByHand() {
         draft.mode = .items
-        draft.items = [ReceiptLine(name: "", price: 0)]
+        draft.items = []
+        draft.flagged = []
         phase = .idle
         path = [.review]
+    }
+
+    /// Back to the capture screen with a clean draft (blurry photo, wrong receipt).
+    func retake() {
+        draft.items = []
+        draft.flagged = []
+        draft.charges = []
+        draft.printedTotal = nil
+        phase = .idle
+        path = []
     }
 
     #if DEBUG

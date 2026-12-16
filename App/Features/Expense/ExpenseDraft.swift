@@ -31,6 +31,8 @@ final class ExpenseDraft {
     var charges: [Charge] = []
     var receiptData: Data?
     var printedTotal: Decimal?
+    /// Scanned lines the parser was unsure about; cleared per line once the user edits it.
+    var flagged: Set<UUID> = []
 
     init(people: [Person], currency: Currency, payerID: UUID) {
         self.people = people
