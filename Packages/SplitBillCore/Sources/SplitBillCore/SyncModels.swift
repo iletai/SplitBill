@@ -101,7 +101,7 @@ public enum SyncMerge {
     /// Last-write-wins union by id. On equal timestamps the local copy wins.
     /// shortcut: deletions do not propagate (no tombstones); add them when delete-sync is needed.
     public static func merge(local: [ExpenseDTO], remote: [ExpenseDTO]) -> [ExpenseDTO] {
-        var byID = Dictionary(uniqueKeysWithValues: local.map { ($0.id, $0) })
+        var byID = Dictionary(local.map { ($0.id, $0) }) { first, _ in first }
         for item in remote where (byID[item.id]?.updatedAt ?? .distantPast) < item.updatedAt { byID[item.id] = item }
         return byID.values.sorted { $0.date > $1.date }
     }

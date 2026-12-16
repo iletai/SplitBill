@@ -93,6 +93,10 @@ public struct SplitResult: Sendable {
 
 public enum SplitEngine {
     public static func compute(_ request: SplitRequest) -> SplitResult {
+        // A person listed twice would be keyed twice below (crash) and counted double; the first entry wins.
+        var request = request
+        var seen = Set<PersonID>()
+        request.participants = request.participants.filter { seen.insert($0.id).inserted }
         guard !request.participants.isEmpty else {
             return SplitResult(shares: [:], total: request.total, remaining: request.total, issues: [.noParticipants])
         }
@@ -147,7 +151,12 @@ public enum SplitEngine {
             for (id, part) in zip(people, parts) { personSubtotal[id, default: 0] += part }
         }
         let ids = request.participants.map(\.id)
-        let assignedSubtotal = ids.reduce(0) { $0 + (personSubtotal[$1] ?? 0) }
+        var assignedSubtotal = ids.reduce(0) { $0 + (personSubtotal[$1] ?? 0) }
+        if assignedSubtotal == 0 {
+            // Free items still carry fixed charges (tip, service): split them between whoever is assigned.
+            for line in request.items { for id in ids where (line.assignees[id] ?? 0) > 0 { personSubtotal[id] = 1 } }
+            assignedSubtotal = ids.reduce(0) { $0 + (personSubtotal[$1] ?? 0) }
+        }
         guard assignedSubtotal > 0 else {
             let issues: [SplitIssue] = unassigned > 0 ? [.unassignedItems(count: unassigned)] : []
             return SplitResult(shares: Dictionary(uniqueKeysWithValues: ids.map { ($0, Decimal(0)) }),
@@ -162,8 +171,9 @@ public enum SplitEngine {
     }
 
     /// Signed sum of the charges (discount negative). Percent charges apply to the item subtotal.
+    /// The sum never goes below `-subtotal`: a discount cannot make the bill negative.
     public static func chargesTotal(_ charges: [Charge], subtotal: Decimal, currency: Currency) -> Decimal {
-        charges.reduce(0) { running, charge in
+        let sum = charges.reduce(Decimal(0)) { running, charge in
             let amount: Decimal
             switch charge.value {
             case .percent(let percent): amount = currency.round(subtotal * percent / 100)
@@ -171,5 +181,6 @@ public enum SplitEngine {
             }
             return running + (charge.kind == .discount ? -amount : amount)
         }
+        return max(sum, -max(subtotal, 0))
     }
 }
