@@ -101,3 +101,11 @@ property that was never meant to be seen as a state (e.g. a sliding-in banner).
 - Toggle flipped (Settings, not shown in these frames but same control family as `components.html`) → `.sensoryFeedback(.selection, trigger:)`.
 - Never on passive scroll, FAQ disclosure, or banner appearance — matches the "no haptic on
   passive scroll or every tap" rule.
+
+## v2 additions
+- Item edit / charges / breakdown sheets: `.sheet` default spring, detent large; line total uses `.contentTransition(.numericText())` as qty or unit price changes; Apply/Lưu enables with `.snappy`.
+- Low-confidence row: amber bar fades in 120 ms with the receipt print-in; fixing a row cross-fades the badge out; `sensoryFeedback(.success)` when the mismatch reaches 0. Reduce Motion: no fade, instant.
+- Rounding note: no animation; breakdown totals use numericText when charges change.
+- Merge: rows cross-fade, merged person's avatar slides into the target (0.25 s `.snappy`); Reduce Motion: cross-fade only. Haptic `.warning` on the destructive confirm.
+- Mark as paid: stamp (existing) after confirm; Undo toast slides up 250 ms, auto-dismiss 5 s (pauses when VoiceOver focuses it).
+- Settings toggles: system toggle, `sensoryFeedback(.selection)`.

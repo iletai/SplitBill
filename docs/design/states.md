@@ -75,3 +75,34 @@ counted under P3.
   show in an "empty" Export sheet.
 - Help and About are capped at P2 / P5 / P6 exactly as instructed in the brief; the n/a reasons
   above are specific to why P1/P3/P4 do not apply to a static, bundled-copy screen.
+
+
+## Run v2 (design audit 2026-12-17). Frames in `screens/`, sources in `frames/screens/` (generated, tokens only, 0 raw hex in bodies).
+Correction: earlier "n/a" for onboarding/group-edit/invite/person P5 and P6-onboarding are NOT accepted (see CHANGES.md); the rows below add the missing cells, `todo` = still to draw.
+
+| Screen | P1 empty | P2 default | P3 dense & edge | P4 degraded | P5 AX | P6 dark |
+|---|---|---|---|---|---|---|
+| review-edit (sheet) | n/a: opens on an existing row | review-edit.p2 | split into qty/unit/line so "Bia Sài Gòn x6" is fixable (review-edit.p2) | todo: offline is irrelevant (local); validation = line total 0 disables Lưu (rule in DESIGN.md) | todo: sheet is a Form, same as members.p5 behaviour | review-edit.p6 |
+| review (low confidence) | review-empty.p1 | n/a (see review.p2) | review-lowconf.p3 (en, 390: flagged rows, mismatch 18.000 ₫) | scan-retry.p4 | todo | review-empty.p6 |
+| scan-retry (blur / partial read) | n/a: only after a capture | n/a | n/a | scan-retry.p4 | todo | scan-retry.p6 |
+| split-adjust (charges, discount) | n/a: always has the receipt's lines | split-adjust.p2 | split-adjust.p3 (en, 390: discount > subtotal, Apply disabled, total —) | n/a: local maths | todo | split-adjust.p6 |
+| split-breakdown (per person + rounding) | n/a | split-breakdown.p2 | rounding 3 ₫ to Bình, Chi, Em shown | n/a | todo | split-breakdown.p6 |
+| members | n/a: a group always has its creator | members.p2 | n/a: same rows as p2 | n/a: local | members.p5 | members.p6 |
+| member-menu (swipe/long-press) | n/a | member-menu.p2 (same actions as swipe) | n/a | n/a | n/a: system menu scales itself | member-menu.p6 |
+| member-merge | n/a | member-merge.p2 | n/a | n/a | todo | member-merge.p6 |
+| household | n/a | household.p2 | n/a | n/a | todo | household.p6 |
+| member-remove (unsettled) | n/a | n/a | n/a | member-remove.p4 | n/a: system alert | member-remove.p6 |
+| balances-explain | n/a | balances-explain.p2 | n/a | n/a | todo | balances-explain.p6 |
+| settle-error (QR) | n/a | n/a | n/a | settle-error.p4 (VietQR is local, so no network case; bad account = only QR error) | todo | settle-error.p6 |
+| settle-confirm | n/a | settle-confirm.p2 | n/a | n/a | n/a: system alert | settle-confirm.p6 |
+| data-privacy | n/a | data-privacy.p2 | n/a | n/a: local toggles | todo | data-privacy.p6 |
+| settings-legal (support, privacy, restore) | n/a | settings-legal.p2 | n/a | n/a | todo | settings-legal.p6 |
+| invite (rebuilt: dimmed parent, no invented URL) | n/a | invite.p2 | n/a | n/a | todo | invite.p6 |
+
+`todo` P5 cells: engineering verifies with Xcode previews at accessibilityXXXL; members.p5 is the reference behaviour (rows keep chevron, text wraps, no truncation).
+Undo toast after Mark as paid (`st.undo`): glass capsule above the home area, 5 s, VoiceOver announces, not drawn as a frame (system-style toast, spec in motion.md).
+
+
+## v2.1 (2026-12-17): redraws and P5 cells
+Redrawn: group-edit.p2/p5/p6, person.p2/p5/p6, paywall.p2/p5/p6, paywall.p4 + paywall.p4-dark (store unavailable, localized), assign.p2/p5/p6 (horizontal tray). All `todo` P5 cells in the v2 table are now frames: review-edit, split-adjust, split-breakdown, member-merge, household, balances-explain, settle-error, data-privacy, settings-legal, invite, scan-retry, review-empty (all `*.p5`, AX layout = rows become stacked columns, chevron pinned top-right, buttons 64 pt). Still n/a with reason: review-lowconf/split-adjust.p3 (edge frames), alerts and system menus (member-remove, settle-confirm, member-menu: system scales them).
+AX rule for Assign: the pinned tray would cover the list at AX sizes, so at accessibility sizes it is not pinned: "Mỗi người" opens as a bottom sheet from the Done bar (assign.p5 shows the vertical tray list as that sheet's content).

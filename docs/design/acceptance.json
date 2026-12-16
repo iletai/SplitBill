@@ -1,21 +1,70 @@
 {
   "schemaVersion": 1,
   "app": "SplitBill",
-  "date": "2026-11-30",
+  "date": "2026-12-17",
   "evaluator": "expert-designer (QA on full-resolution 3x PNGs; OpenDesign agent self-scores in acceptance-a/b/c.json are not evidence)",
   "verdict": "fail",
   "verdictReason": "Fix run d hit a rate limit after repairing run-c frames only; structural defects in run-a sheets, P5 accessibility frames and content contract remain. Rubrics below the accept bar.",
   "gate": {
-    "chrome": {"result": "pass", "measured": "island present on all 402 frames (black run 360-400 px at y 89, 3x); status time x 57; 390 frames have no cutout", "note": "run-a nav bars inside the status bar repaired by PATCH-2 (mechanical, disclosed)"},
-    "geometry": {"result": "fail", "measured": "run-a sheets (invite, group-edit) have no dimmed parent and the content starts under the status bar; export sheet duplicate status bar (fixed by run d); group-edit label wraps word per line; assign tray has no leading inset"},
-    "tokens": {"result": "fail", "measured": "raw hex outside token blocks: 2 per run-a frame, 6 per run-b frame (QR cells, wrapper background); PATCH-4 adds 4 literal ink hex values"},
-    "contrast": {"result": "pass", "measured": "palette pairs 4.5-17.3:1 (style/DESIGN.md); settle dark ticket text repaired by PATCH-4 to 13.9:1 ink on paper"},
-    "content": {"result": "fail", "measured": "invented strings: P3 group name 'Company Offsite Retreat Planning Committee Weekend', English dish glosses in assign.p3, invite URL 'splitbill.app/invite/...', '(demo)' in widgets, 'Đang tải khoản chi...' with ellipsis; '[copy: proposed]' rendered text removed by PATCH-6"},
-    "states": {"result": "fail", "measured": "P5 frames are near-default text size, not AX; onboarding P6 derived mechanically (PATCH-7); person/invite/group-edit lack P3/P5 with weak n/a reasons"},
-    "typography": {"result": "pass", "measured": "serif fallback in run-c frames fixed by run d plus PATCH-1"}
+    "chrome": {
+      "result": "pass",
+      "measured": "island present on all 402 frames (black run 360-400 px at y 89, 3x); status time x 57; 390 frames have no cutout",
+      "note": "run-a nav bars inside the status bar repaired by PATCH-2 (mechanical, disclosed)"
+    },
+    "geometry": {
+      "result": "fail",
+      "measured": "run-a sheets (invite, group-edit) have no dimmed parent and the content starts under the status bar; export sheet duplicate status bar (fixed by run d); group-edit label wraps word per line; assign tray has no leading inset"
+    },
+    "tokens": {
+      "result": "fail",
+      "measured": "raw hex outside token blocks: 2 per run-a frame, 6 per run-b frame (QR cells, wrapper background); PATCH-4 adds 4 literal ink hex values"
+    },
+    "contrast": {
+      "result": "pass",
+      "measured": "palette pairs 4.5-17.3:1 (style/DESIGN.md); settle dark ticket text repaired by PATCH-4 to 13.9:1 ink on paper"
+    },
+    "content": {
+      "result": "fail",
+      "measured": "invented strings: P3 group name 'Company Offsite Retreat Planning Committee Weekend', English dish glosses in assign.p3, invite URL 'splitbill.app/invite/...', '(demo)' in widgets, 'Đang tải khoản chi...' with ellipsis; '[copy: proposed]' rendered text removed by PATCH-6"
+    },
+    "states": {
+      "result": "fail",
+      "measured": "P5 frames are near-default text size, not AX; onboarding P6 derived mechanically (PATCH-7); person/invite/group-edit lack P3/P5 with weak n/a reasons"
+    },
+    "typography": {
+      "result": "pass",
+      "measured": "serif fallback in run-c frames fixed by run d plus PATCH-1"
+    }
   },
-  "higRubric": {"hierarchy": 2, "nativePatterns": 1, "content": 1, "states": 1, "chrome": 2, "typography": 2, "colorContrast": 2, "touchTargets": 2, "darkMode": 1, "accessibility": 1, "consistency": 1, "motionSpec": 2, "total": 18, "max": 24, "result": "fail (accept >= 20)"},
-  "aestheticRubric": {"distinctiveness": 2, "palette": 2, "typeVoice": 1, "artwork": 1, "signature": 1, "emotionalFit": 2, "total": 9, "max": 12, "result": "fail (accept >= 10)", "notes": "artwork is hand-drawn SVG by owner decision (no image provider); review screen does not use the Lantern Receipt paper"},
+  "higRubric": {
+    "hierarchy": 2,
+    "nativePatterns": 1,
+    "content": 1,
+    "states": 1,
+    "chrome": 2,
+    "typography": 2,
+    "colorContrast": 2,
+    "touchTargets": 2,
+    "darkMode": 1,
+    "accessibility": 1,
+    "consistency": 1,
+    "motionSpec": 2,
+    "total": 18,
+    "max": 24,
+    "result": "fail (accept >= 20)"
+  },
+  "aestheticRubric": {
+    "distinctiveness": 2,
+    "palette": 2,
+    "typeVoice": 1,
+    "artwork": 1,
+    "signature": 1,
+    "emotionalFit": 2,
+    "total": 9,
+    "max": 12,
+    "result": "fail (accept >= 10)",
+    "notes": "artwork is hand-drawn SVG by owner decision (no image provider); review screen does not use the Lantern Receipt paper"
+  },
   "patches": {
     "PATCH-1": "body font-family system stack (serif fallback)",
     "PATCH-2": "run-a .navbar/.sheet-toolbar pinned under the status bar",
@@ -25,5 +74,41 @@
     "PATCH-6": "rendered '[copy: proposed]' removed",
     "PATCH-7": "onboarding-1/2/3.p6 derived from P2 by switching to dark tokens"
   },
-  "patchScript": "~/orca/.design-runs/splitbill-2026-11-30/tools/export.py (patches applied only to exported copies in frames/, never to the OpenDesign project)"
+  "patchScript": "~/orca/.design-runs/splitbill-2026-11-30/tools/export.py (patches applied only to exported copies in frames/, never to the OpenDesign project)",
+  "v2": {
+    "scope": "17 new + 4 redrawn screens (61 frames incl. 29 P5), 2026-12-17",
+    "evaluator": "expert-designer, full-resolution PNG review",
+    "gate": {
+      "chrome": {
+        "result": "pass",
+        "measured": "402 frames: island via shared .island block, status from settings.p2; 390 frames: status--notch, no island (review-lowconf.p3, split-adjust.p3)"
+      },
+      "tokens": {
+        "result": "pass",
+        "measured": "0 raw hex in <body> of 35 new frames (regex #hex); colours via var(--token) and color-mix"
+      },
+      "contrast": {
+        "result": "fail",
+        "measured": "not measured per pixel; pairs reuse style/DESIGN.md (4.5-17.3:1). Disabled capsule --fg-2 on --fill-2 and badge --amber-ink on --accent-soft need measurement"
+      },
+      "content": {
+        "result": "pass",
+        "measured": "every new string in strings.md; dp.* match owner decision; no ellipsis"
+      },
+      "states": {
+        "result": "pass",
+        "measured": "every v2 states.md cell is a frame or written n/a; legacy onboarding P5/P6 still outstanding (listed in CHANGES.md), so overall verdict stays fail"
+      },
+      "geometry": {
+        "result": "pass",
+        "measured": "frames viewed at full contact-sheet resolution; no overflow after fixes (split-adjust total row, breakdown wraps, ax5 chevron); not pixel-measured"
+      }
+    },
+    "higRubric": {
+      "total": null,
+      "note": "not re-scored: legacy frames still carry defects"
+    },
+    "verdict": "fail",
+    "verdictReason": "new/redrawn frames drawn with 0 raw hex; legacy onboarding P5/P6 and other old frames not redrawn; contrast not measured per pixel; rubric not re-scored. No frame accepted by eye."
+  }
 }

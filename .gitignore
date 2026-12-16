@@ -28,3 +28,7 @@ build/
 
 ## Local xcconfig secrets
 Config/Secrets.xcconfig
+
+# Firebase client configs (owner-provided)
+Config/firebase/
+GoogleService-Info*.plist
