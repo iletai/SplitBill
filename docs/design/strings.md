@@ -212,3 +212,112 @@ expansions of the existing demo items, not new product copy:
 "Grocery run before the Đà Lạt trip", "Đà Lạt 3N2Đ — accommodation deposit".
 [copy: proposed] — for P3 stress-testing only; P2/P4/P5/P6 continue to use the literal group
 name from the DEMO DATA block ("Lẩu thứ Sáu", "Đà Lạt 3N2Đ").
+
+
+## v2 additions (design audit 2026-12-17), all [copy: proposed]
+Demo data for new frames: charges frame uses discount 20.000 ₫ on the 679.000 ₫ bill (VAT 8 % and service 5 % of the item subtotal, as SplitEngine.chargesTotal does) = 747.270 ₫; per-person item subtotals An 180.000, Bình 150.000, Chi 143.000, Dũng 120.000, Em 86.000 allocated by Allocator (largest remainder, ties lowest index) = 198.098 / 165.082 / 157.378 / 132.065 / 94.647, 3 ₫ rounding to Bình, Chi, Em. Debt example (bx.*) group Đà Lạt 3N2Đ: hotel 900.000 (An), fuel 300.000 (Chi), dinner 600.000 (Dũng), equal 3 -> 3 transfers vs 1. Money is always rendered vi style `767.270 ₫` (dot grouping, NBSP, U+20AB) in both languages.
+
+ocr.edit.title Edit item | Sửa món
+ocr.edit.name Item name | Tên món
+ocr.edit.qty Quantity | Số lượng
+ocr.edit.unit Unit price | Đơn giá
+ocr.edit.line Line total | Thành tiền
+ocr.edit.lineHint Quantity × unit price | Số lượng × đơn giá
+ocr.edit.delete Delete item | Xóa món
+ocr.edit.scanned Scanned as "%@" | Đã quét: "%@"
+ocr.lowconf.banner %lld items need a check | %lld món cần kiểm tra lại
+ocr.lowconf.badge Check | Kiểm tra
+ocr.lowconf.body Highlighted rows may be misread. Tap a row to fix it. | Dòng được tô sáng có thể bị đọc sai. Chạm dòng để sửa.
+ocr.row.delete Delete | Xóa
+rv.empty.title No items yet | Chưa có món nào
+rv.empty.body Add the first item, or retake the photo. | Thêm món đầu tiên hoặc chụp lại ảnh.
+scan.blur.title The photo is too blurry | Ảnh bị mờ
+scan.blur.body Hold steady, add light, or pick a sharper photo. | Giữ chắc tay, thêm ánh sáng hoặc chọn ảnh nét hơn.
+scan.blur.partial Use %lld items already read | Dùng %lld món đã đọc được
+scan.blur.partialHint You can fix or add the rest by hand. | Bạn có thể sửa hoặc thêm phần còn lại bằng tay.
+adj.title Charges and discount | Phụ phí và giảm giá
+adj.apply Apply | Áp dụng
+adj.discount.amount Amount | Số tiền
+adj.discount.percent Percent | Phần trăm
+adj.equals = %@ | = %@
+adj.rule VAT and service are a percent of the items. Charges and discount are split in proportion to what each person ordered. | VAT và phí dịch vụ tính theo % tiền món. Phụ phí và giảm giá chia theo tỉ lệ món mỗi người gọi.
+adj.error.discount Discount can't be more than the subtotal | Giảm giá không thể lớn hơn tạm tính
+adj.round.title Rounding | Làm tròn
+adj.round.body Shares are whole đồng. %1$@ left over was added to %2$@, who had the largest fractions. | Mỗi phần là số đồng nguyên. Phần dư %1$@ được cộng cho %2$@ vì có phần lẻ lớn nhất.
+bd.title Each person's share | Phần của từng người
+bd.line Items %1$@ · charges %2$@ | Món %1$@ · phụ phí %2$@
+mem.sec.households Households | Hộ gia đình
+mem.sec.others Other members | Thành viên khác
+mem.hh.sub %1$lld people · weight %2$lld | %1$lld người · tỉ lệ %2$lld
+mem.owes Owes %1$@ %2$@ | Còn nợ %1$@ %2$@
+mem.owed Is owed %@ | Được nhận %@
+mem.swipe.merge Merge | Gộp
+mem.swipe.remove Remove | Xóa
+mem.hint Swipe or press and hold a member to merge or remove. Merging keeps all expenses. | Vuốt hoặc nhấn giữ thành viên để gộp hoặc xóa. Gộp vẫn giữ mọi khoản chi.
+mem.merge.title Merge members | Gộp thành viên
+mem.merge.into Merge %@ into | Gộp %@ vào
+mem.merge.body All expenses of %1$@ move to %2$@. The name %1$@ leaves this group. | Mọi khoản chi của %1$@ chuyển sang %2$@. Tên %1$@ không còn trong nhóm.
+mem.merge.result After merging, %1$@ owes %2$@. | Sau khi gộp, %1$@ cần trả %2$@.
+mem.merge.warn This can't be undone. | Không thể hoàn tác.
+mem.merge.cta Merge | Gộp
+mem.hh.people People in this household | Người trong hộ
+mem.hh.add Add person to household | Thêm người vào hộ
+mem.hh.out Take out | Đưa ra khỏi hộ
+mem.hh.name Household name | Tên hộ
+mem.weight Weight | Tỉ lệ
+mem.weight.hint Equal splits count a household as this many shares. Item splits ignore it. | Chia đều tính hộ này bằng chừng ấy phần. Chia theo món không dùng tỉ lệ này.
+mem.weight.preview %1$@ pays %2$lld of %3$lld shares (%4$@) | %1$@ trả %2$lld/%3$lld phần (%4$@)
+mem.hh.split Split household | Tách hộ
+mem.remove.title %@ still has a balance | %@ vẫn còn số dư
+mem.remove.body %1$@ owes %2$@. Settle first, or remove and keep the history. | %1$@ còn nợ %2$@. Thanh toán trước, hoặc xóa và giữ lịch sử.
+mem.remove.settle Settle first | Thanh toán trước
+mem.remove.keep Remove, keep history | Xóa, giữ lịch sử
+bal.simplify.learn How does this work? | Gộp nợ hoạt động thế nào?
+bx.title How Simplify debts works | "Gộp nợ" hoạt động thế nào
+bx.example Example: Đà Lạt 3N2Đ, split equally between 3 people | Ví dụ: Đà Lạt 3N2Đ, chia đều cho 3 người
+bx.e1 Hotel | Khách sạn
+bx.e1s An paid | An đã trả
+bx.e2 Fuel | Xăng
+bx.e2s Chi paid | Chi đã trả
+bx.e3 Dinner | Ăn tối
+bx.e3s Dũng paid | Dũng đã trả
+bx.before Without simplifying | Khi không gộp nợ
+bx.after With simplifying | Khi gộp nợ
+bx.transfers %lld transfers | %lld lần chuyển
+bx.body Everyone's balance stays the same. SplitBill only picks the fewest transfers to settle it. | Số dư của mỗi người không đổi. SplitBill chỉ chọn cách chuyển ít lần nhất để thanh toán xong.
+st.err.title Can't make a QR code | Không tạo được mã QR
+st.err.body %@'s bank account number looks incomplete. Check it, or mark as paid after paying another way. | Số tài khoản của %@ có vẻ chưa đủ. Kiểm tra lại, hoặc đánh dấu đã trả nếu trả cách khác.
+st.err.fix Check bank details | Kiểm tra thông tin ngân hàng
+st.confirm.title Mark as paid? | Đánh dấu đã trả?
+st.confirm.body Record %1$@ paid to %2$@. You can undo this later. | Ghi nhận %1$@ đã trả cho %2$@. Bạn có thể hoàn tác sau.
+st.undo Marked as paid | Đã đánh dấu đã trả
+st.undo.action Undo | Hoàn tác
+dp.title Data and privacy | Dữ liệu và quyền riêng tư
+set.data.sub Analytics and crash reports | Phân tích và báo cáo lỗi
+dp.lead Both are on by default and you can turn them off any time. Your receipts stay on your device. | Cả hai đang bật sẵn và bạn tắt được bất cứ lúc nào. Hóa đơn của bạn ở lại trên thiết bị.
+dp.analytics Usage analytics | Phân tích sử dụng
+dp.analytics.note Which screens and features are used, with no name, email or amounts. Firebase Analytics. | Màn hình và tính năng được dùng, không kèm tên, email hay số tiền. Firebase Analytics.
+dp.crash Crash reports | Báo cáo lỗi
+dp.crash.note Device model, iOS version and the crash trace, to fix bugs. Firebase Crashlytics. | Kiểu máy, bản iOS và dấu vết lỗi khi app gặp sự cố, để sửa lỗi. Firebase Crashlytics.
+dp.crash.restart Crash reports change after you reopen the app. | Báo cáo lỗi đổi sau khi bạn mở lại app.
+dp.noads No advertising ID. No tracking across other apps or websites. | Không dùng mã quảng cáo. Không theo dõi qua app hay website khác.
+dp.local Receipts, names and amounts stay on this device unless you turn on sync. | Hóa đơn, tên và số tiền ở lại trên thiết bị này trừ khi bạn bật đồng bộ.
+set.sec.support Support | Hỗ trợ
+set.sec.privacy Privacy and legal | Quyền riêng tư và pháp lý
+set.sec.pro Purchases | Giao dịch
+inv.syncOff Live sync is off. Friends can still pay you by VietQR. | Đồng bộ trực tiếp đang tắt. Bạn bè vẫn trả cho bạn được bằng VietQR.
+
+### Help/FAQ additions (help.q3..q7)
+help.q3 Why is the total off by a few đồng? | Vì sao tổng lệch vài đồng? · help.a3 Shares are whole đồng. The leftover goes to the people with the largest fractions. | Mỗi phần là số đồng nguyên. Phần dư được cộng cho người có phần lẻ lớn nhất.
+help.q4 The scan misread an item | Quét sai món thì sao? · help.a4 Tap the row to fix the name, quantity or price. Rows marked Check may be wrong. | Chạm dòng để sửa tên, số lượng hoặc giá. Dòng có nhãn Kiểm tra có thể sai.
+help.q5 How does Simplify debts work? | Gộp nợ hoạt động thế nào? · help.a5 It keeps every balance the same but picks the fewest transfers. | Giữ nguyên số dư của mỗi người nhưng chọn cách chuyển ít lần nhất.
+help.q6 What data does SplitBill send? | SplitBill gửi dữ liệu nào? · help.a6 Only anonymous usage counts and crash reports, and you can turn both off in Settings. | Chỉ số liệu sử dụng ẩn danh và báo cáo lỗi, bạn tắt được cả hai trong Cài đặt.
+help.q7 How do I restore a purchase? | Khôi phục giao dịch ở đâu? · help.a7 Settings, Purchases, Restore purchases. | Cài đặt, Giao dịch, Khôi phục giao dịch.
+
+
+### v2.1 (owner decision 2026-12-17: analytics + crash ON by default, disclosed, opt-out)
+onb.3.privacy SplitBill sends anonymous usage and crash reports. Turn them off in Settings. | SplitBill gửi số liệu sử dụng ẩn danh và báo cáo lỗi. Tắt trong Cài đặt.
+pw.unavail.title Store unavailable | Chưa kết nối được cửa hàng
+pw.unavail.body Plans could not be loaded. Check your connection and try again. | Không tải được các gói. Kiểm tra kết nối rồi thử lại.
+pw.retry Try again | Thử lại (= common.retry)
+onb.3.privacy is a footnote under the page-3 body, footnote style, no checkbox, no extra button (a pre-permission screen has one Continue button). Redrawn frames use existing pw.*, ge.*, ps.*, assign.* keys.

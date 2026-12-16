@@ -18,25 +18,205 @@
     "model": "claude-sonnet-5"
   },
   "coverage": {
-    "onboarding": ["P2", "P6"],
-    "groups": ["P1", "P2", "P3", "P4", "P5", "P6"],
-    "group-detail": ["P1", "P2", "P3", "P4", "P5", "P6"],
-    "group-edit": ["P2", "P4", "P6"],
-    "scan": ["P2", "P3", "P4", "P5", "P6"],
-    "review": ["P2", "P3", "P4", "P5", "P6"],
-    "assign": ["P1", "P2", "P3", "P5", "P6"],
-    "expense": ["P2", "P3", "P4", "P5", "P6"],
-    "balances": ["P1", "P2", "P3", "P4", "P5", "P6"],
-    "settle": ["P2", "P3", "P4", "P5", "P6"],
-    "invite": ["P2", "P6"],
-    "activity": ["P1", "P2", "P3", "P4", "P5", "P6"],
-    "person": ["P2", "P6"],
-    "paywall": ["P1", "P2", "P3", "P4", "P5", "P6"],
-    "settings": ["P1", "P2", "P3", "P4", "P5", "P6"],
-    "help": ["P2", "P5", "P6"],
-    "about": ["P2", "P5", "P6"],
-    "widgets": ["P2", "P6"],
-    "export": ["P2", "P3", "P4", "P5", "P6"]
+    "onboarding": [
+      "P2",
+      "P6"
+    ],
+    "groups": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "group-detail": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "group-edit": [
+      "P2",
+      "P5",
+      "P6"
+    ],
+    "scan": [
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "review": [
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "assign": [
+      "P1",
+      "P2",
+      "P3",
+      "P5",
+      "P6"
+    ],
+    "expense": [
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "balances": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "settle": [
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "invite": [
+      "P2",
+      "P5",
+      "P6"
+    ],
+    "activity": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "person": [
+      "P2",
+      "P5",
+      "P6"
+    ],
+    "paywall": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "settings": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "help": [
+      "P2",
+      "P5",
+      "P6"
+    ],
+    "about": [
+      "P2",
+      "P5",
+      "P6"
+    ],
+    "widgets": [
+      "P2",
+      "P6"
+    ],
+    "export": [
+      "P2",
+      "P3",
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "review-edit": [
+      "P2",
+      "P5",
+      "P6"
+    ],
+    "review-empty": [
+      "P1",
+      "P5",
+      "P6"
+    ],
+    "review-lowconf": [
+      "P3"
+    ],
+    "scan-retry": [
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "split-adjust": [
+      "P2",
+      "P3",
+      "P5",
+      "P6"
+    ],
+    "split-breakdown": [
+      "P2",
+      "P5",
+      "P6"
+    ],
+    "members": [
+      "P2",
+      "P5",
+      "P6"
+    ],
+    "member-menu": [
+      "P2",
+      "P6"
+    ],
+    "member-merge": [
+      "P2",
+      "P5",
+      "P6"
+    ],
+    "household": [
+      "P2",
+      "P5",
+      "P6"
+    ],
+    "member-remove": [
+      "P4",
+      "P6"
+    ],
+    "balances-explain": [
+      "P2",
+      "P5",
+      "P6"
+    ],
+    "settle-error": [
+      "P4",
+      "P5",
+      "P6"
+    ],
+    "settle-confirm": [
+      "P2",
+      "P6"
+    ],
+    "data-privacy": [
+      "P2",
+      "P5",
+      "P6"
+    ],
+    "settings-legal": [
+      "P2",
+      "P5",
+      "P6"
+    ]
   },
   "assets": [
     "docs/brand/app-icon.svg",
@@ -50,19 +230,26 @@
     "docs/design/assets/settled-stamp.svg",
     "docs/design/assets/paywall-hero.svg"
   ],
-  "repo": {"designDir": "docs/design", "screensDir": "docs/design/screens"},
+  "repo": {
+    "designDir": "docs/design",
+    "screensDir": "docs/design/screens"
+  },
   "unresolved": [
-    "Gate verdict fail (acceptance.json): HIG 18/24, aesthetic 9/12",
-    "Fix run d stopped on a rate limit (rate_limit_429) after repairing only run-c frames; remaining items are in ~/orca/.design-runs/splitbill-2026-11-30/fix-run.md (items 1-10, 13)",
-    "Sheets invite/group-edit: no dimmed parent, content under status bar",
-    "P5 frames are not at AX Dynamic Type sizes",
-    "Invented copy in P3/invite/widgets frames (see acceptance.json content)",
-    "Review screen not on the Lantern Receipt paper (signature)",
-    "Onboarding P6 derived mechanically, not designed by a run",
-    "Missing frames: person P1/P3/P4/P5, invite P3/P5, group-edit P3/P5, scan-reading/settle-paid/expense-detail P6",
-    "App icon PNG not rendered yet: run scripts/render_app_icon.py (reads docs/brand/app-icon.svg)",
-    "Icon Composer layers (background/foreground split) not produced; appearance brief in DESIGN.md",
-    "All copy is [copy: proposed]; paywall prices are mock displayPrice and must come from StoreKit",
-    "docs/brand/screenshots-manifest.json still holds SleepLoop copy"
+    "Engine gaps: per-line OCR confidence, discount > subtotal guard, percent charges are on item subtotal (not post-discount), no Equal distribution of charges (design shows proportional only)",
+    "App changes needed to match design: hide tab bar on pushed screens, disabled/placeholder contrast, Assign tray scroll, Restore purchases row in Settings, localized store-unavailable paywall, Members/merge/household screens, charges and breakdown sheets, item edit sheet, settle error/confirm/undo, Data and privacy screen",
+    "App icon PNG not rendered (scripts/render_app_icon.py); Icon Composer layers not produced",
+    "Prices are StoreKit displayPrice only; docs/brand/screenshots-manifest.json holds SleepLoop copy",
+    "Verdict still fail (acceptance.json v2): onboarding P5/P6 and other legacy frames keep old defects; contrast not measured per pixel; rubrics not re-scored",
+    "Privacy: dp.* and onb.3.privacy follow the owner decision (ON by default, opt-out); ASC answers in store/app-privacy.md must be verified against live ASC wording before submit",
+    "Assign at AX: tray becomes a sheet (states.md v2.1)"
+  ],
+  "revision": "2026-12-17 v2.1 (audit, redraws, P5, privacy decision)",
+  "frameSources": "docs/design/frames/screens/*.html; v2 frames generated, tokens only",
+  "store": [
+    "docs/design/store/storyboard.md",
+    "docs/design/store/captions.vi.json",
+    "docs/design/store/captions.en.json",
+    "docs/design/store/assets.md",
+    "docs/design/store/app-privacy.md"
   ]
 }

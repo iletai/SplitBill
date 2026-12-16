@@ -31,3 +31,6 @@ Config/Secrets.xcconfig
 
 ## Firebase (owner-provided, per environment)
 Config/Firebase/GoogleService-Info*.plist
+# Firebase client configs (owner-provided)
+Config/firebase/
+GoogleService-Info*.plist
