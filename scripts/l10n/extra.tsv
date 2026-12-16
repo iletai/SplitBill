@@ -60,3 +60,6 @@ help.a6	It cuts the number of transfers. Turn it off to pay only the people you 
 about.acknowledgments.body	Built with SwiftUI, VisionKit, Vision, StoreKit 2, WidgetKit and Supabase. Icons are SF Symbols.	Được xây dựng bằng SwiftUI, VisionKit, Vision, StoreKit 2, WidgetKit và Supabase. Biểu tượng là SF Symbols.
 pw.autorenew	Monthly and yearly plans renew automatically; cancel anytime in Apple ID Settings.	Gói hằng tháng/hằng năm tự động gia hạn, hủy bất kỳ lúc nào trong Cài đặt Apple ID.
 set.profile.empty	Not added yet	Chưa thêm tài khoản
+ge.member.inUse	Can't remove this member	Không thể xóa thành viên này
+ge.member.inUse.hint	This person is part of saved expenses or payments. Delete those first to remove them.	Người này đang có trong các khoản chi hoặc thanh toán đã lưu. Hãy xóa các khoản đó trước.
+ge.member.duplicate	A member with this name already exists	Đã có thành viên trùng tên

@@ -38,22 +38,11 @@ enum SyncMapper {
         let dto = remote.group
         if group.name != dto.name { group.name = dto.name }
         if group.simplifyDebts != dto.simplifyDebts { group.simplifyDebts = dto.simplifyDebts }
-        var households = Dictionary(uniqueKeysWithValues: (group.households ?? []).map { ($0.id, $0) })
-        for item in dto.households where households[item.id] == nil {
-            let household = Household(name: item.name)
-            household.id = item.id
-            household.group = group
-            households[item.id] = household
-        }
-        let known = Set((group.members ?? []).map(\.id))
-        for item in dto.members where !known.contains(item.id) {
-            let member = Member(name: item.name, hueIndex: item.hueIndex, weight: item.weight)
-            member.id = item.id
-            member.group = group
-            member.household = item.householdID.flatMap { households[$0] }
-        }
+        if group.emoji != dto.emoji { group.emoji = dto.emoji }
+        if group.coverIndex != dto.coverIndex { group.coverIndex = dto.coverIndex }
+        applyPeople(dto, to: group)
         let merged = SyncMerge.merge(local: snapshot(of: group).expenses, remote: remote.expenses)
-        let localExpenses = Dictionary(uniqueKeysWithValues: (group.expenses ?? []).map { ($0.id, $0) })
+        let localExpenses = Dictionary((group.expenses ?? []).map { ($0.id, $0) }) { first, _ in first }
         for item in merged {
             let expense = localExpenses[item.id] ?? { () -> Expense in
                 let new = Expense(title: item.title, total: item.total)
@@ -78,6 +67,37 @@ enum SyncMapper {
             payment.id = item.id
             context.insert(payment)
             payment.group = group
+        }
+    }
+
+    /// Households and members of the remote document: new ones are created, existing ones follow the remote values.
+    private static func applyPeople(_ dto: GroupDTO, to group: SplitGroup) {
+        // Remote documents are untrusted: duplicate ids must not trap.
+        var households = Dictionary((group.households ?? []).map { ($0.id, $0) }) { first, _ in first }
+        for item in dto.households {
+            if let household = households[item.id] {
+                if household.name != item.name { household.name = item.name }
+                continue
+            }
+            let household = Household(name: item.name)
+            household.id = item.id
+            household.group = group
+            households[item.id] = household
+        }
+        var members = Dictionary((group.members ?? []).map { ($0.id, $0) }) { first, _ in first }
+        for item in dto.members {
+            let member = members[item.id] ?? { () -> Member in
+                let new = Member(name: item.name, hueIndex: item.hueIndex, weight: item.weight)
+                new.id = item.id
+                new.group = group
+                members[item.id] = new
+                return new
+            }()
+            if member.name != item.name { member.name = item.name }
+            if member.hueIndex != item.hueIndex { member.hueIndex = item.hueIndex }
+            if member.weight != item.weight { member.weight = item.weight }
+            let household = item.householdID.flatMap { households[$0] }
+            if member.household?.id != household?.id { member.household = household }
         }
     }
 }

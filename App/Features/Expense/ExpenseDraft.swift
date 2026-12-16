@@ -99,6 +99,9 @@ final class ExpenseDraft {
 
     convenience init(editing expense: Expense, people: [Person], currency: Currency) {
         let payload = expense.payload
+        // Keep the household weights the bill was saved with, so a later weight change does not re-split old bills.
+        let savedWeights = Dictionary(payload.participants.map { ($0.id, $0.weight) }) { first, _ in first }
+        let people = people.map { Person(id: $0.id, name: $0.name, hue: $0.hue, weight: savedWeights[$0.id] ?? $0.weight) }
         self.init(people: people, currency: currency, payerID: payload.paid.keys.first ?? people.first?.id ?? UUID())
         title = expense.title
         amount = expense.total

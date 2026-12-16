@@ -85,7 +85,10 @@ final class SyncCoordinator {
 
     private func needsPush(_ group: SplitGroup) -> Bool {
         let newest = ((group.expenses ?? []).map(\.updatedAt) + [.distantPast]).max() ?? .distantPast
-        let signature = [group.name, "\(group.members?.count ?? 0)", "\(group.payments?.count ?? 0)", "\(group.simplifyDebts)"].hashValue
+        // Everything the group document carries: a rename, weight or household change must be pushed too.
+        let people = group.memberList.map { "\($0.id)|\($0.name)|\($0.weight)|\($0.hueIndex)|\($0.household?.id.uuidString ?? "")" }
+        let households = (group.households ?? []).map { "\($0.id)|\($0.name)" }.sorted()
+        let signature = ([group.name, group.emoji, "\(group.coverIndex)", "\(group.payments?.count ?? 0)", "\(group.simplifyDebts)"] + people + households).hashValue
         defer { lastPushed[group.id] = newest; lastGroupSignature[group.id] = signature }
         return (lastPushed[group.id] ?? .distantPast) < newest || lastGroupSignature[group.id] != signature
     }

@@ -1761,6 +1761,54 @@
         }
       }
     },
+    "ge.member.duplicate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A member with this name already exists"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã có thành viên trùng tên"
+          }
+        }
+      }
+    },
+    "ge.member.inUse": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't remove this member"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể xóa thành viên này"
+          }
+        }
+      }
+    },
+    "ge.member.inUse.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This person is part of saved expenses or payments. Delete those first to remove them."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người này đang có trong các khoản chi hoặc thanh toán đã lưu. Hãy xóa các khoản đó trước."
+          }
+        }
+      }
+    },
     "ge.members": {
       "localizations": {
         "en": {

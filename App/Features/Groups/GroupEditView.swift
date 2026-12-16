@@ -19,6 +19,7 @@ struct GroupEditView: View {
     let isNew: Bool
     @State private var showError = false
     @State private var newMemberName = ""
+    @State private var showMemberInUse = false
 
     init(group: SplitGroup?, isNew: Bool) {
         self.isNew = isNew
@@ -52,6 +53,11 @@ struct GroupEditView: View {
                 }
             }
             .sensoryFeedback(.error, trigger: showError)
+            .alert("ge.member.inUse", isPresented: $showMemberInUse) {
+                Button("common.done", role: .cancel) {}
+            } message: {
+                Text("ge.member.inUse.hint")
+            }
         }
     }
 
@@ -80,22 +86,29 @@ struct GroupEditView: View {
             }
         }
         .frame(minHeight: 44)
+        .disabled(group.isCurrencyLocked)
     }
 
     private var membersSection: some View {
-        Section("ge.members") {
+        Section {
             ForEach(group.memberList) { member in MemberEditRow(member: member, group: group) }
                 .onDelete { offsets in
                     let list = group.memberList
-                    for index in offsets where !list[index].isMe { context.delete(list[index]) }
+                    for index in offsets where !list[index].isMe {
+                        if group.canRemove(list[index]) { context.delete(list[index]) } else { showMemberInUse = true }
+                    }
                 }
             HStack {
                 TextField("ge.addMember", text: $newMemberName).onSubmit(addMember).frame(minHeight: 44)
                     .accessibilityIdentifier("group.newMember")
                 Button("ge.addMember", systemImage: "plus.circle.fill", action: addMember)
                     .labelStyle(.iconOnly)
-                    .disabled(newMemberName.trimmingCharacters(in: .whitespaces).isEmpty)
+                    .disabled(newMemberName.trimmingCharacters(in: .whitespaces).isEmpty || isDuplicateName)
             }
+        } header: {
+            Text("ge.members")
+        } footer: {
+            if isDuplicateName { Text("ge.member.duplicate").foregroundStyle(Color(.owe)) }
         }
     }
 
@@ -123,11 +136,13 @@ struct GroupEditView: View {
 
     private func addMember() {
         let name = newMemberName.trimmingCharacters(in: .whitespaces)
-        guard !name.isEmpty else { return }
+        guard !name.isEmpty, !group.hasMember(named: name) else { return }
         let member = Member(name: name, hueIndex: (group.members?.count ?? 0))
         member.group = group
         newMemberName = ""
     }
+
+    private var isDuplicateName: Bool { group.hasMember(named: newMemberName) }
 
     private func commit() {
         guard !group.name.trimmingCharacters(in: .whitespaces).isEmpty else { showError = true; return }

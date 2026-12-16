@@ -40,8 +40,9 @@ final class ScanFlowModel {
         draft.receiptData = first.jpegData(compressionQuality: 0.6)
         do {
             let lines = try await ReceiptOCR.recognizeLines(in: images)
-            ScanQuotaStore.recordScan()
             apply(lines: lines)
+            // A read that found no items is a failure, not a used-up scan.
+            if phase != .failed { ScanQuotaStore.recordScan() }
         } catch {
             Log.app.error("OCR failed: \(error.localizedDescription)")
             phase = .failed
@@ -49,7 +50,11 @@ final class ScanFlowModel {
     }
 
     func handle(photo item: PhotosPickerItem?, isPro: Bool) async {
-        guard let item, let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) else { return }
+        guard let item else { return }
+        guard let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) else {
+            phase = .failed
+            return
+        }
         await handle(images: [image], isPro: isPro)
     }
 

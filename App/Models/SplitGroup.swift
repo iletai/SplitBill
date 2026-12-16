@@ -148,4 +148,34 @@ extension SplitGroup {
     var me: Member? { members?.first { $0.isMe } }
 
     func member(_ id: UUID) -> Member? { members?.first { $0.id == id } }
+
+    /// People that saved expenses or payments point at; removing one would leave a ghost id in the balances.
+    var referencedMemberIDs: Set<UUID> {
+        var ids = Set<UUID>()
+        for expense in expenses ?? [] {
+            let payload = expense.payload
+            ids.formUnion(payload.paid.keys)
+            ids.formUnion(payload.shares.keys)
+            ids.formUnion(payload.participants.map(\.id))
+            for line in payload.items { ids.formUnion(line.assignees.keys) }
+        }
+        for payment in payments ?? [] { ids.formUnion([payment.fromID, payment.toID]) }
+        return ids
+    }
+
+    func canRemove(_ member: Member) -> Bool { !member.isMe && !referencedMemberIDs.contains(member.id) }
+
+    /// Case- and diacritic-insensitive ("Đạt" = "dat").
+    func hasMember(named name: String) -> Bool {
+        let key = Self.nameKey(name)
+        return (members ?? []).contains { Self.nameKey($0.name) == key }
+    }
+
+    /// Expenses are stored as plain amounts, so switching currency afterwards would silently reprice them.
+    var isCurrencyLocked: Bool { !(expenses ?? []).isEmpty }
+
+    private static func nameKey(_ name: String) -> String {
+        name.trimmingCharacters(in: .whitespaces).lowercased().replacingOccurrences(of: "đ", with: "d")
+            .folding(options: .diacriticInsensitive, locale: nil)
+    }
 }
