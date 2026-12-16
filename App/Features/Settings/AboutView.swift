@@ -24,6 +24,7 @@ struct AboutView: View {
         .scrollContentBackground(.hidden)
         .canvasBackground()
         .navigationTitle("about.title")
+        .toolbarVisibility(.hidden, for: .tabBar)
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("about.root")
     }

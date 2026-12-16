@@ -92,6 +92,13 @@ private struct OnboardingPageView: View {
                 .font(.body)
                 .foregroundStyle(Color(.inkSecondary))
                 .multilineTextAlignment(.center)
+            if page.id == 2 {
+                // Analytics is on by default, so it is disclosed here (and can be turned off in Settings).
+                Text("onb.3.privacy")
+                    .font(.footnote)
+                    .foregroundStyle(Color(.inkMeta))
+                    .multilineTextAlignment(.center)
+            }
         }
         .padding(.horizontal, 32)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -16,7 +16,7 @@ struct ScanFinishView: View {
                     MoneyText(amount: model.draft.total, currency: model.draft.currency, style: .largeTitle, weight: .bold)
                         .foregroundStyle(Color(.ink))
                 }
-                TextField("ex.desc", text: $model.draft.title)
+                TextField("ex.desc", text: $model.draft.title, prompt: Text("ex.desc").foregroundStyle(Color(.inkMeta)))
                     .frame(minHeight: 44)
                     .card()
                     .accessibilityIdentifier("finish.title")

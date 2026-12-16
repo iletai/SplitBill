@@ -61,6 +61,12 @@ struct AppRouteView: View {
     let route: AppRoute
 
     var body: some View {
+        // Pushed screens hide the floating tab bar (it covered their last rows); only tab roots keep it.
+        destination.toolbarVisibility(.hidden, for: .tabBar)
+    }
+
+    @ViewBuilder
+    private var destination: some View {
         switch route {
         case .group(let id): WithGroup(id: id) { GroupDetailView(group: $0) }
         case .expense(let id): ExpenseDetailLoader(id: id)

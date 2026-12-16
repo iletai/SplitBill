@@ -30,11 +30,11 @@ struct GroupEditView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("ge.name", text: $group.name).frame(minHeight: 44).accessibilityIdentifier("group.name")
+                    TextField("ge.name", text: $group.name, prompt: Text("ge.name").foregroundStyle(Color(.inkMeta))).frame(minHeight: 44).accessibilityIdentifier("group.name")
                     if showError && group.name.trimmingCharacters(in: .whitespaces).isEmpty {
                         Text("ge.name.error").font(.footnote).foregroundStyle(Color(.owe))
                     }
-                    TextField("ge.emoji", text: $group.emoji).frame(minHeight: 44)
+                    TextField("ge.emoji", text: $group.emoji, prompt: Text("ge.emoji").foregroundStyle(Color(.inkMeta))).frame(minHeight: 44)
                     coverPicker
                     currencyPicker
                 }
@@ -99,7 +99,7 @@ struct GroupEditView: View {
                     }
                 }
             HStack {
-                TextField("ge.addMember", text: $newMemberName).onSubmit(addMember).frame(minHeight: 44)
+                TextField("ge.addMember", text: $newMemberName, prompt: Text("ge.addMember").foregroundStyle(Color(.inkMeta))).onSubmit(addMember).frame(minHeight: 44)
                     .accessibilityIdentifier("group.newMember")
                 Button("ge.addMember", systemImage: "plus.circle.fill", action: addMember)
                     .labelStyle(.iconOnly)
@@ -115,7 +115,7 @@ struct GroupEditView: View {
     private var householdsSection: some View {
         Section {
             ForEach(group.households ?? []) { household in
-                TextField("ge.households", text: Binding(get: { household.name }, set: { household.name = $0 }))
+                TextField("ge.households", text: Binding(get: { household.name }, set: { household.name = $0 }), prompt: Text("ge.households").foregroundStyle(Color(.inkMeta)))
                     .frame(minHeight: 44)
             }
             .onDelete { offsets in
@@ -163,7 +163,7 @@ private struct MemberEditRow: View {
     var body: some View {
         HStack(spacing: Spacing.md) {
             PersonAvatar(name: member.name, hue: member.hueIndex)
-            TextField("ge.members", text: $member.name).frame(minHeight: 44)
+            TextField("ge.members", text: $member.name, prompt: Text("ge.members").foregroundStyle(Color(.inkMeta))).frame(minHeight: 44)
             Menu {
                 Button("common.none") { member.household = nil }
                 ForEach(group.households ?? []) { household in

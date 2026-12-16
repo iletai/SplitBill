@@ -107,7 +107,7 @@ private struct ReviewItemRow: View {
 
     var body: some View {
         HStack(spacing: Spacing.sm) {
-            TextField("rv.itemName", text: $line.name).frame(minHeight: 44)
+            TextField("rv.itemName", text: $line.name, prompt: Text("rv.itemName").foregroundStyle(Color(.inkMeta))).frame(minHeight: 44)
             TextField("0", value: $line.price, format: .number)
                 .keyboardType(.numberPad)
                 .multilineTextAlignment(.trailing)

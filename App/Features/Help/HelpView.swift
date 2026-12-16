@@ -41,6 +41,7 @@ struct HelpView: View {
         .scrollContentBackground(.hidden)
         .canvasBackground()
         .navigationTitle("help.title")
+        .toolbarVisibility(.hidden, for: .tabBar)
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("help.root")
     }

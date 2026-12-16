@@ -70,7 +70,7 @@ struct ExpenseEditorView: View {
 
     private var detailsCard: some View {
         VStack(spacing: 0) {
-            TextField("ex.desc", text: $draft.title)
+            TextField("ex.desc", text: $draft.title, prompt: Text("ex.desc").foregroundStyle(Color(.inkMeta)))
                 .frame(minHeight: 44)
                 .accessibilityIdentifier("expense.title")
             Divider()
@@ -83,7 +83,7 @@ struct ExpenseEditorView: View {
             }
             .frame(minHeight: 44)
             Divider()
-            TextField("ex.note", text: $draft.note, axis: .vertical).frame(minHeight: 44)
+            TextField("ex.note", text: $draft.note, prompt: Text("ex.note").foregroundStyle(Color(.inkMeta)), axis: .vertical).frame(minHeight: 44)
         }
         .card(padding: Spacing.lg)
     }

@@ -15,11 +15,10 @@ struct SettingsView: View {
             ProfileSection()
             appearanceSection
             ThemeSection()
-            PrivacySection()
+            PurchasesSection()
             supportSection
             legalSection
             aboutSection
-            PurchasesSection()
         }
         .keyboardDismissible()
         .scrollContentBackground(.hidden)
@@ -84,8 +83,18 @@ struct SettingsView: View {
 
     @ViewBuilder
     private var legalSection: some View {
-        if AppConfiguration.privacyURL != nil || AppConfiguration.termsURL != nil {
-            Section("settings.legal") {
+        Section("settings.legal") {
+            NavigationLink {
+                DataPrivacyView()
+            } label: {
+                VStack(alignment: .leading) {
+                    Label("dp.title", systemImage: "hand.raised.square")
+                    Text("set.data.sub").font(.footnote).foregroundStyle(Color(.inkSecondary))
+                }
+            }
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("settings.dataPrivacy")
+            Group {
                 if let url = AppConfiguration.privacyURL {
                     Link(destination: url) {
                         Label("settings.privacy", systemImage: "hand.raised")

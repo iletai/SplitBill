@@ -68,8 +68,8 @@ private struct BankFields: View {
                 ForEach(VietnameseBank.all) { Text($0.name).tag($0.bin) }
             }
             .frame(minHeight: 44)
-            TextField("set.profile.account", text: $member.bankAccount).keyboardType(.numberPad).frame(minHeight: 44)
-            TextField("set.profile.holder", text: $member.bankHolder).textInputAutocapitalization(.characters).frame(minHeight: 44)
+            TextField("set.profile.account", text: $member.bankAccount, prompt: Text("set.profile.account").foregroundStyle(Color(.inkMeta))).keyboardType(.numberPad).frame(minHeight: 44)
+            TextField("set.profile.holder", text: $member.bankHolder, prompt: Text("set.profile.holder").foregroundStyle(Color(.inkMeta))).textInputAutocapitalization(.characters).frame(minHeight: 44)
         }
         .card()
     }

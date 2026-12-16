@@ -7,6 +7,10 @@ struct PaywallView: View {
     var limitReached = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.isPro) private var isPro
+    @State private var availability = Availability.loading
+    @State private var attempt = 0
+
+    private enum Availability { case loading, ready, unavailable }
 
     var body: some View {
         NavigationStack {
@@ -19,16 +23,7 @@ struct PaywallView: View {
                             .multilineTextAlignment(.center)
                     }
                     features
-                    SubscriptionStoreView(groupID: Store.groupID)
-                        .subscriptionStoreControlStyle(.prominentPicker)
-                        .subscriptionStoreButtonLabel(.multiline)
-                        .storeButton(.visible, for: .restorePurchases)
-                        .storeButton(.hidden, for: .cancellation)
-                        .containerBackground(.clear, for: .subscriptionStore)
-                        .frame(minHeight: 420)
-                    ProductView(id: Store.lifetimeID) { Image(systemName: "infinity").font(.title) }
-                        .productViewStyle(.compact)
-                        .card()
+                    plans
                     Text("pw.autorenew").font(.footnote).foregroundStyle(Color(.inkMeta)).multilineTextAlignment(.center)
                     legalLinks
                 }
@@ -41,11 +36,50 @@ struct PaywallView: View {
                 }
             }
             .onChange(of: isPro) { _, nowPro in if nowPro { dismiss() } }
+            .task(id: attempt) { await loadProducts() }
             .onAppear { AnalyticsService.shared.log(.paywallViewed) }
             .onInAppPurchaseCompletion { product, result in
                 if case .success(.success) = result { AnalyticsService.shared.log(.purchase(productID: product.id)) }
             }
         }
+    }
+
+    @ViewBuilder
+    private var plans: some View {
+        switch availability {
+        case .loading:
+            ProgressView().frame(maxWidth: .infinity, minHeight: 160).accessibilityLabel("common.loading")
+        case .unavailable:
+            VStack(spacing: Spacing.md) {
+                Image(systemName: "bag.badge.questionmark").font(.largeTitle).foregroundStyle(Color(.inkMeta)).accessibilityHidden(true)
+                Text("pw.unavail.title").font(.headline)
+                Text("pw.unavail.body").font(.subheadline).foregroundStyle(Color(.inkSecondary))
+                    .multilineTextAlignment(.center)
+                Button("common.retry") { attempt += 1 }.buttonStyle(.lantern).accessibilityIdentifier("paywall.retry")
+                Button("pw.restore") { Task { try? await AppStore.sync() } }.buttonStyle(.soft)
+            }
+            .frame(maxWidth: .infinity)
+            .card()
+        case .ready:
+            SubscriptionStoreView(groupID: Store.groupID)
+                .subscriptionStoreControlStyle(.prominentPicker)
+                .subscriptionStoreButtonLabel(.multiline)
+                .storeButton(.visible, for: .restorePurchases)
+                .storeButton(.hidden, for: .cancellation)
+                .containerBackground(.clear, for: .subscriptionStore)
+                .frame(minHeight: 420)
+            ProductView(id: Store.lifetimeID) { Image(systemName: "infinity").font(.title) }
+                .productViewStyle(.compact)
+                .card()
+        }
+    }
+
+    /// Prices come from StoreKit; no products (offline, not configured) shows a localized error with Try again.
+    private func loadProducts() async {
+        availability = .loading
+        let base = AppConfiguration.bundleIdentifier
+        let products = try? await Product.products(for: ["monthly", "yearly", "lifetime"].map { "\(base).pro.\($0)" })
+        availability = (products ?? []).isEmpty ? .unavailable : .ready
     }
 
     private var hero: some View {

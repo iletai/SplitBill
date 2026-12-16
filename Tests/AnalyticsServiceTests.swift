@@ -6,11 +6,13 @@ import Testing
 @MainActor
 private final class FakeBackend: AnalyticsBackend {
     var configured = 0
-    var collection: [Bool] = []
+    var analytics: [Bool] = []
+    var crash: [Bool] = []
     var logged: [(name: String, parameters: [String: String])] = []
 
     func configure() { configured += 1 }
-    func setCollectionEnabled(_ enabled: Bool) { collection.append(enabled) }
+    func setAnalyticsEnabled(_ enabled: Bool) { analytics.append(enabled) }
+    func setCrashReportsEnabled(_ enabled: Bool) { crash.append(enabled) }
     func log(_ name: String, parameters: [String: String]) { logged.append((name, parameters)) }
 }
 
@@ -31,7 +33,9 @@ struct AnalyticsServiceTests {
         service.setEnabled(false)
         service.setEnabled(true)
         #expect(backend.configured == 0)
-        #expect(backend.collection.isEmpty)
+        service.setCrashEnabled(false)
+        #expect(backend.analytics.isEmpty)
+        #expect(backend.crash.isEmpty)
         #expect(backend.logged.isEmpty)
     }
 
@@ -43,7 +47,8 @@ struct AnalyticsServiceTests {
         service.start()
         service.start()
         #expect(backend.configured == 1)
-        #expect(backend.collection == [false])
+        #expect(backend.analytics == [false])
+        #expect(backend.crash == [true])   // the two switches are independent
         service.log(.groupCreated)
         #expect(backend.logged.isEmpty)
     }
@@ -59,7 +64,12 @@ struct AnalyticsServiceTests {
         service.setEnabled(true)
         service.log(.groupCreated)
         #expect(backend.logged.map(\.name) == ["paywall_viewed", "group_created"])
-        #expect(backend.collection == [true, false, true])
+        #expect(backend.analytics == [true, false, true])
+        service.setCrashEnabled(false)
+        #expect(backend.crash == [true, false])
+        #expect(!service.isCrashEnabled)
+        service.log(.groupCreated)
+        #expect(backend.logged.count == 3)   // opting out of crash reports does not stop analytics
     }
 
     @Test func eventsCarryNoPersonalData() {

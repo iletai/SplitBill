@@ -86,9 +86,12 @@ struct AssignItemsView: View {
         let layout = typeSize.isAccessibilitySize ? AnyLayout(HStackLayout(spacing: Spacing.md)) : AnyLayout(VStackLayout(spacing: Spacing.xs))
         layout {
             PersonAvatar(name: person.name, hue: person.hue, size: 32)
+            // Never truncate an amount: the tray scrolls sideways, each cell is at least 96 pt wide.
             Text(Money.string(shares[person.id] ?? 0, draft.currency)).amountFont(.footnote, weight: .semibold)
                 .contentTransition(.numericText())
+                .fixedSize(horizontal: true, vertical: false)
         }
+        .frame(minWidth: typeSize.isAccessibilitySize ? nil : 96)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(person.name), \(Money.spoken(shares[person.id] ?? 0, draft.currency))")
     }

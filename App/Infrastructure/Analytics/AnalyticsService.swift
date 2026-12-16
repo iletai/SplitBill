@@ -43,7 +43,8 @@ enum AnalyticsEvent: Equatable {
 @MainActor
 protocol AnalyticsBackend {
     func configure()
-    func setCollectionEnabled(_ enabled: Bool)
+    func setAnalyticsEnabled(_ enabled: Bool)
+    func setCrashReportsEnabled(_ enabled: Bool)
     func log(_ name: String, parameters: [String: String])
 }
 
@@ -51,10 +52,9 @@ protocol AnalyticsBackend {
 struct FirebaseBackend: AnalyticsBackend {
     func configure() { FirebaseApp.configure() }
 
-    func setCollectionEnabled(_ enabled: Bool) {
-        Analytics.setAnalyticsCollectionEnabled(enabled)
-        Crashlytics.crashlytics().setCrashlyticsCollectionEnabled(enabled)
-    }
+    func setAnalyticsEnabled(_ enabled: Bool) { Analytics.setAnalyticsCollectionEnabled(enabled) }
+
+    func setCrashReportsEnabled(_ enabled: Bool) { Crashlytics.crashlytics().setCrashlyticsCollectionEnabled(enabled) }
 
     func log(_ name: String, parameters: [String: String]) {
         Analytics.logEvent(name, parameters: parameters)
@@ -66,6 +66,7 @@ struct FirebaseBackend: AnalyticsBackend {
 @MainActor
 final class AnalyticsService {
     static let enabledKey = "analyticsEnabled"
+    static let crashKey = "crashReportsEnabled"
     static let shared = AnalyticsService(backend: FirebaseBackend(),
                                          hasConfigFile: Bundle.main.url(forResource: "GoogleService-Info", withExtension: "plist") != nil)
 
@@ -82,6 +83,7 @@ final class AnalyticsService {
 
     /// Opt-out: collection is on until the user turns it off.
     var isEnabled: Bool { defaults.object(forKey: Self.enabledKey) as? Bool ?? true }
+    var isCrashEnabled: Bool { defaults.object(forKey: Self.crashKey) as? Bool ?? true }
 
     /// Call once at launch. Firebase is configured only when the plist exists (`configure()` would crash without it).
     func start() {
@@ -91,12 +93,19 @@ final class AnalyticsService {
         }
         backend.configure()
         started = true
-        backend.setCollectionEnabled(isEnabled)
+        backend.setAnalyticsEnabled(isEnabled)
+        backend.setCrashReportsEnabled(isCrashEnabled)
     }
 
     func setEnabled(_ enabled: Bool) {
         defaults.set(enabled, forKey: Self.enabledKey)
-        if started { backend.setCollectionEnabled(enabled) }
+        if started { backend.setAnalyticsEnabled(enabled) }
+    }
+
+    /// Crashlytics applies a change on the next launch (the Settings screen says so).
+    func setCrashEnabled(_ enabled: Bool) {
+        defaults.set(enabled, forKey: Self.crashKey)
+        if started { backend.setCrashReportsEnabled(enabled) }
     }
 
     func log(_ event: AnalyticsEvent) {
