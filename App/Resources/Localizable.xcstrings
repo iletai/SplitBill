@@ -4161,6 +4161,38 @@
         }
       }
     },
+    "settings.analytics": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share anonymous usage and crash reports"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia sẻ thống kê sử dụng và báo lỗi ẩn danh"
+          }
+        }
+      }
+    },
+    "settings.analytics.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helps fix crashes and improve the app. Never includes amounts, names or receipts. Turn off any time."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giúp sửa lỗi và cải thiện ứng dụng. Không bao gồm số tiền, tên hay hóa đơn. Tắt bất cứ lúc nào."
+          }
+        }
+      }
+    },
     "settings.appearance": {
       "localizations": {
         "en": {
@@ -4269,6 +4301,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chính sách quyền riêng tư"
+          }
+        }
+      }
+    },
+    "settings.privacy.header": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quyền riêng tư"
           }
         }
       }

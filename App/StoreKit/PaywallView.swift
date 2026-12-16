@@ -41,6 +41,10 @@ struct PaywallView: View {
                 }
             }
             .onChange(of: isPro) { _, nowPro in if nowPro { dismiss() } }
+            .onAppear { AnalyticsService.shared.log(.paywallViewed) }
+            .onInAppPurchaseCompletion { product, result in
+                if case .success(.success) = result { AnalyticsService.shared.log(.purchase(productID: product.id)) }
+            }
         }
     }
 

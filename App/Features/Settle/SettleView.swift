@@ -133,6 +133,7 @@ struct SettleTicket: View {
                             .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color(.owe), lineWidth: 4) }
                             .frame(maxWidth: 240)
                             .accessibilityLabel("st.qr.alt \(payeeName)")
+                            .onAppear { AnalyticsService.shared.log(.settleQRShown) }
                     }
                     MoneyText(amount: amount, currency: currency, style: .largeTitle, weight: .bold)
                     Text("\(bank) · \(holder)").font(.footnote)

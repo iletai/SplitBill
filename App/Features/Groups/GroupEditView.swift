@@ -150,6 +150,7 @@ struct GroupEditView: View {
             let me = Member(name: profileName.isEmpty ? String(localized: "common.you") : profileName, isMe: true)
             me.group = group
             context.insert(group)
+            AnalyticsService.shared.log(.groupCreated)
         }
         dismiss()
     }

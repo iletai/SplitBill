@@ -37,6 +37,7 @@ final class ScanFlowModel {
         guard let first = images.first else { return }
         guard ScanQuotaStore.remaining(isPro: isPro) > 0 else { showPaywall = true; return }
         phase = .reading
+        AnalyticsService.shared.log(.scanStarted)
         draft.receiptData = first.jpegData(compressionQuality: 0.6)
         do {
             let lines = try await ReceiptOCR.recognizeLines(in: images)
@@ -47,12 +48,14 @@ final class ScanFlowModel {
             Log.app.error("OCR failed: \(error.localizedDescription)")
             phase = .failed
         }
+        AnalyticsService.shared.log(phase == .failed ? .scanFailed : .scanSucceeded(itemCount: draft.items.count))
     }
 
     func handle(photo item: PhotosPickerItem?, isPro: Bool) async {
         guard let item else { return }
         guard let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) else {
             phase = .failed
+            AnalyticsService.shared.log(.scanFailed)
             return
         }
         await handle(images: [image], isPro: isPro)

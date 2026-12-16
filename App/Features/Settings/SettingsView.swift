@@ -15,6 +15,7 @@ struct SettingsView: View {
             ProfileSection()
             appearanceSection
             ThemeSection()
+            PrivacySection()
             supportSection
             legalSection
             aboutSection

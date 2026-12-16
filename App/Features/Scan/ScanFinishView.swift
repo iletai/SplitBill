@@ -40,6 +40,7 @@ struct ScanFinishView: View {
         context.insert(expense)
         expense.group = group
         model.draft.apply(to: expense)
+        AnalyticsService.shared.log(.expenseAdded(mode: model.draft.mode))
         onDone()
     }
 }

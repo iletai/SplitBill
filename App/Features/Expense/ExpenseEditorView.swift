@@ -102,6 +102,7 @@ struct ExpenseEditorView: View {
         if expense == nil {
             context.insert(target)
             target.group = group
+            AnalyticsService.shared.log(.expenseAdded(mode: draft.mode))
         }
         draft.apply(to: target)
         dismiss()

@@ -63,3 +63,6 @@ set.profile.empty	Not added yet	Chưa thêm tài khoản
 ge.member.inUse	Can't remove this member	Không thể xóa thành viên này
 ge.member.inUse.hint	This person is part of saved expenses or payments. Delete those first to remove them.	Người này đang có trong các khoản chi hoặc thanh toán đã lưu. Hãy xóa các khoản đó trước.
 ge.member.duplicate	A member with this name already exists	Đã có thành viên trùng tên
+settings.privacy.header	Privacy	Quyền riêng tư
+settings.analytics	Share anonymous usage and crash reports	Chia sẻ thống kê sử dụng và báo lỗi ẩn danh
+settings.analytics.hint	Helps fix crashes and improve the app. Never includes amounts, names or receipts. Turn off any time.	Giúp sửa lỗi và cải thiện ứng dụng. Không bao gồm số tiền, tên hay hóa đơn. Tắt bất cứ lúc nào.
