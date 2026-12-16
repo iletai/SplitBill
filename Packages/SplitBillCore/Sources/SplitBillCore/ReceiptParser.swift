@@ -5,6 +5,9 @@ public struct ParsedItem: Hashable, Sendable {
     public var quantity: Decimal
     /// Line total (quantity already included, VAT column included when the receipt prints it), as in the last column.
     public var price: Decimal
+    /// True when the columns did not add up (qty x unit != total, odd unit price) or the name looks like OCR noise:
+    /// the review screen highlights these rows.
+    public var needsCheck = false
 }
 
 public struct ParsedReceipt: Sendable {
@@ -303,7 +306,7 @@ public enum ReceiptParser {
 
     // MARK: Items
 
-    private struct Reading { var score: Int; var start: Int; var qty: Decimal; var total: Decimal }
+    private struct Reading { var score: Int; var start: Int; var qty: Decimal; var total: Decimal; var verified: Bool }
 
     /// Reads `qty | unit | vat% | total` from the run; a prefix of the run that does not fit goes back to the name.
     private static func item(head: String, run: [String]) -> ParsedItem? {
@@ -317,7 +320,8 @@ public enum ReceiptParser {
         guard let best else { return nil }
         let name = itemName(head: ([head] + run[..<best.start]).filter { !$0.isEmpty }.joined(separator: " "), quantity: best.qty)
         guard !name.text.isEmpty, name.text.contains(where: \.isLetter) else { return nil }
-        return ParsedItem(name: name.text, quantity: name.quantity, price: best.total)
+        let plausibleName = name.text.filter(\.isLetter).count >= 2
+        return ParsedItem(name: name.text, quantity: name.quantity, price: best.total, needsCheck: !best.verified || !plausibleName)
     }
 
     /// Every valid column reading of `run[start...]` with its score (arithmetic match beats everything).
@@ -343,20 +347,24 @@ public enum ReceiptParser {
         let before = Array(amounts.dropLast())
         guard before.dropFirst().allSatisfy(isMoneyAmount), before.first.map({ isQuantity($0) || isMoneyAmount($0) }) ?? true else { return nil }
         var qty: Decimal = 1
+        var verified = before.isEmpty
         var score = amounts.count * 2 - amounts.reduce(0) { $0 + $1.tokens - 1 }   // on ties prefer short groups (qty + amount)
         if before.count == 2, isQuantity(before[0]) {
             qty = before[0].value
-            if abs(qty * before[1].value * (1 + vat / 100) - total.value) <= 1.5 { score += 100 }
+            verified = abs(qty * before[1].value * (1 + vat / 100) - total.value) <= 1.5
+            if verified { score += 100 }
         } else if let first = before.first, before.count == 1 {
             if isQuantity(first) {
                 qty = first.value
+                verified = true
                 score += 5
             } else if first.value > 0, total.value / first.value >= 1, total.value / first.value == (total.value / first.value).whole {
                 qty = total.value / first.value
+                verified = true
                 score += 20
             }
         }
-        return Reading(score: score, start: start, qty: qty, total: total.value)
+        return Reading(score: score, start: start, qty: qty, total: total.value, verified: verified)
     }
 
     /// Cleans the name and moves a printed quantity ("2 x", "x6", "3 Fries") out of it when the columns gave none.

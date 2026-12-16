@@ -142,14 +142,7 @@ public enum SplitEngine {
         let subtotal = request.items.reduce(0) { $0 + currency.round($1.price) }
         let grandTotal = subtotal + chargesTotal(request.charges, subtotal: subtotal, currency: currency)
 
-        var personSubtotal: [PersonID: Decimal] = [:]
-        var unassigned = 0
-        for line in request.items {
-            let people = request.participants.map(\.id).filter { (line.assignees[$0] ?? 0) > 0 }
-            guard !people.isEmpty else { unassigned += 1; continue }
-            let parts = Allocator.allocate(line.price, weights: people.map { line.assignees[$0] ?? 0 }, currency: currency)
-            for (id, part) in zip(people, parts) { personSubtotal[id, default: 0] += part }
-        }
+        var (personSubtotal, unassigned) = itemSubtotals(request)
         let ids = request.participants.map(\.id)
         var assignedSubtotal = ids.reduce(0) { $0 + (personSubtotal[$1] ?? 0) }
         if assignedSubtotal == 0 {
@@ -168,6 +161,52 @@ public enum SplitEngine {
         let shares = Dictionary(uniqueKeysWithValues: zip(ids, amounts))
         let issues: [SplitIssue] = unassigned > 0 ? [.unassignedItems(count: unassigned)] : []
         return SplitResult(shares: shares, total: grandTotal, remaining: grandTotal - amounts.reduce(0, +), issues: issues)
+    }
+
+    /// What each person's own items add up to (shared items split by assignee shares) and how many items nobody has.
+    private static func itemSubtotals(_ request: SplitRequest) -> (byPerson: [PersonID: Decimal], unassigned: Int) {
+        var personSubtotal: [PersonID: Decimal] = [:]
+        var unassigned = 0
+        for line in request.items {
+            let people = request.participants.map(\.id).filter { (line.assignees[$0] ?? 0) > 0 }
+            guard !people.isEmpty else { unassigned += 1; continue }
+            let parts = Allocator.allocate(line.price, weights: people.map { line.assignees[$0] ?? 0 }, currency: request.currency)
+            for (id, part) in zip(people, parts) { personSubtotal[id, default: 0] += part }
+        }
+        return (personSubtotal, unassigned)
+    }
+
+    /// Per-person view of an items split for the breakdown sheet: own items, plus who received the rounding leftover.
+    /// A person's charges are `share - items` (the leftover is part of it).
+    public struct Breakdown: Sendable {
+        public var items: [PersonID: Decimal]
+        /// People whose share was rounded up by one unit, in participant order.
+        public var roundedUp: [PersonID]
+        /// Total of those units (`roundedUp.count` x currency unit).
+        public var remainder: Decimal
+    }
+
+    public static func breakdown(_ request: SplitRequest) -> Breakdown {
+        var request = request
+        var seen = Set<PersonID>()
+        request.participants = request.participants.filter { seen.insert($0.id).inserted }
+        let result = compute(request)
+        let ids = request.participants.map(\.id)
+        let items = itemSubtotals(request).byPerson
+        let weightSum = ids.reduce(0) { $0 + (items[$1] ?? 0) }
+        let distributed = result.shares.values.reduce(0, +)
+        guard request.mode == .items, weightSum > 0 else { return Breakdown(items: items, roundedUp: [], remainder: 0) }
+        let unit = request.currency.unit
+        var floorTotal: Decimal = 0
+        var roundedUp: [PersonID] = []
+        for id in ids {
+            var exact = distributed / unit * (items[id] ?? 0) / weightSum
+            var floored = Decimal()
+            NSDecimalRound(&floored, &exact, 0, .down)
+            floorTotal += floored * unit
+            if (result.shares[id] ?? 0) > floored * unit { roundedUp.append(id) }
+        }
+        return Breakdown(items: items, roundedUp: roundedUp, remainder: distributed - floorTotal)
     }
 
     /// Signed sum of the charges (discount negative). Percent charges apply to the item subtotal.
