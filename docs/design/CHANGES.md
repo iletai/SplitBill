@@ -31,3 +31,6 @@ Analytics + Crashlytics ON by default, disclosed in onboarding page 3 (`onb.3.pr
 - Still legacy (not redrawn): onboarding P5/P6 frames, #12/#13 residue (other frames with demo copy), #15 flat tab bar in old frames; contrast not measured per pixel; HIG/aesthetic rubric not re-scored (acceptance.json stays fail).
 - Engine gaps for engineering: OCR confidence, discount guard, Equal charge distribution not supported (design shows proportional only).
 - New frames were built directly from tokens (generator in scratchpad, not committed), not by an OpenDesign run (MCP unavailable this session).
+
+## Household weight (owner decision 2026-12-17)
+Weight stays per member, step 0.5 (e.g. child 0.5). household.p2/p5/p6 redrawn with a stepper on each person row; the household-level weight stepper and `mem.hh.out` were removed; `mem.weight.hint` and `mem.hh.sub` rewritten.

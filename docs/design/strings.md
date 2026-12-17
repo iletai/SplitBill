@@ -248,7 +248,7 @@ bd.title Each person's share | Phần của từng người
 bd.line Items %1$@ · charges %2$@ | Món %1$@ · phụ phí %2$@
 mem.sec.households Households | Hộ gia đình
 mem.sec.others Other members | Thành viên khác
-mem.hh.sub %1$lld people · weight %2$lld | %1$lld người · tỉ lệ %2$lld
+mem.hh.sub %1$lld people · %2$@ shares | %1$lld người · %2$@ phần
 mem.owes Owes %1$@ %2$@ | Còn nợ %1$@ %2$@
 mem.owed Is owed %@ | Được nhận %@
 mem.swipe.merge Merge | Gộp
@@ -262,10 +262,9 @@ mem.merge.warn This can't be undone. | Không thể hoàn tác.
 mem.merge.cta Merge | Gộp
 mem.hh.people People in this household | Người trong hộ
 mem.hh.add Add person to household | Thêm người vào hộ
-mem.hh.out Take out | Đưa ra khỏi hộ
 mem.hh.name Household name | Tên hộ
 mem.weight Weight | Tỉ lệ
-mem.weight.hint Equal splits count a household as this many shares. Item splits ignore it. | Chia đều tính hộ này bằng chừng ấy phần. Chia theo món không dùng tỉ lệ này.
+mem.weight.hint Equal splits count each person as this many shares, in steps of 0.5 (a child can be 0.5). Item splits ignore it. | Chia đều tính mỗi người bằng chừng ấy phần, bước 0,5 (trẻ em có thể là 0,5). Chia theo món không dùng tỉ lệ này.
 mem.weight.preview %1$@ pays %2$lld of %3$lld shares (%4$@) | %1$@ trả %2$lld/%3$lld phần (%4$@)
 mem.hh.split Split household | Tách hộ
 mem.remove.title %@ still has a balance | %@ vẫn còn số dư

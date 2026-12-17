@@ -241,9 +241,10 @@
     "Prices are StoreKit displayPrice only; docs/brand/screenshots-manifest.json holds SleepLoop copy",
     "Verdict still fail (acceptance.json v2): onboarding P5/P6 and other legacy frames keep old defects; contrast not measured per pixel; rubrics not re-scored",
     "Privacy: dp.* and onb.3.privacy follow the owner decision (ON by default, opt-out); ASC answers in store/app-privacy.md must be verified against live ASC wording before submit",
-    "Assign at AX: tray becomes a sheet (states.md v2.1)"
+    "Assign at AX: tray becomes a sheet (states.md v2.1)",
+    "Engine: household weight is per member with 0.5 steps (Decimal), as designed; confirm Participant.weight supports 0.5 and the UI clamps 0.5-9"
   ],
-  "revision": "2026-12-17 v2.1 (audit, redraws, P5, privacy decision)",
+  "revision": "2026-12-17 v2.2 (per-member household weight, step 0.5)",
   "frameSources": "docs/design/frames/screens/*.html; v2 frames generated, tokens only",
   "store": [
     "docs/design/store/storyboard.md",
