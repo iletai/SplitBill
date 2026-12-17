@@ -153,3 +153,23 @@ onb.3.privacy	SplitBill sends anonymous usage and crash reports. Turn them off i
 pw.unavail.title	Store unavailable	Chưa kết nối được cửa hàng
 pw.unavail.body	Plans could not be loaded. Check your connection and try again.	Không tải được các gói. Kiểm tra kết nối rồi thử lại.
 pw.retry	Try again	Thử lại
+rv.how	How do you want to split?	Chia thế nào?
+rv.how.equal	Split the total equally	Chia đều tổng tiền
+rv.how.equal.sub	Everyone pays the same, households by weight	Mỗi người trả như nhau, hộ theo tỉ lệ
+rv.how.items	Split by item	Chia theo món
+rv.how.items.sub	Tap who had what	Chạm ai ăn gì
+eq.title	Split equally	Chia đều
+eq.total	Total to split	Tổng cần chia
+eq.fromReceipt	From the receipt	Theo hóa đơn
+eq.edited %@	Edited · receipt says %@	Đã sửa · hóa đơn ghi %@
+eq.editTotal	Edit total	Sửa tổng
+eq.resetTotal	Use the receipt total	Dùng tổng trên hóa đơn
+eq.who	Who's in	Ai tham gia
+eq.count	%1$lld people · %2$@ shares	%1$lld người · %2$@ phần
+eq.weight %@	×%@	×%@
+eq.none	Pick at least one person	Chọn ít nhất một người
+eq.zero	Enter a total above 0 ₫	Nhập tổng lớn hơn 0 ₫
+eq.next	Continue	Tiếp tục
+eq.toItems	Split by item instead	Chuyển sang chia theo món
+assign.toEqual	Split equally	Chia đều
+ex.items.reference	Items from the receipt, for reference. This expense was split equally.	Các món trên hóa đơn, chỉ để tham khảo. Khoản chi này chia đều.

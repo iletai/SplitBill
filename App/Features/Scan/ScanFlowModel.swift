@@ -8,7 +8,7 @@ import SwiftUI
 @MainActor
 @Observable
 final class ScanFlowModel {
-    enum Step: Hashable { case review, assign, finish }
+    enum Step: Hashable { case review, assign, equal, finish }
     enum Phase { case idle, reading, failed }
 
     var draft: ExpenseDraft
@@ -73,6 +73,15 @@ final class ScanFlowModel {
         draft.printedTotal = parsed.printedTotal
         phase = .idle
         path = [.review]
+    }
+
+    /// Review's choice: sets the draft's split mode and opens its step. `replacing` swaps the current step
+    /// (Equal <-> Assign) so Back still leads to Review. Equal starts from the receipt total unless one is already entered.
+    func choose(_ mode: SplitMode, replacing: Bool = false) {
+        draft.mode = mode
+        if mode == .equal, !replacing || draft.amount == 0 { draft.amount = draft.receiptTotal }
+        if replacing { path.removeLast() }
+        path.append(mode == .equal ? .equal : .assign)
     }
 
     func enterByHand() {
