@@ -70,10 +70,7 @@ struct ReceiptReviewView: View {
                 if !draft.flagged.isEmpty { lowConfidenceBanner }
                 if draft.items.isEmpty { emptyState } else { receipt }
                 checkRow
-                Button("rv.next") { model.path.append(.assign) }
-                    .buttonStyle(.lantern)
-                    .disabled(draft.items.isEmpty || draft.itemsSubtotal <= 0)
-                    .accessibilityIdentifier("review.next")
+                splitChoice
             }
             .padding(Spacing.lg)
         }
@@ -91,6 +88,18 @@ struct ReceiptReviewView: View {
         .sheet(item: $editing) { ReviewItemEditSheet(draft: draft, lineID: $0.lineID) }
     }
 
+    private var splitChoice: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text("rv.how").font(.headline)
+            SplitChoiceRow(icon: "equal.circle", title: "rv.how.equal", subtitle: "rv.how.equal.sub") { model.choose(.equal) }
+                .disabled(draft.items.isEmpty || draft.itemsSubtotal <= 0 || draft.receiptTotal <= 0)
+                .accessibilityIdentifier("review.splitEqual")
+            SplitChoiceRow(icon: "checklist", title: "rv.how.items", subtitle: "rv.how.items.sub") { model.choose(.items) }
+                .disabled(draft.items.isEmpty || draft.itemsSubtotal <= 0)
+                .accessibilityIdentifier("review.splitItems")
+        }
+    }
+
     @ViewBuilder
     private var totals: some View {
         row("rv.subtotal", Money.string(draft.itemsSubtotal, draft.currency))
@@ -102,7 +111,7 @@ struct ReceiptReviewView: View {
         }
         .accessibilityIdentifier("review.charges")
         ReceiptDivider()
-        row("common.total", Money.string(draft.result.total, draft.currency), bold: true)
+        row("common.total", Money.string(draft.itemsTotal, draft.currency), bold: true)
     }
 
     private func row(_ title: LocalizedStringKey, _ value: String, bold: Bool = false) -> some View {
@@ -117,7 +126,7 @@ struct ReceiptReviewView: View {
     @ViewBuilder
     private var checkRow: some View {
         if let printed = draft.printedTotal {
-            let diff = draft.result.total - printed
+            let diff = draft.itemsTotal - printed
             HStack {
                 if diff == 0 {
                     Label("rv.match", systemImage: "checkmark.seal.fill").foregroundStyle(Color(.owed))
@@ -130,6 +139,35 @@ struct ReceiptReviewView: View {
             .font(.subheadline.weight(.semibold))
             .accessibilityElement(children: .combine)
         }
+    }
+}
+
+/// One way to split the bill: a full-width button, 64 pt minimum, icon + title + subtitle + chevron.
+private struct SplitChoiceRow: View {
+    let icon: String
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
+    let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: Spacing.md) {
+                Image(systemName: icon).font(.title2).foregroundStyle(Color(.lanternInk)).frame(width: 32).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.headline).foregroundStyle(Color(.ink))
+                    Text(subtitle).font(.subheadline).foregroundStyle(Color(.inkSecondary))
+                }
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: Spacing.sm)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Color(.inkMeta)).accessibilityHidden(true)
+            }
+            .frame(minHeight: 64)
+            .card()
+            .opacity(isEnabled ? 1 : 0.5)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
     }
 }
 

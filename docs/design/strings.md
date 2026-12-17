@@ -52,7 +52,7 @@ scan.denied.cta Open Settings | Mở Cài đặt · scan.reading Reading receipt
 rv.title Check items | Kiểm tra món · rv.items Items | Món · rv.qty Qty | SL · rv.subtotal Subtotal | Tạm tính
 rv.vat VAT | VAT · rv.service Service charge | Phí dịch vụ · rv.tip Tip | Tiền tip · rv.discount Discount | Giảm giá
 rv.printed Printed total | Tổng in trên hóa đơn · rv.match Matches the receipt | Khớp với hóa đơn
-rv.mismatch Off by %@. Check the items. | Lệch %@. Kiểm tra lại các món. · rv.addItem Add item | Thêm món · rv.next Assign items | Chia món
+rv.mismatch Off by %@. Check the items. | Lệch %@. Kiểm tra lại các món. · rv.addItem Add item | Thêm món
 rv.ocrfail.title Couldn't read this receipt | Không đọc được hóa đơn · rv.ocrfail.body Retake in better light or enter items by hand. | Chụp lại nơi đủ sáng hoặc nhập tay.
 rv.retake Retake | Chụp lại · rv.manual Enter by hand | Nhập tay
 

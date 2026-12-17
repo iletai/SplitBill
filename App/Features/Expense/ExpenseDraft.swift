@@ -11,6 +11,8 @@ final class ExpenseDraft {
         let name: String
         let hue: Int
         let weight: Decimal
+        /// Household the person belongs to, so the equal split can group them.
+        var householdName: String?
     }
 
     let people: [Person]
@@ -59,6 +61,32 @@ final class ExpenseDraft {
     /// Items subtotal in the draft's currency, for the review screen.
     var itemsSubtotal: Decimal { items.reduce(0) { $0 + currency.round($1.price) } }
 
+    /// Items plus charges whatever the split mode is (`total` follows `amount` once the mode is equal).
+    var itemsTotal: Decimal { itemsSubtotal + SplitEngine.chargesTotal(charges, subtotal: itemsSubtotal, currency: currency) }
+
+    /// Starting total for an equal split: the printed receipt total when there is one, else the computed one.
+    var receiptTotal: Decimal { printedTotal ?? itemsTotal }
+
+    /// Equal split only: who received an extra unit because of rounding, and how much that leftover is.
+    var equalRounding: (names: [String], remainder: Decimal) {
+        let people = people.filter { included.contains($0.id) }
+        let weightSum = people.reduce(0) { $0 + max($1.weight, 0) }
+        guard mode == .equal, weightSum > 0, amount > 0 else { return ([], 0) }
+        let unit = currency.unit
+        let units = currency.round(amount) / unit
+        let shares = result.shares
+        var floorTotal: Decimal = 0
+        var names: [String] = []
+        for person in people {
+            var exact = units * max(person.weight, 0) / weightSum
+            var floored = Decimal()
+            NSDecimalRound(&floored, &exact, 0, .down)
+            floorTotal += floored * unit
+            if (shares[person.id] ?? 0) > floored * unit { names.append(person.name) }
+        }
+        return (names, currency.round(amount) - floorTotal)
+    }
+
     var canSave: Bool {
         total > 0 && result.isValid && paidRemaining == 0 && !title.trimmingCharacters(in: .whitespaces).isEmpty
     }
@@ -103,7 +131,7 @@ final class ExpenseDraft {
         let payload = expense.payload
         // Keep the household weights the bill was saved with, so a later weight change does not re-split old bills.
         let savedWeights = Dictionary(payload.participants.map { ($0.id, $0.weight) }) { first, _ in first }
-        let people = people.map { Person(id: $0.id, name: $0.name, hue: $0.hue, weight: savedWeights[$0.id] ?? $0.weight) }
+        let people = people.map { Person(id: $0.id, name: $0.name, hue: $0.hue, weight: savedWeights[$0.id] ?? $0.weight, householdName: $0.householdName) }
         self.init(people: people, currency: currency, payerID: payload.paid.keys.first ?? people.first?.id ?? UUID())
         title = expense.title
         amount = expense.total
@@ -126,6 +154,6 @@ final class ExpenseDraft {
 extension ExpenseDraft {
     /// Roster for pickers. `keeping` adds removed members an existing expense still points at.
     static func people(of group: SplitGroup, keeping ids: Set<UUID> = []) -> [Person] {
-        (group.memberList + (group.members ?? []).filter { $0.isArchived && ids.contains($0.id) }).map { Person(id: $0.id, name: $0.name, hue: $0.hueIndex, weight: $0.weight) }
+        (group.memberList + (group.members ?? []).filter { $0.isArchived && ids.contains($0.id) }).map { Person(id: $0.id, name: $0.name, hue: $0.hueIndex, weight: $0.weight, householdName: $0.household?.name) }
     }
 }

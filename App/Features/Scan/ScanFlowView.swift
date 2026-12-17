@@ -2,7 +2,7 @@ import BaseNavigationStack
 import PhotosUI
 import SwiftUI
 
-/// Full-screen cover: scan -> review -> assign -> finish. Cancel closes the whole flow.
+/// Full-screen cover: scan -> review -> assign or equal split -> finish. Cancel closes the whole flow.
 struct ScanFlowView: View {
     let group: SplitGroup
     @State private var model: ScanFlowModel
@@ -26,6 +26,7 @@ struct ScanFlowView: View {
                     switch step {
                     case .review: ReceiptReviewView(model: model)
                     case .assign: AssignItemsView(model: model)
+                    case .equal: EqualSplitView(model: model)
                     case .finish: ScanFinishView(model: model, group: group) { router.dismissModals() }
                     }
                 }
