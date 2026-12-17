@@ -121,6 +121,7 @@ final nonisolated class UIGalleryTests: XCTestCase {
             app.buttons["group.balances"].tap()
             app.buttons["balances.transfer"].firstMatch.tap()
             app.buttons["settle.markPaid"].tap()
+            app.alerts.buttons.element(boundBy: 0).tap()   // confirm
             _ = XCTWaiter.wait(for: [XCTestExpectation(description: "stamp")], timeout: 1)
         }
     }

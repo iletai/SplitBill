@@ -19,6 +19,7 @@ struct GroupEditView: View {
     let isNew: Bool
     @State private var showError = false
     @State private var newMemberName = ""
+    @State private var removing: Member?
 
     init(group: SplitGroup?, isNew: Bool) {
         self.isNew = isNew
@@ -29,11 +30,11 @@ struct GroupEditView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("ge.name", text: $group.name).frame(minHeight: 44).accessibilityIdentifier("group.name")
+                    TextField("ge.name", text: $group.name, prompt: Text("ge.name").foregroundStyle(Color(.inkMeta))).frame(minHeight: 44).accessibilityIdentifier("group.name")
                     if showError && group.name.trimmingCharacters(in: .whitespaces).isEmpty {
                         Text("ge.name.error").font(.footnote).foregroundStyle(Color(.owe))
                     }
-                    TextField("ge.emoji", text: $group.emoji).frame(minHeight: 44)
+                    TextField("ge.emoji", text: $group.emoji, prompt: Text("ge.emoji").foregroundStyle(Color(.inkMeta))).frame(minHeight: 44)
                     coverPicker
                     currencyPicker
                 }
@@ -52,6 +53,7 @@ struct GroupEditView: View {
                 }
             }
             .sensoryFeedback(.error, trigger: showError)
+            .memberRemoval(group: group, member: $removing) { dismiss() }
         }
     }
 
@@ -80,29 +82,37 @@ struct GroupEditView: View {
             }
         }
         .frame(minHeight: 44)
+        .disabled(group.isCurrencyLocked)
     }
 
     private var membersSection: some View {
-        Section("ge.members") {
+        Section {
             ForEach(group.memberList) { member in MemberEditRow(member: member, group: group) }
                 .onDelete { offsets in
                     let list = group.memberList
-                    for index in offsets where !list[index].isMe { context.delete(list[index]) }
+                    for index in offsets where !list[index].isMe {
+                        // Nothing owed: removed at once (archived when old expenses mention them); else the alert asks.
+                        if group.balance(of: list[index]) == 0 { group.remove(list[index], context: context) } else { removing = list[index] }
+                    }
                 }
             HStack {
-                TextField("ge.addMember", text: $newMemberName).onSubmit(addMember).frame(minHeight: 44)
+                TextField("ge.addMember", text: $newMemberName, prompt: Text("ge.addMember").foregroundStyle(Color(.inkMeta))).onSubmit(addMember).frame(minHeight: 44)
                     .accessibilityIdentifier("group.newMember")
                 Button("ge.addMember", systemImage: "plus.circle.fill", action: addMember)
                     .labelStyle(.iconOnly)
-                    .disabled(newMemberName.trimmingCharacters(in: .whitespaces).isEmpty)
+                    .disabled(newMemberName.trimmingCharacters(in: .whitespaces).isEmpty || isDuplicateName)
             }
+        } header: {
+            Text("ge.members")
+        } footer: {
+            if isDuplicateName { Text("ge.member.duplicate").foregroundStyle(Color(.owe)) }
         }
     }
 
     private var householdsSection: some View {
         Section {
             ForEach(group.households ?? []) { household in
-                TextField("ge.households", text: Binding(get: { household.name }, set: { household.name = $0 }))
+                TextField("ge.households", text: Binding(get: { household.name }, set: { household.name = $0 }), prompt: Text("ge.households").foregroundStyle(Color(.inkMeta)))
                     .frame(minHeight: 44)
             }
             .onDelete { offsets in
@@ -123,11 +133,13 @@ struct GroupEditView: View {
 
     private func addMember() {
         let name = newMemberName.trimmingCharacters(in: .whitespaces)
-        guard !name.isEmpty else { return }
+        guard !name.isEmpty, !group.hasMember(named: name) else { return }
         let member = Member(name: name, hueIndex: (group.members?.count ?? 0))
         member.group = group
         newMemberName = ""
     }
+
+    private var isDuplicateName: Bool { group.hasMember(named: newMemberName) }
 
     private func commit() {
         guard !group.name.trimmingCharacters(in: .whitespaces).isEmpty else { showError = true; return }
@@ -135,6 +147,7 @@ struct GroupEditView: View {
             let me = Member(name: profileName.isEmpty ? String(localized: "common.you") : profileName, isMe: true)
             me.group = group
             context.insert(group)
+            AnalyticsService.shared.log(.groupCreated)
         }
         dismiss()
     }
@@ -147,7 +160,7 @@ private struct MemberEditRow: View {
     var body: some View {
         HStack(spacing: Spacing.md) {
             PersonAvatar(name: member.name, hue: member.hueIndex)
-            TextField("ge.members", text: $member.name).frame(minHeight: 44)
+            TextField("ge.members", text: $member.name, prompt: Text("ge.members").foregroundStyle(Color(.inkMeta))).frame(minHeight: 44)
             Menu {
                 Button("common.none") { member.household = nil }
                 ForEach(group.households ?? []) { household in

@@ -1,0 +1,106 @@
+import Testing
+@testable import SplitBillCore
+
+/// Vietnamese receipt shapes that used to be mis-read: "k" prices, service/payment/total wording, wrapped names.
+struct ReceiptParserVietnamTests {
+    @Test func kSuffixPrices() {
+        let parsed = ReceiptParser.parse(lines: ["Cà phê sữa 45k", "Bạc xỉu 2 x 39K", "Tổng cộng 123k"])
+        #expect(parsed.items.map(\.name) == ["Cà phê sữa", "Bạc xỉu"])
+        #expect(parsed.items[0].price == dec("45000"))
+        #expect(parsed.printedTotal == dec("123000"))
+    }
+
+    @Test func currencyMarkVariants() {
+        let parsed = ReceiptParser.parse(lines: ["Phở bò 65.000đ", "Bún chả 55,000 ₫", "Trà đá 5.000 VND", "Cơm 45000đ", "Tổng cộng: 170.000 đ"])
+        #expect(parsed.items.map(\.price) == [dec("65000"), dec("55000"), dec("5000"), dec("45000")])
+        #expect(parsed.printedTotal == dec("170000"))
+    }
+
+    @Test func prefixedCurrencyMark() {
+        let parsed = ReceiptParser.parse(lines: ["Phở bò đ65.000", "Bún chả ₫55,000", "Tổng cộng VND 120.000"])
+        #expect(parsed.items.map(\.price) == [dec("65000"), dec("55000")])
+        #expect(parsed.printedTotal == dec("120000"))
+    }
+
+    @Test func serviceFeeWordingIsACharge() {
+        let parsed = ReceiptParser.parse(lines: ["Lẩu 500.000", "Phí phục vụ 10% 50.000", "Phụ thu 20.000", "Phí DV 5% 25.000", "Tổng cộng 595.000"])
+        #expect(parsed.items.map(\.name) == ["Lẩu"])
+        #expect(parsed.charges.filter { $0.kind == .service }.count == 3)
+    }
+
+    @Test func taxWordingIsACharge() {
+        let parsed = ReceiptParser.parse(lines: ["Lẩu 500.000", "Thuế GTGT 8% 40.000", "Tổng cộng 540.000"])
+        #expect(parsed.items.count == 1)
+        #expect(parsed.charges == [Charge(kind: .tax, value: .percent(8))])
+    }
+
+    @Test func percentOnlyChargeKeepsThePercent() {
+        let parsed = ReceiptParser.parse(lines: ["Lẩu 500.000", "VAT 8%", "Phí dịch vụ 5%", "Tổng cộng 565.000"])
+        #expect(parsed.charges.contains(Charge(kind: .tax, value: .percent(8))))
+        #expect(parsed.charges.contains(Charge(kind: .service, value: .percent(5))))
+    }
+
+    @Test func discountWordingIsADiscount() {
+        let parsed = ReceiptParser.parse(lines: ["Lẩu 500.000", "Ưu đãi thành viên 10% 50.000", "Giảm 20.000", "Tổng cộng 430.000"])
+        #expect(parsed.items.map(\.name) == ["Lẩu"])
+        #expect(parsed.charges.filter { $0.kind == .discount }.count == 2)
+    }
+
+    @Test func totalWordingVariants() {
+        for line in ["Tổng số tiền: 100.000", "Tổng giá trị: 100.000", "TỔNG BILL 100.000", "Thanh toán 100.000", "Tổng thanh toán 100.000"] {
+            let parsed = ReceiptParser.parse(lines: ["Lẩu 100.000", line])
+            #expect(parsed.items.count == 1, "\(line)")
+            #expect(parsed.printedTotal == dec("100000"), "\(line)")
+        }
+    }
+
+    @Test func paymentMethodLinesAreNotItems() {
+        let parsed = ReceiptParser.parse(lines: ["Lẩu 100.000", "Tổng cộng 100.000", "Thanh toán bằng thẻ 100.000", "Chuyển khoản 100.000", "Thẻ ATM 100.000",
+                                                 "Momo 100.000", "Hình thức TT: Tiền mặt 100.000"])
+        #expect(parsed.items.map(\.name) == ["Lẩu"])
+        #expect(parsed.printedTotal == dec("100000"))
+    }
+
+    @Test func roundingAndCountLinesAreNotItems() {
+        let parsed = ReceiptParser.parse(lines: ["Lẩu 100.000", "Làm tròn 1.000", "Tổng SL: 2", "Tổng số lượng 1.200", "Địa chỉ 12 Lê Lợi 700000",
+                                                 "STK 0123456789", "Tổng cộng 101.000"])
+        #expect(parsed.items.map(\.name) == ["Lẩu"])
+    }
+
+    @Test func nameWrappedOverTwoLines() {
+        let parsed = ReceiptParser.parse(lines: ["Lẩu hải sản đặc biệt", "cho 4 người", "1 489.000", "Phở bò 65.000"])
+        #expect(parsed.items.map(\.name) == ["Lẩu hải sản đặc biệt cho 4 người", "Phở bò"])
+        #expect(parsed.items.map(\.price) == [dec("489000"), dec("65000")])
+    }
+
+    @Test func headerLineBeforeWrappedItemStaysOutOfTheName() {
+        let parsed = ReceiptParser.parse(lines: ["QUÁN NHẬU 79", "Lẩu hải sản đặc biệt", "1 489.000"])
+        #expect(parsed.items.map(\.name) == ["Lẩu hải sản đặc biệt"])
+    }
+
+    @Test func quantityTimesUnitWithEqualsSign() {
+        let parsed = ReceiptParser.parse(lines: ["Trà đá 4 x 5.000 = 20.000", "Bia 3x20.000 60.000"])
+        #expect(parsed.items.map(\.price) == [dec("20000"), dec("60000")])
+        #expect(parsed.items.map(\.quantity) == [4, 3])
+    }
+
+    @Test func grandTotalEqualToItemsIsKeptEvenWithInclusiveVATNote() {
+        let parsed = ReceiptParser.parse(lines: ["Phở bò 65.000", "Bún chả 55.000", "Cộng tiền hàng 120.000", "VAT 8% 9.600", "Tổng thanh toán 129.600"])
+        #expect(parsed.subtotal == dec("120000"))
+        #expect(parsed.charges == [Charge(kind: .tax, value: .percent(8))])
+        #expect(parsed.printedTotal == dec("129600"))
+    }
+
+    @Test func newKeywordsDoNotEatOrdinaryItems() {
+        let parsed = ReceiptParser.parse(lines: ["Vitamin D 45.000", "The Burger 125.000", "Cà phê giảm đường 30.000", "Bank holiday set 99.000", "Tổng cộng 299.000"])
+        #expect(parsed.items.map(\.name) == ["Vitamin D", "The Burger", "Cà phê giảm đường", "Bank holiday set"])
+        #expect(parsed.charges.isEmpty)
+    }
+
+    @Test func millionSizedAmounts() {
+        let parsed = ReceiptParser.parse(lines: ["Tiệc nướng 12.345.678", "Tổng cộng 12.345.678"])
+        #expect(parsed.items.first?.price == dec("12345678"))
+        #expect(ReceiptParser.amount("1.234.567") == dec("1234567"))
+        #expect(ReceiptParser.amount("1,234,567đ") == dec("1234567"))
+    }
+}

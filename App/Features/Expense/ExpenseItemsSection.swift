@@ -10,7 +10,7 @@ struct ExpenseItemsSection: View {
             ForEach($draft.items) { $line in
                 VStack(spacing: Spacing.sm) {
                     HStack {
-                        TextField("rv.itemName", text: $line.name).frame(minHeight: 44)
+                        TextField("rv.itemName", text: $line.name, prompt: Text("rv.itemName").foregroundStyle(Color(.inkMeta))).frame(minHeight: 44)
                         TextField("0", value: $line.price, format: .number)
                             .keyboardType(.numberPad)
                             .multilineTextAlignment(.trailing)

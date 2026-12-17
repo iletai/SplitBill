@@ -6,6 +6,7 @@ struct AssignItemsView: View {
     @Bindable var model: ScanFlowModel
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var splitLine: ReceiptLine?
+    @State private var showBreakdown = false
 
     private var draft: ExpenseDraft { model.draft }
 
@@ -28,6 +29,7 @@ struct AssignItemsView: View {
         .navigationTitle("assign.title")
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $splitLine) { line in ItemSharesSheet(draft: draft, lineID: line.id) }
+        .sheet(isPresented: $showBreakdown) { BreakdownSheet(draft: draft) }
     }
 
     private func itemCard(_ line: ReceiptLine) -> some View {
@@ -59,7 +61,11 @@ struct AssignItemsView: View {
         let shares = draft.result.shares
         return VStack(alignment: .leading, spacing: Spacing.sm) {
             HStack {
-                Text("assign.totals").font(.footnote.weight(.semibold)).foregroundStyle(Color(.inkSecondary))
+                Button { showBreakdown = true } label: {
+                    Label("bd.title", systemImage: "list.bullet.below.rectangle").font(.footnote.weight(.semibold))
+                }
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("assign.breakdown")
                 Spacer()
                 Button("assign.done") { model.path.append(.finish) }
                     .buttonStyle(.lantern)
@@ -86,9 +92,12 @@ struct AssignItemsView: View {
         let layout = typeSize.isAccessibilitySize ? AnyLayout(HStackLayout(spacing: Spacing.md)) : AnyLayout(VStackLayout(spacing: Spacing.xs))
         layout {
             PersonAvatar(name: person.name, hue: person.hue, size: 32)
+            // Never truncate an amount: the tray scrolls sideways, each cell is at least 96 pt wide.
             Text(Money.string(shares[person.id] ?? 0, draft.currency)).amountFont(.footnote, weight: .semibold)
                 .contentTransition(.numericText())
+                .fixedSize(horizontal: true, vertical: false)
         }
+        .frame(minWidth: typeSize.isAccessibilitySize ? nil : 96)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(person.name), \(Money.spoken(shares[person.id] ?? 0, draft.currency))")
     }

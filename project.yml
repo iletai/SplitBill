@@ -46,6 +46,10 @@ packages:
   AppUpdateKit:
     url: https://github.com/iletai/AppUpdateKit.git
     from: 1.2.0
+  # Analytics + Crashlytics; stays a no-op until the owner provides GoogleService-Info (GATES.md G11).
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk.git
+    from: 13.0.0
 
 targets:
   SplitBill:
@@ -60,6 +64,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_IDENTIFIER)
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # The Crashlytics dSYM upload script reads the SwiftPM checkout outside the sandbox (Firebase docs).
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
       configs:
         # Debug-* keep DEBUG on top of the env condition from the xcconfig (partial match on config name).
         debug:
@@ -70,6 +76,19 @@ targets:
       - package: Supabase
       - package: BaseNavigationStack
       - package: AppUpdateKit
+      - package: Firebase
+        product: FirebaseAnalytics
+      - package: Firebase
+        product: FirebaseCrashlytics
+    postBuildScripts:
+      # Copies Config/Firebase/GoogleService-Info-<env>.plist (gitignored) into the app; skips quietly when absent.
+      - name: Firebase config
+        path: scripts/firebase-config.sh
+        basedOnDependencyAnalysis: false
+      # Uploads dSYMs to Crashlytics in Release configs that carry the plist.
+      - name: Crashlytics dSYM upload
+        path: scripts/crashlytics-dsym.sh
+        basedOnDependencyAnalysis: false
     info:
       path: App/Info.plist
       properties:
@@ -103,6 +122,13 @@ targets:
           - UIInterfaceOrientationPortrait
         # Subscription group of this environment's ASC record (Dev: same id as App/StoreKit/Products.storekit).
         SUBSCRIPTION_GROUP_ID: $(SUBSCRIPTION_GROUP_ID)
+        # Firebase collects nothing until AnalyticsService applies the user's choice (opt-out toggle in Settings).
+        FIREBASE_ANALYTICS_COLLECTION_ENABLED: false
+        FirebaseCrashlyticsCollectionEnabled: false
+        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS: false
+        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_STORAGE: false
+        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_USER_DATA: false
+        GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED: false
         MICROCMS_API_KEY: $(MICROCMS_API_KEY)
         MICROCMS_SERVICE_DOMAIN: $(MICROCMS_SERVICE_DOMAIN)
 

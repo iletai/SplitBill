@@ -257,6 +257,150 @@
         }
       }
     },
+    "adj.apply": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Áp dụng"
+          }
+        }
+      }
+    },
+    "adj.discount.amount": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amount"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số tiền"
+          }
+        }
+      }
+    },
+    "adj.discount.percent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percent"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phần trăm"
+          }
+        }
+      }
+    },
+    "adj.equals %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "= %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "= %@"
+          }
+        }
+      }
+    },
+    "adj.error.discount": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discount can't be more than the subtotal"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giảm giá không thể lớn hơn tạm tính"
+          }
+        }
+      }
+    },
+    "adj.round.body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shares are whole đồng. %1$@ left over was added to %2$@, who had the largest fractions."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mỗi phần là số đồng nguyên. Phần dư %1$@ được cộng cho %2$@ vì có phần lẻ lớn nhất."
+          }
+        }
+      }
+    },
+    "adj.round.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rounding"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Làm tròn"
+          }
+        }
+      }
+    },
+    "adj.rule": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VAT and service are a percent of the items. Charges and discount are split in proportion to what each person ordered."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VAT và phí dịch vụ tính theo % tiền món. Phụ phí và giảm giá chia theo tỉ lệ món mỗi người gọi."
+          }
+        }
+      }
+    },
+    "adj.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charges and discount"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phụ phí và giảm giá"
+          }
+        }
+      }
+    },
     "appearance.dark": {
       "localizations": {
         "en": {
@@ -513,6 +657,22 @@
         }
       }
     },
+    "bal.simplify.learn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How does this work?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gộp nợ hoạt động thế nào?"
+          }
+        }
+      }
+    },
     "bal.title": {
       "localizations": {
         "en": {
@@ -605,6 +765,214 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đã xong"
+          }
+        }
+      }
+    },
+    "bd.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each person's share"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phần của từng người"
+          }
+        }
+      }
+    },
+    "bx.after": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With simplifying"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi gộp nợ"
+          }
+        }
+      }
+    },
+    "bx.before": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without simplifying"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khi không gộp nợ"
+          }
+        }
+      }
+    },
+    "bx.body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everyone's balance stays the same. SplitBill only picks the fewest transfers to settle it."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số dư của mỗi người không đổi. SplitBill chỉ chọn cách chuyển ít lần nhất để thanh toán xong."
+          }
+        }
+      }
+    },
+    "bx.e1": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hotel"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khách sạn"
+          }
+        }
+      }
+    },
+    "bx.e1s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An paid"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An đã trả"
+          }
+        }
+      }
+    },
+    "bx.e2": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuel"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xăng"
+          }
+        }
+      }
+    },
+    "bx.e2s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chi paid"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chi đã trả"
+          }
+        }
+      }
+    },
+    "bx.e3": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dinner"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ăn tối"
+          }
+        }
+      }
+    },
+    "bx.e3s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dũng paid"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dũng đã trả"
+          }
+        }
+      }
+    },
+    "bx.example": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example: Đà Lạt 3N2Đ, split equally between 3 people"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ví dụ: Đà Lạt 3N2Đ, chia đều cho 3 người"
+          }
+        }
+      }
+    },
+    "bx.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How Simplify debts works"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"Gộp nợ\" hoạt động thế nào"
+          }
+        }
+      }
+    },
+    "bx.transfers %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld transfers"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld lần chuyển"
           }
         }
       }
@@ -877,6 +1245,150 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bạn"
+          }
+        }
+      }
+    },
+    "dp.analytics": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usage analytics"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phân tích sử dụng"
+          }
+        }
+      }
+    },
+    "dp.analytics.note": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which screens and features are used, with no name, email or amounts. Firebase Analytics."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Màn hình và tính năng được dùng, không kèm tên, email hay số tiền. Firebase Analytics."
+          }
+        }
+      }
+    },
+    "dp.crash": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crash reports"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Báo cáo lỗi"
+          }
+        }
+      }
+    },
+    "dp.crash.note": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device model, iOS version and the crash trace, to fix bugs. Firebase Crashlytics."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểu máy, bản iOS và dấu vết lỗi khi app gặp sự cố, để sửa lỗi. Firebase Crashlytics."
+          }
+        }
+      }
+    },
+    "dp.crash.restart": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crash reports change after you reopen the app."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Báo cáo lỗi đổi sau khi bạn mở lại app."
+          }
+        }
+      }
+    },
+    "dp.lead": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Both are on by default and you can turn them off any time. Your receipts stay on your device."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cả hai đang bật sẵn và bạn tắt được bất cứ lúc nào. Hóa đơn của bạn ở lại trên thiết bị."
+          }
+        }
+      }
+    },
+    "dp.local": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Receipts, names and amounts stay on this device unless you turn on sync."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hóa đơn, tên và số tiền ở lại trên thiết bị này trừ khi bạn bật đồng bộ."
+          }
+        }
+      }
+    },
+    "dp.noads": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No advertising ID. No tracking across other apps or websites."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không dùng mã quảng cáo. Không theo dõi qua app hay website khác."
+          }
+        }
+      }
+    },
+    "dp.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data and privacy"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dữ liệu và quyền riêng tư"
           }
         }
       }
@@ -1761,6 +2273,22 @@
         }
       }
     },
+    "ge.member.duplicate": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A member with this name already exists"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã có thành viên trùng tên"
+          }
+        }
+      }
+    },
     "ge.members": {
       "localizations": {
         "en": {
@@ -2065,6 +2593,22 @@
         }
       }
     },
+    "help.a7": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings, Purchases, Restore purchases."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cài đặt, Giao dịch, Khôi phục giao dịch."
+          }
+        }
+      }
+    },
     "help.answer.1": {
       "localizations": {
         "en": {
@@ -2301,6 +2845,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gộp nợ làm gì?"
+          }
+        }
+      }
+    },
+    "help.q7": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do I restore a purchase?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khôi phục giao dịch ở đâu?"
           }
         }
       }
@@ -2753,6 +3313,598 @@
         }
       }
     },
+    "mem.hh.add": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add person to household"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm người vào hộ"
+          }
+        }
+      }
+    },
+    "mem.hh.name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Household name"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tên hộ"
+          }
+        }
+      }
+    },
+    "mem.hh.out": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take out"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đưa ra khỏi hộ"
+          }
+        }
+      }
+    },
+    "mem.hh.people": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "People in this household"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người trong hộ"
+          }
+        }
+      }
+    },
+    "mem.hh.split": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split household"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tách hộ"
+          }
+        }
+      }
+    },
+    "mem.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe or press and hold a member to merge or remove. Merging keeps all expenses."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuốt hoặc nhấn giữ thành viên để gộp hoặc xóa. Gộp vẫn giữ mọi khoản chi."
+          }
+        }
+      }
+    },
+    "mem.merge.body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All expenses of %1$@ move to %2$@. The name %1$@ leaves this group."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mọi khoản chi của %1$@ chuyển sang %2$@. Tên %1$@ không còn trong nhóm."
+          }
+        }
+      }
+    },
+    "mem.merge.cta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gộp"
+          }
+        }
+      }
+    },
+    "mem.merge.into %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge %@ into"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gộp %@ vào"
+          }
+        }
+      }
+    },
+    "mem.merge.result": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After merging, %1$@ owes %2$@."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sau khi gộp, %1$@ cần trả %2$@."
+          }
+        }
+      }
+    },
+    "mem.merge.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge members"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gộp thành viên"
+          }
+        }
+      }
+    },
+    "mem.merge.warn": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This can't be undone."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể hoàn tác."
+          }
+        }
+      }
+    },
+    "mem.owed %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Is owed %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Được nhận %@"
+          }
+        }
+      }
+    },
+    "mem.owes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owes %1$@ %2$@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Còn nợ %1$@ %2$@"
+          }
+        }
+      }
+    },
+    "mem.remove.body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ owes %2$@. Settle first, or remove and keep the history."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ còn nợ %2$@. Thanh toán trước, hoặc xóa và giữ lịch sử."
+          }
+        }
+      }
+    },
+    "mem.remove.keep": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove, keep history"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa, giữ lịch sử"
+          }
+        }
+      }
+    },
+    "mem.remove.settle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settle first"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thanh toán trước"
+          }
+        }
+      }
+    },
+    "mem.remove.title %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ still has a balance"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vẫn còn số dư"
+          }
+        }
+      }
+    },
+    "mem.sec.households": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Households"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hộ gia đình"
+          }
+        }
+      }
+    },
+    "mem.sec.others": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other members"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thành viên khác"
+          }
+        }
+      }
+    },
+    "mem.swipe.merge": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gộp"
+          }
+        }
+      }
+    },
+    "mem.swipe.remove": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa"
+          }
+        }
+      }
+    },
+    "mem.weight": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tỉ lệ"
+          }
+        }
+      }
+    },
+    "mem.weight.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Equal splits count a household as this many shares. Item splits ignore it."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia đều tính hộ này bằng chừng ấy phần. Chia theo món không dùng tỉ lệ này."
+          }
+        }
+      }
+    },
+    "mem.weight.preview": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ pays %2$lld of %3$lld shares (%4$@)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ trả %2$lld/%3$lld phần (%4$@)"
+          }
+        }
+      }
+    },
+    "ocr.edit.delete": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete item"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa món"
+          }
+        }
+      }
+    },
+    "ocr.edit.line": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Line total"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thành tiền"
+          }
+        }
+      }
+    },
+    "ocr.edit.lineHint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quantity × unit price"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số lượng × đơn giá"
+          }
+        }
+      }
+    },
+    "ocr.edit.name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item name"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tên món"
+          }
+        }
+      }
+    },
+    "ocr.edit.qty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quantity"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số lượng"
+          }
+        }
+      }
+    },
+    "ocr.edit.scanned %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanned as \"%@\""
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã quét: \"%@\""
+          }
+        }
+      }
+    },
+    "ocr.edit.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit item"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sửa món"
+          }
+        }
+      }
+    },
+    "ocr.edit.unit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unit price"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đơn giá"
+          }
+        }
+      }
+    },
+    "ocr.lowconf.badge": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra"
+          }
+        }
+      }
+    },
+    "ocr.lowconf.banner %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld items need a check"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld món cần kiểm tra lại"
+          }
+        }
+      }
+    },
+    "ocr.lowconf.body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highlighted rows may be misread. Tap a row to fix it."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dòng được tô sáng có thể bị đọc sai. Chạm dòng để sửa."
+          }
+        }
+      }
+    },
+    "ocr.row.delete": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa"
+          }
+        }
+      }
+    },
     "onb.1.body": {
       "localizations": {
         "en": {
@@ -2833,6 +3985,22 @@
         }
       }
     },
+    "onb.3.privacy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SplitBill sends anonymous usage and crash reports. Turn them off in Settings."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SplitBill gửi số liệu sử dụng ẩn danh và báo cáo lỗi. Tắt trong Cài đặt."
+          }
+        }
+      }
+    },
     "onb.3.title": {
       "localizations": {
         "en": {
@@ -2845,6 +4013,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Không cần đăng ký"
+          }
+        }
+      }
+    },
+    "onb.disclosure": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SplitBill sends anonymous usage counts and crash reports to help fix bugs. You can turn this off in Settings."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SplitBill gửi số liệu sử dụng ẩn danh và báo cáo lỗi để sửa lỗi. Bạn tắt được trong Cài đặt."
           }
         }
       }
@@ -3313,6 +4497,22 @@
         }
       }
     },
+    "pw.retry": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thử lại"
+          }
+        }
+      }
+    },
     "pw.subtitle": {
       "localizations": {
         "en": {
@@ -3357,6 +4557,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "SplitBill Pro"
+          }
+        }
+      }
+    },
+    "pw.unavail.body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plans could not be loaded. Check your connection and try again."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tải được các gói. Kiểm tra kết nối rồi thử lại."
+          }
+        }
+      }
+    },
+    "pw.unavail.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Store unavailable"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa kết nối được cửa hàng"
+          }
+        }
+      }
+    },
+    "pw.unavailable.body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check your connection and try again. Restore purchases still works."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra kết nối rồi thử lại. Bạn vẫn khôi phục giao dịch được."
+          }
+        }
+      }
+    },
+    "pw.unavailable.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plans aren't available right now"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa tải được các gói"
           }
         }
       }
@@ -3421,6 +4685,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Giảm giá"
+          }
+        }
+      }
+    },
+    "rv.empty.body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the first item, or retake the photo."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm món đầu tiên hoặc chụp lại ảnh."
+          }
+        }
+      }
+    },
+    "rv.empty.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No items yet"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa có món nào"
           }
         }
       }
@@ -3681,6 +4977,70 @@
         }
       }
     },
+    "scan.blur.body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold steady, add light, or pick a sharper photo."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giữ chắc tay, thêm ánh sáng hoặc chọn ảnh nét hơn."
+          }
+        }
+      }
+    },
+    "scan.blur.partial %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use %lld items already read"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng %lld món đã đọc được"
+          }
+        }
+      }
+    },
+    "scan.blur.partialHint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can fix or add the rest by hand."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn có thể sửa hoặc thêm phần còn lại bằng tay."
+          }
+        }
+      }
+    },
+    "scan.blur.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photo is too blurry"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ảnh bị mờ"
+          }
+        }
+      }
+    },
     "scan.capture": {
       "localizations": {
         "en": {
@@ -3889,6 +5249,22 @@
         }
       }
     },
+    "set.data.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analytics and crash reports"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phân tích và báo cáo lỗi"
+          }
+        }
+      }
+    },
     "set.help": {
       "localizations": {
         "en": {
@@ -4045,6 +5421,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Đánh giá SplitBill"
+          }
+        }
+      }
+    },
+    "set.sec.privacy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy and legal"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quyền riêng tư và pháp lý"
+          }
+        }
+      }
+    },
+    "set.sec.pro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchases"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giao dịch"
+          }
+        }
+      }
+    },
+    "set.sec.support": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hỗ trợ"
           }
         }
       }
@@ -4369,6 +5793,86 @@
         }
       }
     },
+    "st.confirm.body": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record %1$@ paid to %2$@. You can undo this later."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghi nhận %1$@ đã trả cho %2$@. Bạn có thể hoàn tác sau."
+          }
+        }
+      }
+    },
+    "st.confirm.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark as paid?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đánh dấu đã trả?"
+          }
+        }
+      }
+    },
+    "st.err.body %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@'s bank account number looks incomplete. Check it, or mark as paid after paying another way."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số tài khoản của %@ có vẻ chưa đủ. Kiểm tra lại, hoặc đánh dấu đã trả nếu trả cách khác."
+          }
+        }
+      }
+    },
+    "st.err.fix": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check bank details"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểm tra thông tin ngân hàng"
+          }
+        }
+      }
+    },
+    "st.err.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't make a QR code"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không tạo được mã QR"
+          }
+        }
+      }
+    },
     "st.markPaid": {
       "localizations": {
         "en": {
@@ -4557,6 +6061,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trả cho %@"
+          }
+        }
+      }
+    },
+    "st.undo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marked as paid"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã đánh dấu đã trả"
+          }
+        }
+      }
+    },
+    "st.undo.action": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoàn tác"
           }
         }
       }

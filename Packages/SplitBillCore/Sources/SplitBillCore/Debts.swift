@@ -50,11 +50,48 @@ public enum Households {
 }
 
 public enum Debts {
-    /// Greedy settle-up: biggest debtor pays biggest creditor. Never more than n-1 transfers, nets preserved.
-    /// shortcut: not guaranteed globally minimal (that is NP-hard), fine for friend-group sizes.
+    /// Settle-up with the fewest transfers: the balances are split into the most zero-sum groups (each group settles
+    /// itself in size-1 transfers), found exactly for up to `exactLimit` non-zero balances.
+    /// shortcut: above the limit the whole set is one group settled greedily (still at most n-1 transfers).
     public static func simplify(balances: [PersonID: Decimal]) -> [Transfer] {
-        var creditors = balances.filter { $0.value > 0 }.map { ($0.key, $0.value) }
-        var debtors = balances.filter { $0.value < 0 }.map { ($0.key, -$0.value) }
+        let people = balances.filter { $0.value != 0 }.sorted { $0.key.uuidString < $1.key.uuidString }
+        guard !people.isEmpty else { return [] }
+        let groups = people.count <= exactLimit ? zeroSumGroups(people.map(\.value)) : [Array(people.indices)]
+        return groups.flatMap { settle(group: $0.map { people[$0] }) }
+    }
+
+    private static let exactLimit = 12
+
+    /// Partitions indices into the maximum number of groups whose balances sum to zero (the whole set sums to zero).
+    private static func zeroSumGroups(_ values: [Decimal]) -> [[Int]] {
+        let full = (1 << values.count) - 1
+        var sums = [Decimal](repeating: 0, count: full + 1)
+        for mask in 1...full { sums[mask] = sums[mask & (mask - 1)] + values[mask.trailingZeroBitCount] }
+        guard sums[full] == 0 else { return [Array(values.indices)] }
+        var best = [Int](repeating: 0, count: full + 1)
+        var pick = [Int](repeating: 0, count: full + 1)
+        for mask in 1...full where sums[mask] == 0 {
+            let low = mask & -mask
+            var sub = mask
+            while sub > 0 {
+                if sub & low != 0, sums[sub] == 0, best[mask ^ sub] + 1 > best[mask] { best[mask] = best[mask ^ sub] + 1; pick[mask] = sub }
+                sub = (sub - 1) & mask
+            }
+        }
+        var groups: [[Int]] = []
+        var rest = full
+        while rest > 0 {
+            let sub = pick[rest]
+            groups.append(values.indices.filter { sub & (1 << $0) != 0 })
+            rest ^= sub
+        }
+        return groups
+    }
+
+    /// Greedy inside one zero-sum group: biggest debtor pays biggest creditor.
+    private static func settle(group: [(key: PersonID, value: Decimal)]) -> [Transfer] {
+        var creditors = group.filter { $0.value > 0 }.map { ($0.key, $0.value) }
+        var debtors = group.filter { $0.value < 0 }.map { ($0.key, -$0.value) }
         let order: ((PersonID, Decimal), (PersonID, Decimal)) -> Bool = {
             $0.1 != $1.1 ? $0.1 > $1.1 : $0.0.uuidString < $1.0.uuidString
         }

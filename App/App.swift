@@ -14,6 +14,7 @@ struct SplitBillApp: App {
     private let container = AppContainer.shared
 
     init() {
+        AnalyticsService.shared.start()
         // UI tests start from a clean first run; a launch argument cannot override writes to the flag.
         if ProcessInfo.processInfo.arguments.contains("-resetOnboarding") {
             UserDefaults.standard.removeObject(forKey: OnboardingView.completedKey)

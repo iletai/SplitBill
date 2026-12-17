@@ -31,6 +31,8 @@ final class ExpenseDraft {
     var charges: [Charge] = []
     var receiptData: Data?
     var printedTotal: Decimal?
+    /// Scanned lines the parser was unsure about; cleared per line once the user edits it.
+    var flagged: Set<UUID> = []
 
     init(people: [Person], currency: Currency, payerID: UUID) {
         self.people = people
@@ -99,6 +101,9 @@ final class ExpenseDraft {
 
     convenience init(editing expense: Expense, people: [Person], currency: Currency) {
         let payload = expense.payload
+        // Keep the household weights the bill was saved with, so a later weight change does not re-split old bills.
+        let savedWeights = Dictionary(payload.participants.map { ($0.id, $0.weight) }) { first, _ in first }
+        let people = people.map { Person(id: $0.id, name: $0.name, hue: $0.hue, weight: savedWeights[$0.id] ?? $0.weight) }
         self.init(people: people, currency: currency, payerID: payload.paid.keys.first ?? people.first?.id ?? UUID())
         title = expense.title
         amount = expense.total
@@ -119,7 +124,8 @@ final class ExpenseDraft {
 }
 
 extension ExpenseDraft {
-    static func people(of group: SplitGroup) -> [Person] {
-        group.memberList.map { Person(id: $0.id, name: $0.name, hue: $0.hueIndex, weight: $0.weight) }
+    /// Roster for pickers. `keeping` adds removed members an existing expense still points at.
+    static func people(of group: SplitGroup, keeping ids: Set<UUID> = []) -> [Person] {
+        (group.memberList + (group.members ?? []).filter { $0.isArchived && ids.contains($0.id) }).map { Person(id: $0.id, name: $0.name, hue: $0.hueIndex, weight: $0.weight) }
     }
 }

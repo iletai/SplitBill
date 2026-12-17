@@ -8,6 +8,7 @@ enum AppRoute: Hashable, Sendable {
     case expense(UUID)
     case person(group: UUID, member: UUID)
     case balances(UUID)
+    case members(UUID)
     case settle(group: UUID, from: UUID, to: UUID, amount: Decimal)
     case settings
     case help
@@ -61,11 +62,18 @@ struct AppRouteView: View {
     let route: AppRoute
 
     var body: some View {
+        // Pushed screens hide the floating tab bar (it covered their last rows); only tab roots keep it.
+        destination.toolbarVisibility(.hidden, for: .tabBar)
+    }
+
+    @ViewBuilder
+    private var destination: some View {
         switch route {
         case .group(let id): WithGroup(id: id) { GroupDetailView(group: $0) }
         case .expense(let id): ExpenseDetailLoader(id: id)
         case .person(let group, let member): WithGroup(id: group) { PersonDetailView(group: $0, memberID: member) }
         case .balances(let id): WithGroup(id: id) { BalancesView(group: $0) }
+        case .members(let id): WithGroup(id: id) { MembersView(group: $0) }
         case .settle(let group, let from, let to, let amount):
             WithGroup(id: group) { SettleView(group: $0, fromUnit: from, toUnit: to, amount: amount) }
         case .settings: SettingsView(showsDone: false)

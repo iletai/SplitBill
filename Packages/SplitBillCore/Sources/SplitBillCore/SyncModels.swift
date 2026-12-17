@@ -9,14 +9,31 @@ public struct MemberDTO: Codable, Hashable, Sendable {
     /// Receiver-side flag is meaningless across devices; it is only used when creating a group locally.
     public var isMe: Bool
     public var householdID: UUID?
+    /// Removed from the roster but kept so old expenses still show the name.
+    public var isArchived: Bool
 
-    public init(id: UUID, name: String, hueIndex: Int, weight: Decimal, isMe: Bool, householdID: UUID?) {
+    public init(id: UUID, name: String, hueIndex: Int, weight: Decimal, isMe: Bool, householdID: UUID?, isArchived: Bool = false) {
+        self.isArchived = isArchived
         self.id = id
         self.name = name
         self.hueIndex = hueIndex
         self.weight = weight
         self.isMe = isMe
         self.householdID = householdID
+    }
+}
+
+extension MemberDTO {
+    /// Documents written before `isArchived` existed have no such key.
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        name = try container.decode(String.self, forKey: .name)
+        hueIndex = try container.decode(Int.self, forKey: .hueIndex)
+        weight = try container.decode(Decimal.self, forKey: .weight)
+        isMe = try container.decode(Bool.self, forKey: .isMe)
+        householdID = try container.decodeIfPresent(UUID.self, forKey: .householdID)
+        isArchived = try container.decodeIfPresent(Bool.self, forKey: .isArchived) ?? false
     }
 }
 
@@ -101,7 +118,7 @@ public enum SyncMerge {
     /// Last-write-wins union by id. On equal timestamps the local copy wins.
     /// shortcut: deletions do not propagate (no tombstones); add them when delete-sync is needed.
     public static func merge(local: [ExpenseDTO], remote: [ExpenseDTO]) -> [ExpenseDTO] {
-        var byID = Dictionary(uniqueKeysWithValues: local.map { ($0.id, $0) })
+        var byID = Dictionary(local.map { ($0.id, $0) }) { first, _ in first }
         for item in remote where (byID[item.id]?.updatedAt ?? .distantPast) < item.updatedAt { byID[item.id] = item }
         return byID.values.sorted { $0.date > $1.date }
     }

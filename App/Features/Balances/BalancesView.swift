@@ -6,6 +6,7 @@ import SwiftUI
 struct BalancesView: View {
     @Bindable var group: SplitGroup
     @Environment(AppRouter.self) private var router
+    @State private var showExplain = false
 
     var body: some View {
         let ledger = GroupLedger(group: group)
@@ -31,6 +32,8 @@ struct BalancesView: View {
         .canvasBackground()
         .navigationTitle("bal.title")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarVisibility(.hidden, for: .tabBar)
+        .sheet(isPresented: $showExplain) { SimplifyExplainSheet() }
     }
 
     private var simplifyCard: some View {
@@ -41,6 +44,8 @@ struct BalancesView: View {
                 .sensoryFeedback(.selection, trigger: group.simplifyDebts)
                 .accessibilityIdentifier("balances.simplify")
             Text("bal.simplify.hint").font(.footnote).foregroundStyle(Color(.inkSecondary))
+            Button("bal.simplify.learn") { showExplain = true }.font(.footnote.weight(.semibold)).frame(minHeight: 44)
+                .accessibilityIdentifier("balances.explain")
         }
         .card()
     }
@@ -72,7 +77,7 @@ struct BalancesView: View {
         return VStack(alignment: .leading, spacing: Spacing.md) {
             ForEach(balances, id: \.key) { unit, balance in
                 HStack {
-                    if let member = group.memberList.first(where: { ($0.household?.id ?? $0.id) == unit }) {
+                    if let member = (group.members ?? []).first(where: { ($0.household?.id ?? $0.id) == unit }) {
                         PersonAvatar(name: ledger.name(ofUnit: unit), hue: member.hueIndex)
                         if member.household != nil { Image(systemName: "house.fill").font(.caption).accessibilityHidden(true) }
                     }

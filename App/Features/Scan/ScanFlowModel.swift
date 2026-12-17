@@ -37,19 +37,27 @@ final class ScanFlowModel {
         guard let first = images.first else { return }
         guard ScanQuotaStore.remaining(isPro: isPro) > 0 else { showPaywall = true; return }
         phase = .reading
+        AnalyticsService.shared.log(.scanStarted)
         draft.receiptData = first.jpegData(compressionQuality: 0.6)
         do {
             let lines = try await ReceiptOCR.recognizeLines(in: images)
-            ScanQuotaStore.recordScan()
             apply(lines: lines)
+            // A read that found no items is a failure, not a used-up scan.
+            if phase != .failed { ScanQuotaStore.recordScan() }
         } catch {
             Log.app.error("OCR failed: \(error.localizedDescription)")
             phase = .failed
         }
+        AnalyticsService.shared.log(phase == .failed ? .scanFailed : .scanSucceeded(itemCount: draft.items.count))
     }
 
     func handle(photo item: PhotosPickerItem?, isPro: Bool) async {
-        guard let item, let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) else { return }
+        guard let item else { return }
+        guard let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) else {
+            phase = .failed
+            AnalyticsService.shared.log(.scanFailed)
+            return
+        }
         await handle(images: [image], isPro: isPro)
     }
 
@@ -58,7 +66,9 @@ final class ScanFlowModel {
         let parsed = ReceiptParser.parse(lines: lines)
         guard !parsed.items.isEmpty else { phase = .failed; return }
         draft.mode = .items
-        draft.items = parsed.items.map { ReceiptLine(name: $0.name, quantity: $0.quantity, price: $0.price) }
+        let lines = parsed.items.map { ReceiptLine(name: $0.name, quantity: $0.quantity, price: $0.price) }
+        draft.items = lines
+        draft.flagged = Set(zip(lines, parsed.items).filter(\.1.needsCheck).map(\.0.id))
         draft.charges = parsed.charges
         draft.printedTotal = parsed.printedTotal
         phase = .idle
@@ -67,9 +77,20 @@ final class ScanFlowModel {
 
     func enterByHand() {
         draft.mode = .items
-        draft.items = [ReceiptLine(name: "", price: 0)]
+        draft.items = []
+        draft.flagged = []
         phase = .idle
         path = [.review]
+    }
+
+    /// Back to the capture screen with a clean draft (blurry photo, wrong receipt).
+    func retake() {
+        draft.items = []
+        draft.flagged = []
+        draft.charges = []
+        draft.printedTotal = nil
+        phase = .idle
+        path = []
     }
 
     #if DEBUG
