@@ -106,3 +106,5 @@ Undo toast after Mark as paid (`st.undo`): glass capsule above the home area, 5 
 ## v2.1 (2026-12-17): redraws and P5 cells
 Redrawn: group-edit.p2/p5/p6, person.p2/p5/p6, paywall.p2/p5/p6, paywall.p4 + paywall.p4-dark (store unavailable, localized), assign.p2/p5/p6 (horizontal tray). All `todo` P5 cells in the v2 table are now frames: review-edit, split-adjust, split-breakdown, member-merge, household, balances-explain, settle-error, data-privacy, settings-legal, invite, scan-retry, review-empty (all `*.p5`, AX layout = rows become stacked columns, chevron pinned top-right, buttons 64 pt). Still n/a with reason: review-lowconf/split-adjust.p3 (edge frames), alerts and system menus (member-remove, settle-confirm, member-menu: system scales them).
 AX rule for Assign: the pinned tray would cover the list at AX sizes, so at accessibility sizes it is not pinned: "Mỗi người" opens as a bottom sheet from the Done bar (assign.p5 shows the vertical tray list as that sheet's content).
+
+household.p2/p5/p6 (v2.2): per-member weight steppers (step 0.5); no household-level weight.
