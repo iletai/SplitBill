@@ -163,7 +163,9 @@ private struct ReviewRow: View {
                     }
                 }
                 Spacer(minLength: Spacing.sm)
-                Text(line.quantity, format: .number).monospacedDigit().frame(minWidth: 24, alignment: .trailing)
+                Text(verbatim: "×\(line.quantity.formatted())").monospacedDigit().frame(minWidth: 36, alignment: .trailing)
+                    .foregroundStyle(Color(.receiptInk).opacity(0.7))
+                    .padding(.trailing, Spacing.sm)
                     .accessibilityLabel("ocr.edit.qty")
                     .accessibilityValue(Text(line.quantity, format: .number))
                 Text(Money.string(line.price, currency)).monospacedDigit().fixedSize(horizontal: true, vertical: false)
