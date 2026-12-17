@@ -14,7 +14,7 @@ struct ExpenseEditorView: View {
     init(group: SplitGroup, expense: Expense? = nil) {
         self.group = group
         self.expense = expense
-        let people = ExpenseDraft.people(of: group)
+        let people = ExpenseDraft.people(of: group, keeping: expense?.payload.personIDs ?? [])
         if let expense {
             _draft = State(initialValue: ExpenseDraft(editing: expense, people: people, currency: group.currency))
         } else {

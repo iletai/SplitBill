@@ -74,7 +74,16 @@ struct GroupDetailView: View {
 
     private var membersCard: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            Text("gd.members").font(.headline)
+            Button { _ = router.push(.members(group.id)) } label: {
+                HStack {
+                    Text("gd.members").font(.headline)
+                    Spacer()
+                    Image(systemName: "chevron.right").foregroundStyle(Color(.inkMeta)).accessibilityHidden(true)
+                }
+                .frame(minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("group.members")
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: Spacing.md) {
                     ForEach(group.memberList) { member in

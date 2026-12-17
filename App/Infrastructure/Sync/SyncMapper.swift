@@ -9,8 +9,9 @@ enum SyncMapper {
         let dto = GroupDTO(
             id: group.id, name: group.name, emoji: group.emoji, coverIndex: group.coverIndex, currencyCode: group.currencyCode,
             simplifyDebts: group.simplifyDebts,
-            members: group.memberList.map {
-                MemberDTO(id: $0.id, name: $0.name, hueIndex: $0.hueIndex, weight: $0.weight, isMe: $0.isMe, householdID: $0.household?.id)
+            members: (group.members ?? []).sorted { $0.name < $1.name }.map {
+                MemberDTO(id: $0.id, name: $0.name, hueIndex: $0.hueIndex, weight: $0.weight, isMe: $0.isMe,
+                          householdID: $0.household?.id, isArchived: $0.isArchived)
             },
             households: (group.households ?? []).map { HouseholdDTO(id: $0.id, name: $0.name) },
             updatedAt: Date())
@@ -95,6 +96,7 @@ enum SyncMapper {
             }()
             if member.name != item.name { member.name = item.name }
             if member.hueIndex != item.hueIndex { member.hueIndex = item.hueIndex }
+            if member.isArchived != item.isArchived { member.isArchived = item.isArchived }
             if member.weight != item.weight { member.weight = item.weight }
             let household = item.householdID.flatMap { households[$0] }
             if member.household?.id != household?.id { member.household = household }

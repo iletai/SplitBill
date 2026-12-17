@@ -124,7 +124,8 @@ final class ExpenseDraft {
 }
 
 extension ExpenseDraft {
-    static func people(of group: SplitGroup) -> [Person] {
-        group.memberList.map { Person(id: $0.id, name: $0.name, hue: $0.hueIndex, weight: $0.weight) }
+    /// Roster for pickers. `keeping` adds removed members an existing expense still points at.
+    static func people(of group: SplitGroup, keeping ids: Set<UUID> = []) -> [Person] {
+        (group.memberList + (group.members ?? []).filter { $0.isArchived && ids.contains($0.id) }).map { Person(id: $0.id, name: $0.name, hue: $0.hueIndex, weight: $0.weight) }
     }
 }

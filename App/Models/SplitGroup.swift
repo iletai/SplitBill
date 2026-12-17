@@ -38,6 +38,8 @@ final class Member {
     /// Household weight: 1 = one adult share, 2 = a couple counted as two, 0.5 = child.
     var weight: Decimal = 1
     var isMe = false
+    /// "Remove, keep history": hidden from the roster and pickers, but expenses and balances still resolve the name.
+    var isArchived = false
     var bankBIN = ""
     var bankAccount = ""
     var bankHolder = ""
@@ -131,6 +133,36 @@ struct ExpensePayload: Codable, Sendable {
     var charges: [Charge] = []
 }
 
+extension ExpensePayload {
+    var personIDs: Set<UUID> {
+        var ids = Set(paid.keys).union(shares.keys).union(values.keys).union(participants.map(\.id))
+        for line in items { ids.formUnion(line.assignees.keys) }
+        return ids
+    }
+
+    /// Moves everything `source` has in this payload onto `target`; amounts add up when both were in it.
+    func merging(_ source: UUID, into target: UUID) -> ExpensePayload {
+        func fold(_ map: [UUID: Decimal]) -> [UUID: Decimal] {
+            var result = map
+            if let moved = result.removeValue(forKey: source) { result[target, default: 0] += moved }
+            return result
+        }
+        var copy = self
+        copy.paid = fold(paid)
+        copy.shares = fold(shares)
+        copy.values = fold(values)
+        copy.items = items.map { line in
+            var line = line
+            line.assignees = fold(line.assignees)
+            return line
+        }
+        var seen = Set<UUID>()
+        copy.participants = participants.map { Participant(id: $0.id == source ? target : $0.id, weight: $0.weight) }
+            .filter { seen.insert($0.id).inserted }
+        return copy
+    }
+}
+
 extension Expense {
     var payload: ExpensePayload {
         get { payloadData.flatMap { try? JSONDecoder().decode(ExpensePayload.self, from: $0) } ?? ExpensePayload() }
@@ -143,7 +175,7 @@ extension Expense {
 
 extension SplitGroup {
     var currency: Currency { Currency.forCode(currencyCode) }
-    var memberList: [Member] { (members ?? []).sorted { ($0.isMe ? 0 : 1, $0.name) < ($1.isMe ? 0 : 1, $1.name) } }
+    var memberList: [Member] { (members ?? []).filter { !$0.isArchived }.sorted { ($0.isMe ? 0 : 1, $0.name) < ($1.isMe ? 0 : 1, $1.name) } }
     var expenseList: [Expense] { (expenses ?? []).sorted { $0.date > $1.date } }
     var me: Member? { members?.first { $0.isMe } }
 
@@ -152,23 +184,17 @@ extension SplitGroup {
     /// People that saved expenses or payments point at; removing one would leave a ghost id in the balances.
     var referencedMemberIDs: Set<UUID> {
         var ids = Set<UUID>()
-        for expense in expenses ?? [] {
-            let payload = expense.payload
-            ids.formUnion(payload.paid.keys)
-            ids.formUnion(payload.shares.keys)
-            ids.formUnion(payload.participants.map(\.id))
-            for line in payload.items { ids.formUnion(line.assignees.keys) }
-        }
+        for expense in expenses ?? [] { ids.formUnion(expense.payload.personIDs) }
         for payment in payments ?? [] { ids.formUnion([payment.fromID, payment.toID]) }
         return ids
     }
 
-    func canRemove(_ member: Member) -> Bool { !member.isMe && !referencedMemberIDs.contains(member.id) }
+    func isReferenced(_ member: Member) -> Bool { referencedMemberIDs.contains(member.id) }
 
-    /// Case- and diacritic-insensitive ("Đạt" = "dat").
+    /// Case- and diacritic-insensitive ("Đạt" = "dat"); removed members do not block their name.
     func hasMember(named name: String) -> Bool {
         let key = Self.nameKey(name)
-        return (members ?? []).contains { Self.nameKey($0.name) == key }
+        return memberList.contains { Self.nameKey($0.name) == key }
     }
 
     /// Expenses are stored as plain amounts, so switching currency afterwards would silently reprice them.

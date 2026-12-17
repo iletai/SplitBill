@@ -19,7 +19,7 @@ struct GroupEditView: View {
     let isNew: Bool
     @State private var showError = false
     @State private var newMemberName = ""
-    @State private var showMemberInUse = false
+    @State private var removing: Member?
 
     init(group: SplitGroup?, isNew: Bool) {
         self.isNew = isNew
@@ -53,11 +53,7 @@ struct GroupEditView: View {
                 }
             }
             .sensoryFeedback(.error, trigger: showError)
-            .alert("ge.member.inUse", isPresented: $showMemberInUse) {
-                Button("common.done", role: .cancel) {}
-            } message: {
-                Text("ge.member.inUse.hint")
-            }
+            .memberRemoval(group: group, member: $removing) { dismiss() }
         }
     }
 
@@ -95,7 +91,8 @@ struct GroupEditView: View {
                 .onDelete { offsets in
                     let list = group.memberList
                     for index in offsets where !list[index].isMe {
-                        if group.canRemove(list[index]) { context.delete(list[index]) } else { showMemberInUse = true }
+                        // Nothing owed: removed at once (archived when old expenses mention them); else the alert asks.
+                        if group.balance(of: list[index]) == 0 { group.remove(list[index], context: context) } else { removing = list[index] }
                     }
                 }
             HStack {

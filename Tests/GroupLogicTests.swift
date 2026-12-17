@@ -32,25 +32,64 @@ struct GroupLogicTests {
         draft.apply(to: expense)
     }
 
-    @Test func memberWithExpensesCannotBeRemoved() throws {
-        let container = try container()   // the context does not keep its container alive
+    @Test func removingAMemberWithHistoryArchivesThemAndKeepsTheName() throws {
+        let container = try container()
         let context = container.mainContext
         let (group, members) = makeGroup(in: context)
         addExpense(group, paidBy: members[0], sharedWith: [members[0], members[1]], in: context)
-        #expect(!group.canRemove(members[0]))   // me
-        #expect(!group.canRemove(members[1]))   // owes a share
-        #expect(group.canRemove(members[2]))    // not part of any expense
+        group.remove(members[1], context: context)   // owes a share -> archived, not deleted
+        group.remove(members[2], context: context)   // in no expense -> deleted
+        group.remove(members[0], context: context)   // me can never be removed
+        #expect(group.memberList.map(\.name) == ["An"])
+        #expect(group.member(members[1].id)?.isArchived == true)
+        #expect(group.member(members[2].id) == nil)
+        let ledger = GroupLedger(group: group)
+        #expect(ledger.name(ofUnit: members[1].id) == "Bình")
+        #expect(ledger.memberBalances.values.reduce(0, +) == 0)
+        #expect(!group.hasMember(named: "Bình"))   // the name is free again
     }
 
-    @Test func payerOnlyAndPaymentPartiesCannotBeRemoved() throws {
-        let container = try container()   // the context does not keep its container alive
+    @Test func archivedMemberStillResolvesWhenEditingTheOldExpense() throws {
+        let container = try container()
         let context = container.mainContext
         let (group, members) = makeGroup(in: context)
-        context.insert(Payment(from: members[2].id, to: members[0].id, amount: 10_000))
-        let payment = try #require(try context.fetch(FetchDescriptor<Payment>()).first)
+        addExpense(group, paidBy: members[0], sharedWith: [members[0], members[1]], in: context)
+        group.remove(members[1], context: context)
+        let expense = try #require(group.expenseList.first)
+        let people = ExpenseDraft.people(of: group, keeping: expense.payload.personIDs)
+        #expect(Set(people.map(\.name)) == ["An", "Bình", "Chi"])   // Bình is archived but kept for this expense
+        #expect(ExpenseDraft(editing: expense, people: people, currency: .vnd).result.shares == expense.payload.shares)
+    }
+
+    @Test func mergingTransfersEverythingAndKeepsBalancesConsistent() throws {
+        let container = try container()
+        let context = container.mainContext
+        let (group, members) = makeGroup(in: context)
+        let (an, binh, chi) = (members[0], members[1], members[2])
+        addExpense(group, paidBy: an, sharedWith: members, in: context)
+        addExpense(group, paidBy: binh, sharedWith: [an, binh], in: context)
+        let payment = Payment(from: chi.id, to: an.id, amount: 20_000)
+        context.insert(payment)
         payment.group = group
-        #expect(!group.canRemove(members[2]))
-        #expect(group.canRemove(members[1]))
+        let before = GroupLedger(group: group).memberBalances
+        group.merge(chi, into: binh, context: context)   // Chi is the same person as Bình
+        let after = GroupLedger(group: group).memberBalances
+        #expect(group.member(chi.id) == nil)
+        #expect(after[binh.id] == (before[binh.id] ?? 0) + (before[chi.id] ?? 0))
+        #expect(after[an.id] == before[an.id])
+        #expect(after.values.reduce(0, +) == 0)
+        #expect(Set(group.referencedMemberIDs).isSubset(of: Set(group.memberList.map(\.id))))
+    }
+
+    @Test func mergingDropsPaymentsBetweenTheTwoMerged() throws {
+        let container = try container()
+        let context = container.mainContext
+        let (group, members) = makeGroup(in: context)
+        let payment = Payment(from: members[1].id, to: members[2].id, amount: 5_000)
+        context.insert(payment)
+        payment.group = group
+        group.merge(members[2], into: members[1], context: context)
+        #expect((group.payments ?? []).isEmpty)
     }
 
     @Test func memberNamesAreUniqueIgnoringCaseAndDiacritics() throws {

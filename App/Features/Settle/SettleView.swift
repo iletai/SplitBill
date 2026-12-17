@@ -11,7 +11,10 @@ struct SettleView: View {
 
     @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(AppRouter.self) private var router
     @State private var paid = false
+    @State private var confirming = false
+    @State private var undoPayment: Payment?
     @State private var rendered: Image?
 
     private var ledger: GroupLedger { GroupLedger(group: group) }
@@ -50,10 +53,12 @@ struct SettleView: View {
                         Label("st.share", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity, minHeight: 50)
                     }
                     .buttonStyle(.soft)
+                } else if payee != nil, group.currency == .vnd {
+                    qrError
                 } else {
                     noBank
                 }
-                Button(paid ? "st.paid" : "st.markPaid") { markPaid() }
+                Button(paid ? "st.paid" : "st.markPaid") { confirming = true }
                     .buttonStyle(.lantern)
                     .disabled(paid)
                     .accessibilityIdentifier("settle.markPaid")
@@ -64,6 +69,56 @@ struct SettleView: View {
         .navigationTitle("st.to \(payeeName)")
         .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(.success, trigger: paid)
+        .toolbarVisibility(.hidden, for: .tabBar)
+        .alert("st.confirm.title", isPresented: $confirming) {
+            Button("st.markPaid") { markPaid() }
+            Button("common.cancel", role: .cancel) {}
+        } message: {
+            Text(String(format: String(localized: "st.confirm.body"), Money.string(amount, group.currency), payeeName))
+        }
+        .overlay(alignment: .bottom) { undoToast }
+        .task(id: undoPayment?.id) {
+            guard undoPayment != nil else { return }
+            try? await Task.sleep(for: .seconds(5))
+            undoPayment = nil
+        }
+    }
+
+    /// After Mark as paid: a 5 s toast that takes the payment back.
+    @ViewBuilder
+    private var undoToast: some View {
+        if let undoPayment {
+            HStack(spacing: Spacing.md) {
+                Text("st.undo")
+                Button("st.undo.action") {
+                    context.delete(undoPayment)
+                    self.undoPayment = nil
+                    paid = false
+                }
+                .fontWeight(.bold)
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("settle.undo")
+            }
+            .padding(.horizontal, Spacing.lg)
+            .background(.regularMaterial, in: .capsule)
+            .padding(.bottom, Spacing.lg)
+            .transition(.opacity)
+            .accessibilityElement(children: .contain)
+        }
+    }
+
+    /// The payee has a bank but VietQR rejects it (usually an incomplete account number): keep the amount, offer a fix.
+    private var qrError: some View {
+        VStack(spacing: Spacing.md) {
+            Text("st.err.title").displayFont(.title3).multilineTextAlignment(.center)
+            Text("st.err.body \(payeeName)").foregroundStyle(Color(.inkSecondary)).multilineTextAlignment(.center)
+            MoneyText(amount: amount, currency: group.currency, style: .largeTitle, weight: .bold)
+            if let member = group.memberList.first(where: { ($0.household?.id ?? $0.id) == toUnit }) {
+                Button("st.err.fix") { _ = router.push(.person(group: group.id, member: member.id)) }
+                    .buttonStyle(.soft).accessibilityIdentifier("settle.fixBank")
+            }
+        }
+        .card()
     }
 
     private func ticket(payload: String, payee: Payee) -> some View {
@@ -104,6 +159,7 @@ struct SettleView: View {
         let payment = Payment(from: from.id, to: to.id, amount: amount)
         context.insert(payment)
         payment.group = group
+        undoPayment = payment
         withAnimation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.6)) { paid = true }
     }
 }
