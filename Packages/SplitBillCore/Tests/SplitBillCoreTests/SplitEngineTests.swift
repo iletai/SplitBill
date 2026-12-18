@@ -33,6 +33,18 @@ struct SplitEngineTests {
         #expect(result.shares[person(3)] == dec("127878"))
     }
 
+    @Test func equalSplitOfAReceiptTotalGivesTheLeftoverToTheFirstPeople() {
+        let three = SplitEngine.compute(SplitRequest(
+            total: dec("131560"), currency: .vnd, mode: .equal, participants: (1...3).map { Participant(id: person($0)) }))
+        #expect([1, 2, 3].map { three.shares[person($0)] } == [dec("43854"), dec("43853"), dec("43853")])
+        // A child counts half a share: 767.270 over 4.5 shares.
+        let weights = [1, 1, 1, 1].map { _ in Decimal(1) } + [dec("0.5")]
+        let household = SplitEngine.compute(SplitRequest(
+            total: dec("767270"), currency: .vnd, mode: .equal,
+            participants: zip(1...5, weights).map { Participant(id: person($0), weight: $1) }))
+        #expect((1...5).map { household.shares[person($0)] } == [dec("170505"), dec("170505"), dec("170504"), dec("170504"), dec("85252")])
+    }
+
     @Test func itemsModeDistributesTaxAndServiceProportionally() {
         let lines = demoLines(assign: [[1, 2, 3, 4], [1, 3, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5]])
         let result = SplitEngine.compute(SplitRequest(

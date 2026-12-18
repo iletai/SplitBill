@@ -159,7 +159,7 @@ final nonisolated class UIGalleryTests: XCTestCase {
         shoot("review", extra: ["-scanDemo"]) { app in
             openDemoGroup(app)
             app.buttons["group.scan"].tap()
-            XCTAssertTrue(app.buttons["review.next"].waitForExistence(timeout: 10))
+            XCTAssertTrue(app.buttons["review.splitItems"].waitForExistence(timeout: 10))
         }
     }
 
@@ -168,10 +168,20 @@ final nonisolated class UIGalleryTests: XCTestCase {
         shoot("assign", extra: ["-scanDemo"]) { app in
             openDemoGroup(app)
             app.buttons["group.scan"].tap()
-            app.buttons["review.next"].tap()
+            app.buttons["review.splitItems"].tap()
             XCTAssertTrue(app.buttons["assign.done"].waitForExistence(timeout: 10))
             let everyone = app.buttons.matching(identifier: "assign.everyone")
             for index in 0..<min(2, everyone.count) { everyone.element(boundBy: index).tap() }
+        }
+    }
+
+    @MainActor
+    func testEqualSplit() {
+        shoot("equal-split", extra: ["-scanDemo"]) { app in
+            openDemoGroup(app)
+            app.buttons["group.scan"].tap()
+            app.buttons["review.splitEqual"].tap()
+            XCTAssertTrue(app.buttons["equal.next"].waitForExistence(timeout: 10))
         }
     }
 

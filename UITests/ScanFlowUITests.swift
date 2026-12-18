@@ -13,8 +13,8 @@ final nonisolated class ScanFlowUITests: XCTestCase {
         card.tap()
         app.buttons["group.scan"].tap()
 
-        XCTAssertTrue(app.buttons["review.next"].waitForExistence(timeout: 10))
-        app.buttons["review.next"].tap()
+        XCTAssertTrue(app.buttons["review.splitItems"].waitForExistence(timeout: 10))
+        app.buttons["review.splitItems"].tap()
 
         // Assign every item to everyone, then finish.
         XCTAssertTrue(app.buttons["assign.done"].waitForExistence(timeout: 10))
@@ -34,6 +34,32 @@ final nonisolated class ScanFlowUITests: XCTestCase {
         title.clearAndType("Lẩu quét")
         app.buttons["finish.save"].tap()
         XCTAssertTrue(app.staticTexts["Lẩu quét"].waitForExistence(timeout: 10))
+    }
+
+    @MainActor
+    func testScanDemoBillSplitEqually() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-hasCompletedOnboarding", "YES", "-seedDemo", "-scanDemo"]
+        app.launch()
+
+        let card = app.buttons["group.Lẩu thứ Sáu"]
+        XCTAssertTrue(card.waitForExistence(timeout: 15))
+        card.tap()
+        app.buttons["group.scan"].tap()
+
+        XCTAssertTrue(app.buttons["review.splitEqual"].waitForExistence(timeout: 10))
+        app.buttons["review.splitEqual"].tap()
+
+        XCTAssertTrue(app.buttons["equal.next"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["equal.next"].isEnabled)
+        app.buttons["equal.next"].tap()
+
+        let title = app.textFields["finish.title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        title.tap()
+        title.clearAndType("Lẩu chia đều")
+        app.buttons["finish.save"].tap()
+        XCTAssertTrue(app.staticTexts["Lẩu chia đều"].waitForExistence(timeout: 10))
     }
 }
 
