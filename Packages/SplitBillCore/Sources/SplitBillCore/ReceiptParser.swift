@@ -40,6 +40,8 @@ public enum ReceiptParser {
     private nonisolated(unsafe) static let lonelyTimes = /^(?<rest>.*?[^\d\s])\s+[xX×]$/
     /// "2 x 45,000 =": quantity and unit price with the line total missing (the "=" ends the line).
     private nonisolated(unsafe) static let danglingProduct = /(?<qty>\d{1,3})\s*[xX×]\s*(?<unit>\d[\d.,]*)\s*=\s*$/
+    /// "VND70,700", or the same as OCR misreads it ("UMD70,700"): three letters glued to a grouped amount.
+    private nonisolated(unsafe) static let gluedCurrency = /[A-Za-z]{3}(?<amount>\d{1,3}(?:[.,]\d{3})+)/
     private nonisolated(unsafe) static let qtyThenTimes = /^(?<rest>.*?\S)\s+(\d{1,3})\s*[xX×]$/
     /// A printed amount: grouped thousands ("289.000"), decimals ("4.50") or a plain run of 4+ digits ("45000").
     private nonisolated(unsafe) static let moneyShape = /\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+[.,]\d{1,2}|\d{4,8}/
@@ -61,7 +63,7 @@ public enum ReceiptParser {
                                        "invoice", "receipt", "order", "ngay", "date", "gio", "time", "ban", "table", "thu ngan",
                                        "cashier", "server", "phuc vu", "so khach", "sl khach", "guests", "wifi", "password", "stt",
                                        "ten mon", "ten hang", "mat hang", "don gia", "so luong", "sl", "qty", "item", "description",
-                                       "khach dua", "tien khach dua", "tien thua", "tien mat", "cash", "change", "card", "visa",
+                                       "khach dua", "tien khach dua", "tien khach tra", "khach tra", "tien tra lai", "tra lai", "tien tra khach", "tra khach", "tien thoi", "tien thua", "tien mat", "cash", "change", "card", "visa",
                                        "mastercard", "tendered", "diem", "points", "luu y", "cam on", "thank",
                                        "thanh toan", "chuyen khoan", "hinh thuc", "the atm", "the tin dung", "atm", "momo", "zalopay", "vnpay",
                                        "shopeepay", "lam tron", "rounding", "tong sl", "tong so luong", "tong qty", "dia chi", "address", "stk",
@@ -83,6 +85,7 @@ public enum ReceiptParser {
         if let thanhTien {
             if receipt.printedTotal == nil { receipt.printedTotal = thanhTien } else if receipt.subtotal == nil { receipt.subtotal = thanhTien }
         }
+        if receipt.printedTotal == nil, receipt.charges.isEmpty { receipt.printedTotal = receipt.subtotal }
         trustPrintedChargeAmounts(&receipt)
         dropInclusiveTax(&receipt)
         return receipt
@@ -175,6 +178,7 @@ public enum ReceiptParser {
         var tokens = normalized(line.split(whereSeparator: \.isWhitespace).map { String($0).trimmingCharacters(in: currencySymbols) }.filter { !$0.isEmpty })
         while let last = tokens.last, currencyWords.contains(last.lowercased()) { tokens.removeLast() }
         if let last = tokens.last, let stripped = stripCurrencySuffix(last) { tokens[tokens.count - 1] = stripped }
+        if let last = tokens.last, let glued = last.wholeMatch(of: gluedCurrency) { tokens[tokens.count - 1] = String(glued.amount) }
         if let last = tokens.last, last.wholeMatch(of: kPrice) != nil { tokens = tokens.map(thousands) }
         var run: [String] = []
         while run.count < 8, let last = tokens.last, last.wholeMatch(of: numericToken) != nil || last.wholeMatch(of: percentToken) != nil {
@@ -201,6 +205,11 @@ public enum ReceiptParser {
             }
         }
         tokens = tokens.map(repairDigits)
+        // "1,0" / "2.00" printed as a quantity before the prices: a whole number.
+        tokens = tokens.enumerated().map { index, token in
+            guard index + 1 < tokens.count, let match = token.wholeMatch(of: /(?<whole>\d)[.,]0{1,2}/) else { return token }
+            return String(match.whole)
+        }
         func isNumber(_ token: String?) -> Bool { token.map { $0.wholeMatch(of: numericToken) != nil } ?? false }
         return tokens.indices.filter { index in
             !(["x", "X", "×"].contains(tokens[index]) && index > 0 && isNumber(tokens[index - 1]) && isNumber(tokens.indices.contains(index + 1) ? tokens[index + 1] : nil))
@@ -232,7 +241,8 @@ public enum ReceiptParser {
     /// Name-only lines (one or two) followed by a number-only line are one wrapped row ("Lẩu hải sản…" / "1 489.000").
     private static func joinWrappedNames(_ lines: [String]) -> [String] {
         let trimmed = lines.map { $0.trimmingCharacters(in: .whitespaces) }
-        func isName(_ line: String) -> Bool { split(line) == nil && line.contains(where: \.isLetter) && !sectionHeadings.contains(words(line).joined(separator: " ")) }
+        func isName(_ line: String) -> Bool { split(line) == nil && line.contains(where: \.isLetter) && !isNoise(line) && !sectionHeadings.contains(words(line).joined(separator: " ")) }
+        func isNoise(_ line: String) -> Bool { if case .noise = kind(of: line) { true } else { false } }
         func isContinuation(_ line: String) -> Bool {
             // "x 250,000 =": the quantity digit was lost, the times sign is all that is left of it.
             split(line).map { $0.head.isEmpty || $0.head.wholeMatch(of: /(\d{1,3}\s*)?[xX×]/) != nil } ?? false
@@ -345,7 +355,7 @@ public enum ReceiptParser {
         // "Final total in USD 45.18" is the same bill in another currency; "Food = 120,000" is a section.
         if has(["in usd", "in eur", "in gbp", "in vnd", "quy doi"]) || tokens.last == "in" || sectionHeadings.contains(joined) { return .noise }
         if joined.contains("subtotal") || has(["tam tinh", "subtotal", "sub total", "cong tien hang", "tong tien hang", "zwischensumme", "sous total", "sous-total"]) || starts(["tong hang"]) { return .subtotal }
-        if starts(["tong cong", "tong tien", "tong so tien", "tong gia tri", "tong bill", "tong thanh toan", "khach can tra", "can thanh toan", "phai tra", "so tien phai tra", "total", "grand total", "final total", "final amount", "purchase total",
+        if starts(["tong cong", "tong tien", "tien thanh toan", "tien phai tra", "phai thanh toan", "tong so tien", "tong gia tri", "tong bill", "tong thanh toan", "khach can tra", "can thanh toan", "phai tra", "so tien phai tra", "total", "grand total", "final total", "final amount", "purchase total",
                    "amount due", "balance due", "net total", "amount to pay", "to pay", "total due", "bill total", "payable", "gesamt", "gesamtbetrag", "summe", "betrag",
                    "montant"]), tokens.count <= 6 { return .total }
         if tokens == ["tong"] { return .total }

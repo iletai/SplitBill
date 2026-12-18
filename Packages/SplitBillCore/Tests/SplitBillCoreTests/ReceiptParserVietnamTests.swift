@@ -180,4 +180,38 @@ struct ReceiptParserVietnamTests {
         #expect(parsed.items.map(\.name) == ["KUKHURA KO MASHU"])
         #expect(parsed.printedTotal == dec("739.59"))
     }
+
+    // MARK: Lines Vision read from public Vietnamese cafe / minimart bills (MC-OCR 2021 samples)
+
+    @Test func cafeBillWithPayLines() {
+        let parsed = ReceiptParser.parse(lines: ["FEEL COFFEE", "PHIẾU THANH TOÁN", "Số HĐ: 1662 Thu ngân: CA03 17.07.2018", "Giờ vào: 19 14 Giờ ra: 19.14", "SL Đ.Gia T.Tiền",
+                                                 "TT Ten mon", "1 Yogurt Very Benry 1,0 22 000 22 000", "Tiền Thanh Toán : 22 000", "+ Tiền mặt VND 22 000",
+                                                 "Tiên khách đưa: 22 000", "0", "*rả lại:", "Hotline: 0974 02 07 90"])
+        #expect(parsed.items.map(\.name) == ["Yogurt Very Benry"])
+        #expect(parsed.printedTotal == dec("22000"))
+    }
+
+    @Test func spaceGroupedBillWithDiscount() {
+        let parsed = ReceiptParser.parse(lines: ["PHIẾU THANH TOÁN", "Tên món SL Đ.Giá T.Tiền", "1 Xôi Trắng 1 10 000 10 000", "thêm) + Xôi Trắng (Phần 1 3 000 3 000",
+                                                 "2 Xôi Nấm 1 15 000 15 000", "Thành tiền: 28 000", "Tiền chiết khấu 10% 2 800", "Tiền Thanh Toán : 25 200",
+                                                 "+ Tiền khách đưa: 100 000", "+ Tiền trả lại: 74 800"])
+        #expect(parsed.items.count == 3)
+        #expect(parsed.printedTotal == dec("25200"))
+        #expect(parsed.charges == [Charge(kind: .discount, value: .percent(10))])
+        #expect(parsed.reconciles)
+    }
+
+    @Test func minimartBillWithoutTotalLine() {
+        let parsed = ReceiptParser.parse(lines: ["CỬA HÀNG NĂM OÁNH", "HOA ĐỘN BÁN HÀNG", "SL Đơn giá Thành tiền", "Sữa tươi Milo 180 ml", "8 6,500 52,000",
+                                                 "Cộng tiên hàng 52,000", "Cám ơn quý khách. Hẹn gặp lại!"])
+        #expect(parsed.items.map(\.name) == ["Sữa tươi Milo 180 ml"])
+        #expect(parsed.items.first?.quantity == 8)
+        #expect(parsed.printedTotal == dec("52000"))
+    }
+
+    @Test func misreadCurrencyPrefixOnTheTotal() {
+        let parsed = ReceiptParser.parse(lines: ["TỔNG CỘNG : UMD70,700", "TỔNG CÔNG: UND510,760"])
+        #expect(parsed.printedTotal == dec("510760"))
+        #expect(parsed.items.isEmpty)
+    }
 }
