@@ -14,6 +14,7 @@ struct GroupsView: View {
                 emptyState
             } else {
                 LazyVStack(spacing: Spacing.lg) {
+                    HomeSummaryCard(groups: groups)
                     ForEach(groups) { group in
                         Button { _ = router.push(.group(group.id)) } label: { GroupCard(group: group) }
                             .buttonStyle(.plain)
