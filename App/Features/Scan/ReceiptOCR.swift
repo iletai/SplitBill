@@ -6,16 +6,32 @@ import Vision
 enum ReceiptOCR {
     enum OCRError: Error { case noImage }
 
+    /// First read: vi + en with language correction. When its items do not add up to the printed total (no-diacritic prints,
+    /// mixed languages, where correction rewrites words or digits), a second read with auto language and no correction runs,
+    /// and the one that reconciles (or looks more complete) wins.
     @concurrent
     static func recognizeLines(in images: [UIImage]) async throws -> [String] {
+        let first = try read(images, raw: false)
+        let parsed = ReceiptParser.parse(lines: first)
+        if parsed.reconciles { return first }
+        let second = try read(images, raw: true)
+        return ReceiptParser.parse(lines: second).quality > parsed.quality ? second : first
+    }
+
+    private static func read(_ images: [UIImage], raw: Bool) throws -> [String] {
         var lines: [String] = []
         for image in images {
             guard let cgImage = image.cgImage else { throw OCRError.noImage }
             let request = VNRecognizeTextRequest()
             request.recognitionLevel = .accurate
-            request.usesLanguageCorrection = true
-            request.recognitionLanguages = supportedLanguages(for: request)
-            request.customWords = receiptVocabulary
+            if raw {
+                request.usesLanguageCorrection = false
+                request.automaticallyDetectsLanguage = true
+            } else {
+                request.usesLanguageCorrection = true
+                request.recognitionLanguages = supportedLanguages(for: request)
+                request.customWords = receiptVocabulary
+            }
             try VNImageRequestHandler(cgImage: cgImage, orientation: CGImagePropertyOrientation(image.imageOrientation)).perform([request])
             // Vision reports boxes in the upright image; rotate swaps width/height for the sideways orientations.
             let sideways = [.left, .leftMirrored, .right, .rightMirrored].contains(image.imageOrientation)

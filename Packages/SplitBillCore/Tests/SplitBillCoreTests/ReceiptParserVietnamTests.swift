@@ -103,4 +103,55 @@ struct ReceiptParserVietnamTests {
         #expect(ReceiptParser.amount("1.234.567") == dec("1234567"))
         #expect(ReceiptParser.amount("1,234,567đ") == dec("1234567"))
     }
+
+    // MARK: Accuracy on photos without diacritics, English / mixed receipts
+
+    @Test func totalWithVatNoteIsStillTheTotal() {
+        let vi = ReceiptParser.parse(lines: ["Bia Saigon 2 20.000 40.000", "Tong cong ( da gom VAT ) 40.000"])
+        #expect(vi.printedTotal == dec("40000"))
+        let en = ReceiptParser.parse(lines: ["Fries 29,000", "Total (incl. VAT) 29,000"])
+        #expect(en.printedTotal == dec("29000"))
+        #expect(en.items.count == 1)
+    }
+
+    @Test func englishTotalWordings() {
+        for label in ["Amount to pay", "Total due", "Bill total", "Payable", "Total Amount"] {
+            let parsed = ReceiptParser.parse(lines: ["Grilled Salmon 189.000", "\(label) 189.000"])
+            #expect(parsed.printedTotal == dec("189000"), "\(label)")
+            #expect(parsed.items.count == 1, "\(label)")
+        }
+    }
+
+    @Test func zeroForLetterOInLabelsStillClassifies() {
+        let parsed = ReceiptParser.parse(lines: ["Bia Saigon 2 20.000 40.000", "T0NG C0NG 40.000"])
+        #expect(parsed.items.map(\.name) == ["Bia Saigon"])
+        #expect(parsed.printedTotal == dec("40000"))
+    }
+
+    @Test func letterForDigitInAmountsIsRepaired() {
+        let parsed = ReceiptParser.parse(lines: ["Pho bo 65.OOO", "Tra da l5.000", "Tong cong 8O.000"])
+        #expect(parsed.items.map(\.price) == [dec("65000"), dec("15000")])
+        #expect(parsed.printedTotal == dec("80000"))
+    }
+
+    @Test func leadingQuantityMatchingTheColumnIsNotKeptInTheName() {
+        let parsed = ReceiptParser.parse(lines: ["2 Pepsi (L) 2 x 15,000 30,000"])
+        #expect(parsed.items.first?.name == "Pepsi (L)")
+        #expect(parsed.items.first?.quantity == 2)
+        #expect(parsed.items.first?.price == dec("30000"))
+    }
+
+    @Test func printedChargeAmountWinsWhenThePercentDoesNotMatchTheItems() {
+        // VAT 10% is charged on items + service (281,820 total), so 10% of the items alone would be wrong.
+        let parsed = ReceiptParser.parse(lines: ["Salmon 189.000", "Juice 45.000", "Water 10.000", "Service charge 5% 12.200", "VAT 10% 25.620", "Total Amount 281.820"])
+        #expect(parsed.charges == [Charge(kind: .service, value: .percent(5)), Charge(kind: .tax, value: .fixed(dec("25620")))])
+    }
+
+    @Test func receiptReconcilesWithItsPrintedTotal() {
+        let good = ReceiptParser.parse(lines: ["Lẩu 500.000", "Phí dịch vụ 10% 50.000", "Tổng cộng 550.000"])
+        #expect(good.reconciles)
+        let bad = ReceiptParser.parse(lines: ["Lẩu 500.000", "Phí dịch vụ 10% 50.000", "Tổng cộng 560.000"])
+        #expect(!bad.reconciles)
+        #expect(good.quality > bad.quality)
+    }
 }

@@ -15,6 +15,19 @@ public struct ParsedReceipt: Sendable {
     public var charges: [Charge] = []
     public var subtotal: Decimal?
     public var printedTotal: Decimal?
+    /// Amount printed next to each charge (parallel to `charges`), kept to correct a percent that does not match it.
+    fileprivate var printedChargeAmounts: [Decimal?] = []
+
+    /// Items plus charges, the way the app totals them.
+    public var computedTotal: Decimal {
+        ReceiptParser.chargedTotal(base: items.reduce(0) { $0 + $1.price }, charges: charges)
+    }
+
+    /// True when the items and charges add up to the printed total (within rounding).
+    public var reconciles: Bool { printedTotal.map { abs(computedTotal - $0) <= 1 } ?? false }
+
+    /// Ranks two reads of the same receipt: matching the printed total beats everything, then more items with fewer doubts.
+    public var quality: Int { (reconciles ? 1000 : 0) + items.count - 2 * items.filter(\.needsCheck).count }
 }
 
 /// Turns OCR text lines (Vision output) into items, charges and totals. Pure and locale-tolerant: vi + en, with or
@@ -64,6 +77,7 @@ public enum ReceiptParser {
         if let thanhTien {
             if receipt.printedTotal == nil { receipt.printedTotal = thanhTien } else if receipt.subtotal == nil { receipt.subtotal = thanhTien }
         }
+        trustPrintedChargeAmounts(&receipt)
         dropInclusiveTax(&receipt)
         return receipt
     }
@@ -75,7 +89,10 @@ public enum ReceiptParser {
         case .item: addItem(row, amount: value, to: &receipt)
         case .charge(let chargeKind):
             // "VAT 8%" with no amount still tells the percentage to apply.
-            if let charge = charge(chargeKind, run: row.run, amount: value) { receipt.charges.append(charge) }
+            if let charge = charge(chargeKind, run: row.run, amount: value) {
+                receipt.charges.append(charge)
+                receipt.printedChargeAmounts.append(value)
+            }
         case .total: receipt.printedTotal = value ?? receipt.printedTotal
         case .thanhTien: thanhTien = value ?? thanhTien
         case .subtotal: receipt.subtotal = value ?? receipt.subtotal
@@ -85,6 +102,7 @@ public enum ReceiptParser {
     private static func addItem(_ row: Row, amount: Decimal?, to receipt: inout ParsedReceipt) {
         if row.negative, let amount {
             receipt.charges.append(Charge(kind: .discount, value: .fixed(amount)))
+            receipt.printedChargeAmounts.append(amount)
         } else if let item = item(head: row.head, run: row.run) {
             receipt.items.append(item)
         }
@@ -95,18 +113,33 @@ public enum ReceiptParser {
     private static func dropInclusiveTax(_ receipt: inout ParsedReceipt) {
         guard let printed = receipt.printedTotal, receipt.charges.contains(where: { $0.kind == .tax }) else { return }
         let base = receipt.subtotal ?? receipt.items.reduce(0) { $0 + $1.price }
-        func total(_ charges: [Charge]) -> Decimal {
-            charges.reduce(base) { sum, charge in
-                let amount: Decimal
-                switch charge.value {
-                case .fixed(let value): amount = value
-                case .percent(let percent): amount = base * percent / 100
-                }
-                return charge.kind == .discount ? sum - amount : sum + amount
-            }
-        }
         let withoutTax = receipt.charges.filter { $0.kind != .tax }
-        if abs(total(receipt.charges) - printed) > 1, abs(total(withoutTax) - printed) <= 1 { receipt.charges = withoutTax }
+        if abs(chargedTotal(base: base, charges: receipt.charges) - printed) > 1, abs(chargedTotal(base: base, charges: withoutTax) - printed) <= 1 {
+            receipt.charges = withoutTax
+        }
+    }
+
+    static func chargedTotal(base: Decimal, charges: [Charge]) -> Decimal {
+        charges.reduce(base) { sum, charge in
+            let amount: Decimal
+            switch charge.value {
+            case .fixed(let value): amount = value
+            case .percent(let percent): amount = base * percent / 100
+            }
+            return charge.kind == .discount ? sum - amount : sum + amount
+        }
+    }
+
+    /// A "VAT 10% 25.620" line is a percent of the items only when that matches the printed amount; VAT is often charged
+    /// on items + service, so otherwise the printed amount is the truth.
+    private static func trustPrintedChargeAmounts(_ receipt: inout ParsedReceipt) {
+        let base = receipt.items.reduce(0) { $0 + $1.price }
+        guard !base.isZero, receipt.printedChargeAmounts.count == receipt.charges.count else { return }
+        for index in receipt.charges.indices {
+            guard case .percent(let percent) = receipt.charges[index].value, let printed = receipt.printedChargeAmounts[index],
+                  abs(base * percent / 100 - printed) > 2 else { continue }
+            receipt.charges[index].value = .fixed(printed)
+        }
     }
 
     /// "1.250.000đ" -> 1250000; "12.50" -> 12.5; "1.234,56" -> 1234.56; nil when there are no digits.
@@ -157,10 +190,20 @@ public enum ReceiptParser {
                 tokens.append(token)
             }
         }
+        tokens = tokens.map(repairDigits)
         func isNumber(_ token: String?) -> Bool { token.map { $0.wholeMatch(of: numericToken) != nil } ?? false }
         return tokens.indices.filter { index in
             !(["x", "X", "×"].contains(tokens[index]) && index > 0 && isNumber(tokens[index - 1]) && isNumber(tokens.indices.contains(index + 1) ? tokens[index + 1] : nil))
         }.map { tokens[$0] }
+    }
+
+    /// "65.OOO" -> "65.000", "l5.000" -> "15.000": O/o and l/I/| inside a token that is otherwise an amount. Needs a real digit
+    /// and a separator or 4+ characters, so "1l" (one litre) stays as it is.
+    private static func repairDigits(_ token: String) -> String {
+        guard token.contains(where: \.isNumber), token.contains(where: { "OolI|".contains($0) }),
+              token.allSatisfy({ $0.isNumber || ".,-()".contains($0) || "OolI|".contains($0) }),
+              token.contains(where: { ".,".contains($0) }) || token.count >= 4 else { return token }
+        return String(token.map { "Oo".contains($0) ? "0" : "lI|".contains($0) ? "1" : $0 })
     }
 
     /// "45k" -> "45000", "1.5k" -> "1500"; other tokens unchanged.
@@ -258,7 +301,11 @@ public enum ReceiptParser {
     }
 
     private static func words(_ text: String) -> [String] {
-        folded(text).split { !$0.isLetter && !$0.isNumber }.map(String.init)
+        folded(text).split { !$0.isLetter && !$0.isNumber }.map(String.init).map { word in
+            // "T0NG C0NG": a zero or one between letters is OCR noise for o / l, for classification only.
+            word.contains(where: \.isLetter) && word.contains(where: \.isNumber)
+                ? word.replacingOccurrences(of: "0", with: "o").replacingOccurrences(of: "1", with: "l") : word
+        }
     }
 
     /// Hints, "VAT included" notes and web addresses: printed on receipts but never part of what is owed.
@@ -284,13 +331,15 @@ public enum ReceiptParser {
         func has(_ phrases: [String]) -> Bool { phrases.contains { padded.contains(" \($0) ") } }
         func starts(_ phrases: [String]) -> Bool { phrases.contains { (joined + " ").hasPrefix($0 + " ") } }
 
-        if isInformational(head, padded: padded) { return .noise }
         if has(["tam tinh", "subtotal", "sub total", "cong tien hang", "tong tien hang", "zwischensumme", "sous total", "sous-total"]) || starts(["tong hang"]) { return .subtotal }
         if starts(["tong cong", "tong tien", "tong so tien", "tong gia tri", "tong bill", "tong thanh toan", "khach can tra", "can thanh toan", "phai tra", "so tien phai tra", "total", "grand total",
-                   "amount due", "balance due", "net total", "gesamt", "gesamtbetrag", "summe", "betrag", "montant"]), tokens.count <= 6 { return .total }
+                   "amount due", "balance due", "net total", "amount to pay", "to pay", "total due", "bill total", "payable", "gesamt", "gesamtbetrag", "summe", "betrag",
+                   "montant"]), tokens.count <= 6 { return .total }
         if tokens == ["tong"] { return .total }
         if starts(["thanh tien"]), tokens.count <= 3 { return .thanhTien }
         if starts(["thanh toan"]), tokens.count <= 3 { return .total }
+        // After the totals: "Tong cong (da gom VAT)" is a total, "Gia da bao gom VAT" is only a note.
+        if isInformational(head, padded: padded) { return .noise }
         if let charge = chargeKind(padded: padded, startsWithLuuY: starts(["luu y"])) { return .charge(charge) }
         if noisePhrases.contains(where: { joined.hasPrefix($0 + " ") || joined == $0 }) { return .noise }
         return .item
@@ -383,6 +432,8 @@ public enum ReceiptParser {
                 quantity = qty
                 name = String(match.rest)
             }
+        } else if let match = name.wholeMatch(of: leadingQty), Decimal(string: String(match.1)) == quantity {
+            name = String(match.rest)
         }
         return (name.trimmingCharacters(in: .whitespaces), quantity)
     }
