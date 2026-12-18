@@ -75,7 +75,7 @@ struct ExpenseSplitSection: View {
     }
 
     private func valueBinding(_ id: UUID) -> Binding<Decimal> {
-        Binding(get: { draft.values[id] ?? 0 }, set: { draft.values[id] = $0 })
+        Binding(get: { draft.values[id] ?? 0 }, set: { draft.set(\.values, id, to: $0) })
     }
 
     /// Sensible starting numbers when a mode is picked, so the split is valid right away.

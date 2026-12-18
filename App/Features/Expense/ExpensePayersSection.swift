@@ -44,6 +44,6 @@ struct ExpensePayersSection: View {
     }
 
     private func paidBinding(_ id: UUID) -> Binding<Decimal> {
-        Binding(get: { draft.paidAmounts[id] ?? 0 }, set: { draft.paidAmounts[id] = $0 })
+        Binding(get: { draft.paidAmounts[id] ?? 0 }, set: { draft.set(\.paidAmounts, id, to: $0) })
     }
 }
