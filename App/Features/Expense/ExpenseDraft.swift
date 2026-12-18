@@ -43,6 +43,14 @@ final class ExpenseDraft {
         included = Set(people.map(\.id))
     }
 
+    /// Writes a whole dictionary instead of `dict[id] = x`: the in-place form holds a modify access while @Observable
+    /// announces the change, and SwiftUI re-reads the same dictionary inside it (exclusivity abort).
+    func set(_ keyPath: ReferenceWritableKeyPath<ExpenseDraft, [UUID: Decimal]>, _ id: UUID, to value: Decimal) {
+        var copy = self[keyPath: keyPath]
+        copy[id] = value
+        self[keyPath: keyPath] = copy
+    }
+
     var result: SplitResult {
         let participants = people.filter { included.contains($0.id) || mode == .items }
             .map { Participant(id: $0.id, weight: $0.weight) }
