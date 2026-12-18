@@ -10,3 +10,7 @@ Scan a paper receipt with your iPhone, check the items, and tap who had what. Sp
 - Pro adds unlimited scans, CSV and PDF export, charts and themes.
 
 Your data stays on your device. No account is needed.
+
+
+Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://www.iletai.dev/apps/splitbill/privacy
