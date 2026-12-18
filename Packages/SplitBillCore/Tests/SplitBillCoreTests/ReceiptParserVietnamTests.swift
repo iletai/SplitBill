@@ -154,4 +154,30 @@ struct ReceiptParserVietnamTests {
         #expect(!bad.reconciles)
         #expect(good.quality > bad.quality)
     }
+
+    // MARK: Lines read by Vision from real photos (public bills)
+
+    @Test func vietnamEnglishBillFromPhoto() {
+        let parsed = ReceiptParser.parse(lines: ["Cashier: MAI", "Beverage", "Vn Coffee", "2 x 45,000 =", "Food = 120,000",
+                                                 "Vietnamese Spring Roll Combo 1 x 115,000 = 115,000", "Thai Curry Prawns", "x 250,000 =",
+                                                 "Final total : 1,030,000", "Final total in USD : 45.18", "Thank you and see you again!"])
+        #expect(parsed.items.map(\.name) == ["Vn Coffee", "Vietnamese Spring Roll Combo", "Thai Curry Prawns"])
+        #expect(parsed.items.map(\.price) == [dec("90000"), dec("115000"), dec("250000")])
+        #expect(parsed.printedTotal == dec("1030000"))
+    }
+
+    @Test func canadianBillWithGluedSubtotalLabels() {
+        let parsed = ReceiptParser.parse(lines: ["CARPACCIO 10.00", "SPARKLING DR. 6.00", "SABLE FISH 12.00", "CREME BRULEE 61.00",
+                                                 "GST TAXSUBTOTAL 89.00", "GST TAX 6.23", "LIQUOR TAXSUBTOTAL 20.00", "LIQUOR TAX 2.00", "TOTAL 97.23"])
+        #expect(parsed.items.count == 4)
+        #expect(parsed.subtotal == dec("20.00"))
+        #expect(parsed.charges.filter { $0.kind == .tax }.count == 2)
+        #expect(parsed.printedTotal == dec("97.23"))
+    }
+
+    @Test func taxIdsAndTaxableBaseAreNotItems() {
+        let parsed = ReceiptParser.parse(lines: ["PAN: 500004393", "KUKHURA KO MASHU 595.00", "Service Charge 10%: 59.50", "Taxable Amt : 654.50", "13% VAT: 85.09", "Total 739.59"])
+        #expect(parsed.items.map(\.name) == ["KUKHURA KO MASHU"])
+        #expect(parsed.printedTotal == dec("739.59"))
+    }
 }

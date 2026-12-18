@@ -37,9 +37,12 @@ public enum ReceiptParser {
     // Immutable compiled regexes; Regex is not Sendable yet, but is never mutated after init.
     private nonisolated(unsafe) static let leadingQty = /^(\d{1,3})\s*[xX×]?\s+(?<rest>\D.*)$/
     private nonisolated(unsafe) static let trailingQty = /^(?<rest>.*?\S)\s*[xX×]\s*(\d{1,3})$/
+    private nonisolated(unsafe) static let lonelyTimes = /^(?<rest>.*?[^\d\s])\s+[xX×]$/
+    /// "2 x 45,000 =": quantity and unit price with the line total missing (the "=" ends the line).
+    private nonisolated(unsafe) static let danglingProduct = /(?<qty>\d{1,3})\s*[xX×]\s*(?<unit>\d[\d.,]*)\s*=\s*$/
     private nonisolated(unsafe) static let qtyThenTimes = /^(?<rest>.*?\S)\s+(\d{1,3})\s*[xX×]$/
     /// A printed amount: grouped thousands ("289.000"), decimals ("4.50") or a plain run of 4+ digits ("45000").
-    private nonisolated(unsafe) static let moneyShape = /\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+[.,]\d{1,2}|\d{4,}/
+    private nonisolated(unsafe) static let moneyShape = /\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})?|\d+[.,]\d{1,2}|\d{4,8}/
     private nonisolated(unsafe) static let numericToken = /\(?-?[\d.,]+\)?/
     private nonisolated(unsafe) static let percentToken = /\d+(?:[.,]\d+)?%/
     private nonisolated(unsafe) static let threeDigits = /\d{3}/
@@ -62,7 +65,10 @@ public enum ReceiptParser {
                                        "mastercard", "tendered", "diem", "points", "luu y", "cam on", "thank",
                                        "thanh toan", "chuyen khoan", "hinh thuc", "the atm", "the tin dung", "atm", "momo", "zalopay", "vnpay",
                                        "shopeepay", "lam tron", "rounding", "tong sl", "tong so luong", "tong qty", "dia chi", "address", "stk",
-                                       "so tai khoan", "ngan hang", "fax", "email", "website"]
+                                       "so tai khoan", "ngan hang", "fax", "email", "website", "taxable"]
+    /// A heading or section subtotal ("Food = 120,000"), never an item.
+    private static let sectionHeadings: Set<String> = ["food", "beverage", "beverages", "drink", "drinks", "appetizer", "appetizers", "starter", "starters",
+                                                       "dessert", "desserts", "main course", "do uong", "thuc an", "do an", "mon an", "khai vi", "trang mieng"]
     /// Currency words that may precede the amount ("VND 65.000"); single letters are left alone ("Vitamin D").
     private static let leadingCurrencyWords: Set<String> = ["đ", "₫", "vnd", "vnđ", "đồng", "usd", "eur", "gbp"]
 
@@ -161,7 +167,11 @@ public enum ReceiptParser {
     private struct Row { var head: String; var run: [String]; var negative: Bool }
 
     /// Splits a line into its text head and the trailing run of numeric / percent tokens; nil when there is none.
-    private static func split(_ line: String) -> Row? {
+    private static func split(_ raw: String) -> Row? {
+        var line = raw
+        if let match = line.firstMatch(of: danglingProduct), let unit = amount(String(match.unit)), let qty = Decimal(string: String(match.qty)) {
+            line = "\(line[..<match.range.lowerBound])\(match.qty) x \(match.unit) \(qty * unit)"
+        }
         var tokens = normalized(line.split(whereSeparator: \.isWhitespace).map { String($0).trimmingCharacters(in: currencySymbols) }.filter { !$0.isEmpty })
         while let last = tokens.last, currencyWords.contains(last.lowercased()) { tokens.removeLast() }
         if let last = tokens.last, let stripped = stripCurrencySuffix(last) { tokens[tokens.count - 1] = stripped }
@@ -222,9 +232,10 @@ public enum ReceiptParser {
     /// Name-only lines (one or two) followed by a number-only line are one wrapped row ("Lẩu hải sản…" / "1 489.000").
     private static func joinWrappedNames(_ lines: [String]) -> [String] {
         let trimmed = lines.map { $0.trimmingCharacters(in: .whitespaces) }
-        func isName(_ line: String) -> Bool { split(line) == nil && line.contains(where: \.isLetter) }
+        func isName(_ line: String) -> Bool { split(line) == nil && line.contains(where: \.isLetter) && !sectionHeadings.contains(words(line).joined(separator: " ")) }
         func isContinuation(_ line: String) -> Bool {
-            split(line).map { $0.head.isEmpty || $0.head.wholeMatch(of: /\d{1,3}\s*[xX×]/) != nil } ?? false
+            // "x 250,000 =": the quantity digit was lost, the times sign is all that is left of it.
+            split(line).map { $0.head.isEmpty || $0.head.wholeMatch(of: /(\d{1,3}\s*)?[xX×]/) != nil } ?? false
         }
         var result: [String] = []
         var index = 0
@@ -317,7 +328,7 @@ public enum ReceiptParser {
     private static func chargeKind(padded: String, startsWithLuuY: Bool) -> ChargeKind? {
         func has(_ phrases: [String]) -> Bool { phrases.contains { padded.contains(" \($0) ") } }
         func startsWithAny(_ phrases: [String]) -> Bool { phrases.contains { padded.hasPrefix(" \($0) ") } }
-        if has(["vat", "thue", "tax", "gtgt", "mwst", "ust", "tva", "iva", "steuer"]) { return .tax }
+        if has(["vat", "thue", "tax", "gst", "pst", "hst", "gtgt", "mwst", "ust", "tva", "iva", "steuer"]) { return .tax }
         if has(["phi dich vu", "phi phuc vu", "phi dv", "phi pv", "phu thu", "service", "service charge", "svc", "bedienung", "servizio"]) { return .service }
         if has(["tip", "boa", "gratuity", "trinkgeld", "pourboire", "propina"]) { return .tip }
         if has(["giam gia", "khuyen mai", "discount", "chiet khau", "voucher", "promo", "coupon"]) || startsWithAny(["giam", "uu dai"]), !startsWithLuuY { return .discount }
@@ -331,8 +342,10 @@ public enum ReceiptParser {
         func has(_ phrases: [String]) -> Bool { phrases.contains { padded.contains(" \($0) ") } }
         func starts(_ phrases: [String]) -> Bool { phrases.contains { (joined + " ").hasPrefix($0 + " ") } }
 
-        if has(["tam tinh", "subtotal", "sub total", "cong tien hang", "tong tien hang", "zwischensumme", "sous total", "sous-total"]) || starts(["tong hang"]) { return .subtotal }
-        if starts(["tong cong", "tong tien", "tong so tien", "tong gia tri", "tong bill", "tong thanh toan", "khach can tra", "can thanh toan", "phai tra", "so tien phai tra", "total", "grand total",
+        // "Final total in USD 45.18" is the same bill in another currency; "Food = 120,000" is a section.
+        if has(["in usd", "in eur", "in gbp", "in vnd", "quy doi"]) || tokens.last == "in" || sectionHeadings.contains(joined) { return .noise }
+        if joined.contains("subtotal") || has(["tam tinh", "subtotal", "sub total", "cong tien hang", "tong tien hang", "zwischensumme", "sous total", "sous-total"]) || starts(["tong hang"]) { return .subtotal }
+        if starts(["tong cong", "tong tien", "tong so tien", "tong gia tri", "tong bill", "tong thanh toan", "khach can tra", "can thanh toan", "phai tra", "so tien phai tra", "total", "grand total", "final total", "final amount", "purchase total",
                    "amount due", "balance due", "net total", "amount to pay", "to pay", "total due", "bill total", "payable", "gesamt", "gesamtbetrag", "summe", "betrag",
                    "montant"]), tokens.count <= 6 { return .total }
         if tokens == ["tong"] { return .total }
@@ -420,6 +433,7 @@ public enum ReceiptParser {
     private static func itemName(head: String, quantity: Decimal) -> (text: String, quantity: Decimal) {
         var name = head.trimmingCharacters(in: CharacterSet(charactersIn: " -:.*+"))
         var quantity = quantity
+        if let match = name.wholeMatch(of: lonelyTimes) { name = String(match.rest) }
         if let match = name.wholeMatch(of: qtyThenTimes) {
             if quantity == 1, let qty = Decimal(string: String(match.2)) { quantity = qty }
             name = String(match.rest)
