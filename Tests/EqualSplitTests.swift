@@ -10,7 +10,9 @@ struct EqualSplitTests {
         let people = (0..<count).map {
             ExpenseDraft.Person(id: UUID(), name: "P\($0)", hue: $0, weight: weights.indices.contains($0) ? weights[$0] : 1)
         }
-        return ExpenseDraft(people: people, currency: .vnd, payerID: people[0].id)
+        let draft = ExpenseDraft(people: people, currency: .vnd, payerID: people[0].id)
+        draft.roundingStep = nil   // exact đồng; rounding has its own test below
+        return draft
     }
 
     private func amounts(_ draft: ExpenseDraft) -> [Decimal] { draft.people.map { draft.result.shares[$0.id] ?? 0 } }
@@ -49,9 +51,9 @@ struct EqualSplitTests {
         model.apply(lines: ScanFlowModel.demoLines)
         model.choose(.equal)
         #expect(model.draft.mode == .equal)
-        #expect(model.draft.amount == 767_270)
+        #expect(model.draft.amount == 1_350_490)
         #expect(model.path == [.review, .equal])
-        #expect(model.draft.total == 767_270)
+        #expect(model.draft.total == 1_350_490)
         #expect(!model.draft.items.isEmpty)
     }
 
@@ -59,7 +61,7 @@ struct EqualSplitTests {
         let model = ScanFlowModel(draft: draft(count: 2))
         model.apply(lines: ScanFlowModel.demoLines)
         model.draft.printedTotal = nil
-        #expect(model.draft.receiptTotal == 767_270)   // 679.000 + 8 % VAT + 5 % service
+        #expect(model.draft.receiptTotal == 1_350_490)   // 1.235.000 + 5 % service + 103.740 VAT - 50.000
     }
 
     @Test func switchingBetweenEqualAndItemsReplacesTheStepAndKeepsAssignments() {
@@ -76,5 +78,14 @@ struct EqualSplitTests {
         model.choose(.equal, replacing: true)
         #expect(model.path == [.review, .equal])
         #expect(model.draft.amount == 700_000)   // an entered total survives the round trip
+    }
+
+    @Test func roundsToThousandsAndThePayerTakesTheOddPart() {
+        let draft = draft(count: 4)
+        draft.roundingStep = 1000
+        draft.mode = .equal
+        draft.amount = 1_350_490
+        #expect(amounts(draft) == [336_490, 338_000, 338_000, 338_000])
+        #expect(draft.payload().roundingStep == 1000)
     }
 }

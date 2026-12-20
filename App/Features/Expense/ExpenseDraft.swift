@@ -135,7 +135,7 @@ final class ExpenseDraft {
         ExpensePayload(paid: paid, shares: result.shares, values: values,
                        participants: people.filter { included.contains($0.id) || mode == .items }
                            .map { Participant(id: $0.id, weight: $0.weight) },
-                       items: items, charges: charges)
+                       items: items, charges: charges, roundingStep: roundingStep)
     }
 
     func apply(to expense: Expense) {
@@ -166,6 +166,8 @@ final class ExpenseDraft {
         items = payload.items
         charges = payload.charges
         receiptData = expense.receiptData
+        // Reopening a bill keeps the split it was saved with.
+        roundingStep = payload.roundingStep
         if !payload.participants.isEmpty { included = Set(payload.participants.map(\.id)) }
         if payload.paid.count > 1 {
             multiPayer = true

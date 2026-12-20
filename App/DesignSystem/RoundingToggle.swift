@@ -11,7 +11,7 @@ struct RoundingToggle: View {
                                  set: { draft.roundingStep = $0 ? (ExpenseDraft.defaultRounding(for: draft.currency) ?? 1000) : nil })) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("split.round.title \(Money.string(draft.roundingStep ?? 1000, draft.currency))").font(.subheadline.weight(.semibold))
-                    Text(draft.multiPayer ? "split.round.body.multi" : "split.round.body \(draft.payerName)")
+                    Group { draft.multiPayer ? Text("split.round.body.multi") : Text("split.round.body \(draft.payerName)") }
                         .font(.caption).foregroundStyle(Color(.inkSecondary))
                 }
             }

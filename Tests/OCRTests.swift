@@ -20,8 +20,8 @@ struct OCRTests {
 
     @Test func recognizesAndParsesVietnameseReceipt() async throws {
         let lines = ["Lau Thai 289.000", "Bo nhung giam 185.000", "Rau thap cam 65.000", "Tam tinh 539.000", "Tong cong 539.000"]
-        let recognized = try await ReceiptOCR.recognizeLines(in: [receiptImage(lines)])
-        let parsed = ReceiptParser.parse(lines: recognized)
+        let recognized = try await ReceiptOCR.read([receiptImage(lines)], hint: .auto)
+        let parsed = BillReader.read(lines: recognized.lines)
         #expect(parsed.items.count >= 2)
         #expect(parsed.items.contains { $0.price == 289_000 })
     }
@@ -30,8 +30,9 @@ struct OCRTests {
         let people = [ExpenseDraft.Person(id: UUID(), name: "A", hue: 0, weight: 1)]
         let model = ScanFlowModel(draft: ExpenseDraft(people: people, currency: .vnd, payerID: people[0].id))
         model.apply(lines: ScanFlowModel.demoLines)
-        #expect(model.draft.items.count == 5)
-        #expect(model.draft.printedTotal == 767_270)
+        #expect(model.draft.items.count == 6)
+        #expect(model.draft.printedTotal == 1_350_490)
+        #expect(model.reading?.reconciles == true)
         #expect(model.path == [.review])
         model.apply(lines: ["nothing here"])
         #expect(model.phase == .failed)

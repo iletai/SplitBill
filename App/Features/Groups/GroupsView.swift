@@ -7,7 +7,7 @@ import SwiftUI
 /// the groups, and the latest bills.
 struct GroupsView: View {
     @Query(sort: \SplitGroup.createdAt, order: .reverse) private var groups: [SplitGroup]
-    @Query(Self.recentDescriptor) private var recent: [Expense]
+    @Query(GroupsView.recentDescriptor) private var recent: [Expense]
     @Environment(AppRouter.self) private var router
     @State private var pendingAction: QuickAction?
 
@@ -97,7 +97,7 @@ struct GroupsView: View {
         }
     }
 
-    private func section(_ title: LocalizedStringKey, @ViewBuilder content: () -> some View) -> some View {
+    private func section<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text(title).font(.title3.weight(.bold)).foregroundStyle(Color(.ink)).padding(.top, Spacing.sm)
             VStack(spacing: 0, content: content).card(padding: 0)
