@@ -80,7 +80,7 @@ jobs:
         run: build/scan-lab/ocr build/scan-lab/photos/*.jpg > build/scan-lab/results.jsonl
       - name: Score
         run: |
-          python3 scripts/scan-lab/score.py build/scan-lab/results.jsonl build/scan-lab/report.md --min 0.0
+          python3 scripts/scan-lab/score.py build/scan-lab/results.jsonl build/scan-lab/report.md --min 0.95
           cat build/scan-lab/report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()

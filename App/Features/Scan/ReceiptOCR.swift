@@ -29,6 +29,12 @@ enum ReceiptOCR {
         return reread.receipt.quality > parsed.receipt.quality ? Output(pages: second.pages, codes: first.codes) : first
     }
 
+    /// Reading can try many row pairings on a tilted photo: kept off the main actor.
+    @concurrent
+    static func bill(lines: [String], hint: BillKind, paymentQR: String?) async -> BillReading {
+        BillReader.read(lines: lines, hint: hint, paymentQR: paymentQR)
+    }
+
     private static func read(_ images: [UIImage], raw: Bool) throws -> Output {
         var output = Output(pages: [], codes: [])
         for image in images {

@@ -56,7 +56,7 @@ final class ScanFlowModel {
         do {
             let output = try await ReceiptOCR.read(images, hint: kind)
             lookupURL = output.codes.lazy.compactMap { EInvoiceQR.parse($0)?.lookupURL }.first
-            apply(BillReader.read(lines: output.lines, hint: kind, paymentQR: output.codes.first { PaymentQR.parse($0) != nil }))
+            apply(await ReceiptOCR.bill(lines: output.lines, hint: kind, paymentQR: output.codes.first { PaymentQR.parse($0) != nil }))
             // A read that found no items is a failure, not a used-up scan.
             if phase != .failed { ScanQuotaStore.recordScan() }
         } catch {
@@ -93,7 +93,7 @@ final class ScanFlowModel {
         guard let document = PDFDocument(url: url) else { phase = .failed; return }
         let text = document.string ?? ""
         if text.count > 40 {
-            apply(BillReader.read(lines: text.components(separatedBy: .newlines), hint: kind == .auto ? .eInvoice : kind))
+            apply(await ReceiptOCR.bill(lines: text.components(separatedBy: .newlines), hint: kind == .auto ? .eInvoice : kind, paymentQR: nil))
         } else {
             let images = (0..<min(document.pageCount, 4)).compactMap { document.page(at: $0)?.thumbnail(of: CGSize(width: 1600, height: 2200), for: .mediaBox) }
             await handle(images: images, isPro: isPro)
