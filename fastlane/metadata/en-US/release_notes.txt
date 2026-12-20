@@ -1,5 +1,0 @@
-A new look, with full light and dark mode.
-- Reads many bill types: restaurants, cafes, supermarkets, VAT invoices, e-invoices (XML, PDF, QR), Grab, ShopeeFood, Be, handwritten bills and long bills across several photos.
-- Fairer splits: shipping split equally, VAT and service in proportion, rounding to 1,000 VND with the odd amount on the payer.
-- Balance widget, quick scan button and Lock Screen widget.
-- Choose Vietnamese or English inside the app.
