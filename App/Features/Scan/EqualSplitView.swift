@@ -13,6 +13,7 @@ struct EqualSplitView: View {
             VStack(spacing: Spacing.lg) {
                 totalCard
                 whoCard
+                RoundingToggle(draft: draft).card()
                 roundingNote
             }
             .padding(Spacing.lg)

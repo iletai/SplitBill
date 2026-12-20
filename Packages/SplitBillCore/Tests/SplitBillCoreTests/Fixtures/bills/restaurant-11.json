@@ -1,0 +1,81 @@
+{
+ "id": "restaurant-11",
+ "kind": "restaurant",
+ "style": "thermal",
+ "lines": [
+  "QUÁN NƯỚNG GÓC PHỐ",
+  "123 Nguyễn Trãi, P.2, Q.5, TP.HCM",
+  "ĐT: 028 3838 1234",
+  "MST: 0312345678",
+  "PHIẾU THANH TOÁN",
+  "Số HĐ: HD90769",
+  "Bàn: 13   Giờ vào: 19:50",
+  "----------------------------------------",
+  "Tên món         SL   Đ.Giá    T.Tiền",
+  "Mực chiên giòn           2  145.000  290.000",
+  "Lẩu thái hải sản",
+  "                     1  329.000  329.000",
+  "Canh chua cá               1  79.000  79.000",
+  "Rau nấm thập cẩm",
+  "                      2  69.000  138.000",
+  "Bò Mỹ thêm               2  129.000  258.000",
+  "Sườn nướng BBQ           2  159.000  318.000",
+  "Trà đá                      3  5.000  15.000",
+  "Bia Tiger bạc             9  32.000  288.000",
+  "----------------------------------------",
+  "Tạm tính:                      1.715.000",
+  "Giảm giá 15%:                   -257.250",
+  "TỔNG CỘNG:                    1.457.750đ",
+  "Tiền khách đưa:                1.500.000",
+  "Tiền thối lại:                    42.250",
+  "Wifi: lauphan123",
+  "Cảm ơn quý khách - Hẹn gặp lại!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Mực chiên giòn",
+    "qty": 2,
+    "price": 290000
+   },
+   {
+    "name": "Lẩu thái hải sản",
+    "qty": 1,
+    "price": 329000
+   },
+   {
+    "name": "Canh chua cá",
+    "qty": 1,
+    "price": 79000
+   },
+   {
+    "name": "Rau nấm thập cẩm",
+    "qty": 2,
+    "price": 138000
+   },
+   {
+    "name": "Bò Mỹ thêm",
+    "qty": 2,
+    "price": 258000
+   },
+   {
+    "name": "Sườn nướng BBQ",
+    "qty": 2,
+    "price": 318000
+   },
+   {
+    "name": "Trà đá",
+    "qty": 3,
+    "price": 15000
+   },
+   {
+    "name": "Bia Tiger bạc",
+    "qty": 9,
+    "price": 288000
+   }
+  ],
+  "total": 1457750,
+  "charges": -257250
+ },
+ "notes": ""
+}

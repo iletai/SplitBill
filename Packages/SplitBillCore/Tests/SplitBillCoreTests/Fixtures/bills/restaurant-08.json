@@ -1,0 +1,55 @@
+{
+ "id": "restaurant-08",
+ "kind": "restaurant",
+ "style": "thermal",
+ "lines": [
+  "NHÀ HÀNG LẨU PHAN",
+  "123 Nguyễn Trãi, P.2, Q.5, TP.HCM",
+  "ĐT: 028 3838 1234",
+  "MST: 0312345678",
+  "PHIẾU THANH TOÁN",
+  "Số HĐ: HD88718",
+  "Bàn: 3   Giờ vào: 19:47",
+  "----------------------------------------",
+  "Tên món         SL   Đ.Giá    T.Tiền",
+  "Mì xào hải sản             1  89.000  89.000",
+  "Gỏi cuốn tôm thịt          1  55.000  55.000",
+  "Bò Mỹ thêm               1  129.000  129.000",
+  "Trà đá                      4  5.000  20.000",
+  "----------------------------------------",
+  "Tạm tính:                        293.000",
+  "TỔNG CỘNG:                      293.000đ",
+  "(Giá đã bao gồm VAT 8%)",
+  "Tiền khách đưa:                  300.000",
+  "Tiền thối lại:                     7.000",
+  "Wifi: lauphan123",
+  "Cảm ơn quý khách - Hẹn gặp lại!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Mì xào hải sản",
+    "qty": 1,
+    "price": 89000
+   },
+   {
+    "name": "Gỏi cuốn tôm thịt",
+    "qty": 1,
+    "price": 55000
+   },
+   {
+    "name": "Bò Mỹ thêm",
+    "qty": 1,
+    "price": 129000
+   },
+   {
+    "name": "Trà đá",
+    "qty": 4,
+    "price": 20000
+   }
+  ],
+  "total": 293000,
+  "charges": 0
+ },
+ "notes": ""
+}

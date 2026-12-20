@@ -1,0 +1,40 @@
+{
+ "id": "handwritten-03",
+ "kind": "handwritten",
+ "style": "handwritten",
+ "lines": [
+  "Quán ốc",
+  "Bò tơ 2 480",
+  "Cơm cháy 60",
+  "Bia 20 400",
+  "Khăn 10",
+  "Tổng 950"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Bò tơ",
+    "qty": 2,
+    "price": 480000
+   },
+   {
+    "name": "Cơm cháy",
+    "qty": 1,
+    "price": 60000
+   },
+   {
+    "name": "Bia",
+    "qty": 20,
+    "price": 400000
+   },
+   {
+    "name": "Khăn",
+    "qty": 1,
+    "price": 10000
+   }
+  ],
+  "total": 950000,
+  "charges": 0
+ },
+ "notes": ""
+}

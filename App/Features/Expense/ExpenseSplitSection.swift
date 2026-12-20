@@ -12,6 +12,7 @@ struct ExpenseSplitSection: View {
             if draft.mode != .items {
                 ForEach(draft.people) { person in row(person) }
                 status
+                if draft.mode != .exact { RoundingToggle(draft: draft) }
             }
         }
         .card()

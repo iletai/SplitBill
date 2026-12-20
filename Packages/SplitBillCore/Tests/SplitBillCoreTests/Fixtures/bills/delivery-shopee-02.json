@@ -1,0 +1,47 @@
+{
+ "id": "delivery-shopee-02",
+ "kind": "delivery",
+ "style": "phone",
+ "lines": [
+  "ShopeeFood",
+  "Đơn hàng đã hoàn tất",
+  "Chi tiết đơn hàng",
+  "Cơm Tấm Phúc Lộc Thọ - Nguyễn Trãi",
+  "Bún bò Huế đặc biệt x3          195.000đ",
+  "  + Kem cheese                   45.000₫",
+  "Phở bò tái nạm x3               180.000đ",
+  "Cơm gà xối mỡ x2                100.000đ",
+  "  + Trân châu đen                20.000₫",
+  "Tạm tính (8 món)                540.000₫",
+  "Phí vận chuyển                   16.000₫",
+  "Phí dịch vụ                       2.000₫",
+  "Giảm giá phí vận chuyển         -15.000₫",
+  "Voucher từ Shop                 -20.000₫",
+  "Tổng cộng                       523.000₫",
+  "Thanh toán bằng ShopeePay",
+  "Tài xế: Nguyễn Văn B - 59X1-12345",
+  "Đặt lại"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Bún bò Huế đặc biệt",
+    "qty": 3,
+    "price": 240000
+   },
+   {
+    "name": "Phở bò tái nạm",
+    "qty": 3,
+    "price": 180000
+   },
+   {
+    "name": "Cơm gà xối mỡ",
+    "qty": 2,
+    "price": 120000
+   }
+  ],
+  "total": 523000,
+  "charges": -17000
+ },
+ "notes": ""
+}

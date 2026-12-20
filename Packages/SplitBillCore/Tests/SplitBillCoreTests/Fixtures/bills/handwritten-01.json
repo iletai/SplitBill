@@ -1,0 +1,40 @@
+{
+ "id": "handwritten-01",
+ "kind": "handwritten",
+ "style": "handwritten",
+ "lines": [
+  "Lẩu dê 404",
+  "Ốc hương xào bơ 150",
+  "Sò điệp nướng 120",
+  "Bia 10 200",
+  "Rau 20",
+  "Tổng 490"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Ốc hương xào bơ",
+    "qty": 1,
+    "price": 150000
+   },
+   {
+    "name": "Sò điệp nướng",
+    "qty": 1,
+    "price": 120000
+   },
+   {
+    "name": "Bia",
+    "qty": 10,
+    "price": 200000
+   },
+   {
+    "name": "Rau",
+    "qty": 1,
+    "price": 20000
+   }
+  ],
+  "total": 490000,
+  "charges": 0
+ },
+ "notes": ""
+}

@@ -1,0 +1,52 @@
+{
+ "id": "restaurant-07",
+ "kind": "restaurant",
+ "style": "thermal",
+ "lines": [
+  "BBQ GOGI HOUSE",
+  "123 Nguyễn Trãi, P.2, Q.5, TP.HCM",
+  "ĐT: 028 3838 1234",
+  "MST: 0312345678",
+  "PHIẾU THANH TOÁN",
+  "Số HĐ: HD79633",
+  "Bàn: 27   Giờ vào: 19:20",
+  "----------------------------------------",
+  "Tên món         SL   Đ.Giá    T.Tiền",
+  "Lòng bò nướng x2 198k",
+  "Gỏi cuốn tôm thịt x2 110k",
+  "Đậu hũ chiên 45k",
+  "Pepsi 25k",
+  "----------------------------------------",
+  "Tạm tính:                        378.000",
+  "TỔNG CỘNG:                      378.000đ",
+  "Wifi: lauphan123",
+  "Cảm ơn quý khách - Hẹn gặp lại!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Lòng bò nướng",
+    "qty": 2,
+    "price": 198000
+   },
+   {
+    "name": "Gỏi cuốn tôm thịt",
+    "qty": 2,
+    "price": 110000
+   },
+   {
+    "name": "Đậu hũ chiên",
+    "qty": 1,
+    "price": 45000
+   },
+   {
+    "name": "Pepsi",
+    "qty": 1,
+    "price": 25000
+   }
+  ],
+  "total": 378000,
+  "charges": 0
+ },
+ "notes": ""
+}

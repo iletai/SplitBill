@@ -131,6 +131,8 @@ struct ExpensePayload: Codable, Sendable {
     var participants: [Participant] = []
     var items: [ReceiptLine] = []
     var charges: [Charge] = []
+    /// Rounding step the bill was split with (nil = exact, also for bills saved before rounding existed).
+    var roundingStep: Decimal?
 }
 
 extension ExpensePayload {

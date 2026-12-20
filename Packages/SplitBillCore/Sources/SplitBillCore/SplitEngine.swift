@@ -34,7 +34,27 @@ public struct ReceiptLine: Hashable, Sendable, Codable, Identifiable {
     }
 }
 
-public enum ChargeKind: String, Codable, Sendable { case tax, service, tip, discount }
+public enum ChargeKind: String, Codable, Sendable, CaseIterable {
+    case tax, service, tip, discount
+    /// Delivery / shipping fee: one per order, so split equally by default.
+    case shipping
+    /// Platform, packaging or small-order fee: one per order, split equally by default.
+    case fee
+
+    /// How a charge of this kind is shared when the bill does not say otherwise.
+    public var defaultAllocation: ChargeAllocation {
+        switch self {
+        case .tax, .service, .discount: .proportional
+        case .tip, .shipping, .fee: .equal
+        }
+    }
+}
+
+/// Who carries a charge: in proportion to what each person ate (VAT, service, a food discount) or equally per person
+/// (delivery fee, platform fee, a delivery discount). Equal still respects household weights.
+public enum ChargeAllocation: String, Codable, Sendable, CaseIterable {
+    case proportional, equal
+}
 
 public enum ChargeValue: Hashable, Sendable, Codable {
     case percent(Decimal)
@@ -44,11 +64,16 @@ public enum ChargeValue: Hashable, Sendable, Codable {
 public struct Charge: Hashable, Sendable, Codable {
     public var kind: ChargeKind
     public var value: ChargeValue
+    /// nil = the kind's default (older saved expenses have none and keep their proportional split).
+    public var allocation: ChargeAllocation?
 
-    public init(kind: ChargeKind, value: ChargeValue) {
+    public init(kind: ChargeKind, value: ChargeValue, allocation: ChargeAllocation? = nil) {
         self.kind = kind
         self.value = value
+        self.allocation = allocation
     }
+
+    public var effectiveAllocation: ChargeAllocation { allocation ?? kind.defaultAllocation }
 }
 
 public struct SplitRequest: Sendable {
@@ -61,9 +86,14 @@ public struct SplitRequest: Sendable {
     public var values: [PersonID: Decimal]
     public var items: [ReceiptLine]
     public var charges: [Charge]
+    /// Round each share to this step (e.g. 1.000 VND); nil = the currency unit. The leftover goes to `roundingTarget`.
+    public var roundingStep: Decimal?
+    /// Who absorbs the rounding leftover (usually whoever paid); nil = the largest remainders, as before.
+    public var roundingTarget: PersonID?
 
     public init(total: Decimal = 0, currency: Currency, mode: SplitMode, participants: [Participant],
-                values: [PersonID: Decimal] = [:], items: [ReceiptLine] = [], charges: [Charge] = []) {
+                values: [PersonID: Decimal] = [:], items: [ReceiptLine] = [], charges: [Charge] = [],
+                roundingStep: Decimal? = nil, roundingTarget: PersonID? = nil) {
         self.total = total
         self.currency = currency
         self.mode = mode
@@ -71,6 +101,8 @@ public struct SplitRequest: Sendable {
         self.values = values
         self.items = items
         self.charges = charges
+        self.roundingStep = roundingStep
+        self.roundingTarget = roundingTarget
     }
 }
 
@@ -100,13 +132,52 @@ public enum SplitEngine {
         guard !request.participants.isEmpty else {
             return SplitResult(shares: [:], total: request.total, remaining: request.total, issues: [.noParticipants])
         }
+        let result: SplitResult
         switch request.mode {
-        case .equal: return weighted(request, weights: request.participants.map(\.weight))
-        case .shares: return weighted(request, weights: request.participants.map { request.values[$0.id] ?? 0 })
-        case .percent: return percent(request)
+        case .equal: result = weighted(request, weights: request.participants.map(\.weight))
+        case .shares: result = weighted(request, weights: request.participants.map { request.values[$0.id] ?? 0 })
+        case .percent: result = percent(request)
         case .exact: return exact(request)
-        case .items: return items(request)
+        case .items: result = items(request)
         }
+        return rounded(result, request: request)
+    }
+
+    /// Rounds every share to `roundingStep` while keeping the sum: everyone but the target is rounded to the nearest step,
+    /// the target takes what is left. Without a target the step is spread by largest remainder and the odd units go to the
+    /// biggest share. Shares that would turn negative are left exact.
+    static func rounded(_ result: SplitResult, request: SplitRequest) -> SplitResult {
+        guard let step = request.roundingStep, step > request.currency.unit, !result.shares.isEmpty else { return result }
+        let ids = request.participants.map(\.id).filter { result.shares[$0] != nil }
+        let distributed = ids.reduce(Decimal(0)) { $0 + (result.shares[$1] ?? 0) }
+        var shares = result.shares
+        func nearest(_ value: Decimal) -> Decimal {
+            var units = value / step
+            var whole = Decimal()
+            NSDecimalRound(&whole, &units, 0, .plain)
+            return whole * step
+        }
+        if let target = request.roundingTarget, ids.contains(target) {
+            var others: Decimal = 0
+            for id in ids where id != target {
+                let value = nearest(shares[id] ?? 0)
+                shares[id] = value
+                others += value
+            }
+            shares[target] = distributed - others
+            if (shares[target] ?? 0) < 0 { return result }
+        } else {
+            var units = distributed / step
+            var wholeUnits = Decimal()
+            NSDecimalRound(&wholeUnits, &units, 0, .down)
+            let steps = Allocator.allocate(wholeUnits * step, weights: ids.map { max(shares[$0] ?? 0, 0) }, unit: step)
+            let leftover = distributed - steps.reduce(0, +)
+            for (id, value) in zip(ids, steps) { shares[id] = value }
+            if let biggest = ids.max(by: { (shares[$0] ?? 0) < (shares[$1] ?? 0) }) { shares[biggest, default: 0] += leftover }
+        }
+        var copy = result
+        copy.shares = shares
+        return copy
     }
 
     private static func weighted(_ request: SplitRequest, weights: [Decimal]) -> SplitResult {
@@ -134,13 +205,15 @@ public enum SplitEngine {
                            issues: remaining == 0 ? [] : [.exactRemaining(remaining)])
     }
 
-    /// Items: each line is allocated by its assignee shares; then the grand total (items plus tax, service,
-    /// tip, minus discount) is allocated once, weighted by each person's item subtotal, so charges are
-    /// proportional and per-person totals sum exactly to the bill.
+    /// Items: each line is allocated by its assignee shares. Proportional charges (VAT, service, food discounts) ride on
+    /// each person's item subtotal; equal charges (delivery, platform fee, tip, delivery discounts) are split per person
+    /// among those who had something. Per-person totals always sum exactly to the bill.
     private static func items(_ request: SplitRequest) -> SplitResult {
         let currency = request.currency
         let subtotal = request.items.reduce(0) { $0 + currency.round($1.price) }
         let grandTotal = subtotal + chargesTotal(request.charges, subtotal: subtotal, currency: currency)
+        let equalPart = equalChargesTotal(request.charges, subtotal: subtotal, currency: currency)
+        let proportionalTotal = grandTotal - equalPart
 
         var (personSubtotal, unassigned) = itemSubtotals(request)
         let ids = request.participants.map(\.id)
@@ -156,11 +229,22 @@ public enum SplitEngine {
                                total: grandTotal, remaining: grandTotal, issues: issues)
         }
         // Charges scale with what is assigned so far, so the live tray stays meaningful while items are missing.
-        let assignedGrand = unassigned == 0 ? grandTotal : currency.round(grandTotal * assignedSubtotal / max(subtotal, 1))
-        let amounts = Allocator.allocate(assignedGrand, weights: ids.map { personSubtotal[$0] ?? 0 }, currency: currency)
-        let shares = Dictionary(uniqueKeysWithValues: zip(ids, amounts))
+        let fraction = unassigned == 0 ? Decimal(1) : assignedSubtotal / max(subtotal, 1)
+        let proportional = unassigned == 0 ? proportionalTotal : currency.round(proportionalTotal * fraction)
+        let equal = unassigned == 0 ? equalPart : currency.round(equalPart * fraction)
+        let eaters = request.participants.filter { (personSubtotal[$0.id] ?? 0) > 0 }
+        let proportionalAmounts = Allocator.allocate(proportional, weights: ids.map { personSubtotal[$0] ?? 0 }, currency: currency)
+        let equalAmounts = Allocator.allocate(equal, weights: eaters.map(\.weight), currency: currency)
+        var shares = Dictionary(uniqueKeysWithValues: zip(ids, proportionalAmounts))
+        for (person, amount) in zip(eaters, equalAmounts) { shares[person.id, default: 0] += amount }
+        let distributed = shares.values.reduce(0, +)
         let issues: [SplitIssue] = unassigned > 0 ? [.unassignedItems(count: unassigned)] : []
-        return SplitResult(shares: shares, total: grandTotal, remaining: grandTotal - amounts.reduce(0, +), issues: issues)
+        return SplitResult(shares: shares, total: grandTotal, remaining: grandTotal - distributed, issues: issues)
+    }
+
+    /// Signed sum of the charges shared equally (a delivery discount is negative).
+    public static func equalChargesTotal(_ charges: [Charge], subtotal: Decimal, currency: Currency) -> Decimal {
+        chargesTotal(charges.filter { $0.effectiveAllocation == .equal }, subtotal: subtotal, currency: currency, clamp: false)
     }
 
     /// What each person's own items add up to (shared items split by assignee shares) and how many items nobody has.
@@ -211,7 +295,7 @@ public enum SplitEngine {
 
     /// Signed sum of the charges (discount negative). Percent charges apply to the item subtotal.
     /// The sum never goes below `-subtotal`: a discount cannot make the bill negative.
-    public static func chargesTotal(_ charges: [Charge], subtotal: Decimal, currency: Currency) -> Decimal {
+    public static func chargesTotal(_ charges: [Charge], subtotal: Decimal, currency: Currency, clamp: Bool = true) -> Decimal {
         let sum = charges.reduce(Decimal(0)) { running, charge in
             let amount: Decimal
             switch charge.value {
@@ -220,6 +304,6 @@ public enum SplitEngine {
             }
             return running + (charge.kind == .discount ? -amount : amount)
         }
-        return max(sum, -max(subtotal, 0))
+        return clamp ? max(sum, -max(subtotal, 0)) : sum
     }
 }

@@ -1,0 +1,56 @@
+{
+ "id": "cafe-01",
+ "kind": "cafe",
+ "style": "thermal",
+ "lines": [
+  "HIGHLANDS COFFEE",
+  "Số 5 Hai Bà Trưng, Q.1",
+  "PHIẾU THANH TOÁN",
+  "Order #281  20/12/2026 09:21",
+  "----------------------------------------",
+  "2 Bánh croissant                  78,000",
+  "  - Nhiều đá",
+  "  + Kem cheese                    30,000",
+  "3 Bánh tiramisu                  135,000",
+  "  + Trân châu đen                 30,000",
+  "3 Bạc xỉu đá (L)                 177,000",
+  "----------------------------------------",
+  "Cộng tiền hàng:                  450,000",
+  "VAT 8%:                           36,000",
+  "Tổng cộng:                       486,000",
+  "Thanh toán: Momo",
+  "Cảm ơn bạn!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Bánh croissant",
+    "qty": 2,
+    "price": 78000
+   },
+   {
+    "name": "Kem cheese",
+    "qty": 1,
+    "price": 30000
+   },
+   {
+    "name": "Bánh tiramisu",
+    "qty": 3,
+    "price": 135000
+   },
+   {
+    "name": "Trân châu đen",
+    "qty": 1,
+    "price": 30000
+   },
+   {
+    "name": "Bạc xỉu đá (L)",
+    "qty": 3,
+    "price": 177000
+   }
+  ],
+  "total": 486000,
+  "charges": 36000
+ },
+ "notes": ""
+}

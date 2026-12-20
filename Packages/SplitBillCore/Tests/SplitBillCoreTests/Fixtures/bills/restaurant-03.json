@@ -1,0 +1,56 @@
+{
+ "id": "restaurant-03",
+ "kind": "restaurant",
+ "style": "thermal",
+ "lines": [
+  "QUÁN ỐC CÔ BA",
+  "123 Nguyễn Trãi, P.2, Q.5, TP.HCM",
+  "ĐT: 028 3838 1234",
+  "MST: 0312345678",
+  "PHIẾU THANH TOÁN",
+  "Số HĐ: HD35059",
+  "Bàn: 7   Giờ vào: 19:30",
+  "----------------------------------------",
+  "Tên món         SL   Đ.Giá    T.Tiền",
+  "Lẩu bò nhúng giấm        1  459,000  459,000",
+  "Nghêu hấp sả               1  95,000  95,000",
+  "Chả giò                   2  60,000  120,000",
+  "Coca Cola                  1  25,000  25,000",
+  "----------------------------------------",
+  "Tạm tính:                        699,000",
+  "Giảm giá 10%:                    -69,900",
+  "VAT 8%:                           50,328",
+  "TỔNG CỘNG:                      679,428đ",
+  "Tiền khách đưa:                  700,000",
+  "Tiền thối lại:                    20,572",
+  "Wifi: lauphan123",
+  "Cảm ơn quý khách - Hẹn gặp lại!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Lẩu bò nhúng giấm",
+    "qty": 1,
+    "price": 459000
+   },
+   {
+    "name": "Nghêu hấp sả",
+    "qty": 1,
+    "price": 95000
+   },
+   {
+    "name": "Chả giò",
+    "qty": 2,
+    "price": 120000
+   },
+   {
+    "name": "Coca Cola",
+    "qty": 1,
+    "price": 25000
+   }
+  ],
+  "total": 679428,
+  "charges": -19572
+ },
+ "notes": ""
+}

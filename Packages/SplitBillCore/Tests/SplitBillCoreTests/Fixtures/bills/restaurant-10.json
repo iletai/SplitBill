@@ -1,0 +1,72 @@
+{
+ "id": "restaurant-10",
+ "kind": "restaurant",
+ "style": "thermal",
+ "lines": [
+  "NHA HANG SEN VANG",
+  "123 Nguyen Trai, P.2, Q.5, TP.HCM",
+  "DT: 028 3838 1234",
+  "MST: 0312345678",
+  "PHIEU THANH TOAN",
+  "So HD: HD40138",
+  "Ban: 3   Gio vao: 19:43",
+  "----------------------------------------",
+  "1 Rau nam thap cam                69,000",
+  "1 Cha gio                         60,000",
+  "2 Lau thai hai san               658,000",
+  "1 Ca loc nuong trui              220,000",
+  "12 Bia Sai Gon xanh              264,000",
+  "8 Bia Heineken                   280,000",
+  "1 Nuoc suoi                       15,000",
+  "----------------------------------------",
+  "Tam tinh:                      1,566,000",
+  "VAT 8%:                          125,280",
+  "TONG CONG:                    1,691,280d",
+  "Tien khach dua:                1,700,000",
+  "Tien thoi lai:                     8,720",
+  "Wifi: lauphan123",
+  "Cam on quy khach - Hen gap lai!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Rau nam thap cam",
+    "qty": 1,
+    "price": 69000
+   },
+   {
+    "name": "Cha gio",
+    "qty": 1,
+    "price": 60000
+   },
+   {
+    "name": "Lau thai hai san",
+    "qty": 2,
+    "price": 658000
+   },
+   {
+    "name": "Ca loc nuong trui",
+    "qty": 1,
+    "price": 220000
+   },
+   {
+    "name": "Bia Sai Gon xanh",
+    "qty": 12,
+    "price": 264000
+   },
+   {
+    "name": "Bia Heineken",
+    "qty": 8,
+    "price": 280000
+   },
+   {
+    "name": "Nuoc suoi",
+    "qty": 1,
+    "price": 15000
+   }
+  ],
+  "total": 1691280,
+  "charges": 125280
+ },
+ "notes": ""
+}

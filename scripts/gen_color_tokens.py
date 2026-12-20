@@ -14,22 +14,24 @@ def rgba(hexval, alpha=1.0):
 
 # name: (light, dark) as hex or (hex, alpha)
 TOKENS = {
-    "Canvas": ("#FFF6E9", "#120E24"), "CanvasElevated": ("#FFFFFF", "#241C42"),
-    "Surface": ("#FFFFFF", "#1C1636"), "SurfaceWarm": ("#FFE7C2", "#2E2350"),
-    "Ink": ("#2A1A12", "#FFF4E2"), "InkSecondary": ("#6B5446", "#C9BBD9"), "InkMeta": ("#7A6457", "#8E80A8"),
-    "Lantern": ("#FFB547", "#FFB547"), "LanternInk": ("#A34B06", "#FFB547"), "LanternOn": ("#2A1A12", "#1A0F05"),
-    "Lantern0": ("#FFC56B", "#FFC56B"), "Lantern1": ("#FF8A3D", "#FF8A3D"), "Lantern2": ("#E8452F", "#E8452F"),
-    "Owe": ("#B8301E", "#FF6B5E"), "Owed": ("#0B7356", "#3FD9A6"),
-    "Sky": ("#2F7FD1", "#6FB8FF"), "Plum": ("#7B4FD6", "#B98CFF"),
-    "Person1": ("#FFB547", "#FFB547"), "Person2": ("#FF6B5E", "#FF6B5E"), "Person3": ("#3FD9A6", "#3FD9A6"),
-    "Person4": ("#6FB8FF", "#6FB8FF"), "Person5": ("#B98CFF", "#B98CFF"), "Person6": ("#FF8FB8", "#FF8FB8"),
-    "PersonInk": ("#2A1A12", "#2A1A12"),
-    "GlowTop": ("#FFE2B0", "#3A2A5E"),
-    "ReceiptPaper": ("#FFFDF7", "#FFF4E2"), "ReceiptInk": ("#2A1A12", "#2A1A12"),
-    "Fill1": (("#2A1A12", 0.06), ("#FFF4E2", 0.06)), "Fill2": (("#2A1A12", 0.10), ("#FFF4E2", 0.10)),
-    "Border": (("#2A1A12", 0.14), ("#FFF4E2", 0.14)), "BorderSoft": (("#2A1A12", 0.08), ("#FFF4E2", 0.08)),
-    "Scrim": (("#2A1A12", 0.45), ("#000000", 0.55)),
-    "AccentColor": ("#A34B06", "#FFB547"),
+    # 2026-12 redesign: quiet neutral ground, one green accent, money colours that pass 4.5:1 in both modes.
+    "Canvas": ("#F5F6F8", "#0B0F14"), "CanvasElevated": ("#FFFFFF", "#151B23"),
+    "Surface": ("#FFFFFF", "#151B23"), "SurfaceWarm": ("#E8F5EF", "#12382C"),
+    "Ink": ("#101828", "#F2F4F7"), "InkSecondary": ("#475467", "#C3C9D3"), "InkMeta": ("#5B6474", "#98A2B3"),
+    "Lantern": ("#0E7C5A", "#32D583"), "LanternInk": ("#0E7C5A", "#32D583"), "LanternOn": ("#FFFFFF", "#05231A"),
+    "Lantern0": ("#12A273", "#2BC07E"), "Lantern1": ("#0E7C5A", "#16956A"), "Lantern2": ("#095C43", "#0E7C5A"),
+    "Owe": ("#B42318", "#F97066"), "Owed": ("#0E7C5A", "#32D583"),
+    "Warn": ("#B54708", "#FDB022"), "WarnFill": ("#FFFAEB", "#3A2A12"),
+    "Sky": ("#2563EB", "#84ADFF"), "Plum": ("#6941C6", "#B692F6"),
+    "Person1": ("#D1FADF", "#D1FADF"), "Person2": ("#D1E9FF", "#D1E9FF"), "Person3": ("#FCE7F6", "#FCE7F6"),
+    "Person4": ("#FEF0C7", "#FEF0C7"), "Person5": ("#EBE9FE", "#EBE9FE"), "Person6": ("#FEE4E2", "#FEE4E2"),
+    "PersonInk": ("#101828", "#101828"),
+    "GlowTop": ("#F5F6F8", "#0B0F14"),
+    "ReceiptPaper": ("#FFFDF7", "#F4F1EA"), "ReceiptInk": ("#2A2A2A", "#2A2A2A"),
+    "Fill1": (("#101828", 0.05), ("#F2F4F7", 0.07)), "Fill2": (("#101828", 0.09), ("#F2F4F7", 0.12)),
+    "Border": (("#101828", 0.14), ("#F2F4F7", 0.16)), "BorderSoft": (("#101828", 0.08), ("#F2F4F7", 0.09)),
+    "Scrim": (("#101828", 0.45), ("#000000", 0.55)),
+    "AccentColor": ("#0E7C5A", "#32D583"),
 }
 
 def spec(value):

@@ -1,4 +1,5 @@
 import BaseNavigationStack
+import SwiftData
 import SwiftUI
 
 enum MainTab: Int, CaseIterable, Hashable {
@@ -28,10 +29,18 @@ struct MainTabView: View {
             selection = .groups
             switch action {
             case .addExpense(let group): _ = routers[MainTab.groups.rawValue].present(sheet: .expenseNew(group))
+            case .scan(let group): scan(group)
             case .join(let code): join(code)
             }
             deepLinks.pending = nil
         }
+    }
+
+    /// The widget's Scan button: the group it names, else the newest group.
+    private func scan(_ id: UUID?) {
+        let groups = (try? context.fetch(FetchDescriptor<SplitGroup>(sortBy: [SortDescriptor(\.createdAt, order: .reverse)]))) ?? []
+        guard let group = groups.first(where: { $0.id == id }) ?? groups.first else { return }
+        _ = routers[MainTab.groups.rawValue].present(cover: .scan(group.id))
     }
 
     private func join(_ code: String) {

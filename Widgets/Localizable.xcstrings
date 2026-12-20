@@ -17,6 +17,22 @@
         }
       }
     },
+    "widget.brand": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SplitBill"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia Bill"
+          }
+        }
+      }
+    },
     "widget.description": {
       "localizations": {
         "en": {
@@ -49,6 +65,86 @@
         }
       }
     },
+    "widget.lock.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you are owed across groups; tap to scan a bill."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số tiền được nhận ở mọi nhóm; chạm để quét bill."
+          }
+        }
+      }
+    },
+    "widget.lock.name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balance"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số dư"
+          }
+        }
+      }
+    },
+    "widget.lock.open": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "chưa trả"
+          }
+        }
+      }
+    },
+    "widget.lock.tap": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to scan"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạm để quét"
+          }
+        }
+      }
+    },
+    "widget.lock.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SplitBill"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia Bill"
+          }
+        }
+      }
+    },
     "widget.name": {
       "localizations": {
         "en": {
@@ -76,7 +172,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bạn cần trả"
+            "value": "Bạn nợ"
           }
         }
       }
@@ -86,13 +182,77 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You are owed"
+            "value": "To receive"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bạn được nhận"
+            "value": "Được nhận"
+          }
+        }
+      }
+    },
+    "widget.scan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan bill"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quét bill"
+          }
+        }
+      }
+    },
+    "widget.scan.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens SplitBill's bill scanner in one tap."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở màn quét bill chỉ với một chạm."
+          }
+        }
+      }
+    },
+    "widget.scan.name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan a bill"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quét bill"
+          }
+        }
+      }
+    },
+    "widget.scan.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the camera"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở thẳng camera"
           }
         }
       }

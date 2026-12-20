@@ -79,6 +79,7 @@ struct AssignItemsView: View {
                     .accessibilityIdentifier("assign.done")
             }
             Text("assign.includes").font(.caption).foregroundStyle(Color(.inkMeta))
+            RoundingToggle(draft: draft)
             if typeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: Spacing.sm) { ForEach(draft.people) { trayRow($0, shares) } }
             } else {

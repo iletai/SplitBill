@@ -1,0 +1,74 @@
+{
+ "id": "mart-03",
+ "kind": "supermarket",
+ "style": "thermal",
+ "lines": [
+  "CO.OPMART CỐNG QUỲNH",
+  "Đ/c: 45 Nguyễn Huệ, Q.1",
+  "MST: 0104918404-123",
+  "HÓA ĐƠN BÁN LẺ",
+  "20/12/2026 18:40  Quầy 03  NV: 0123",
+  "Mặt hàng        SL   Đ.Giá     T.Tiền",
+  "----------------------------------------",
+  "8934673573112 Nước mắm Nam Ngư 500ml",
+  "                      5  32.500  162.500",
+  "KM giảm 10%                      -16.200",
+  "8934588012112 Sữa tươi TH true milk 1L",
+  "                       2  35.900  71.800",
+  "KM giảm 10%                       -7.200",
+  "8938505974101 Trứng gà Ba Huân hộp 10",
+  "                       1  33.000  33.000",
+  "8936017364110 Bánh Oreo socola 133g",
+  "                      4  25.900  103.600",
+  "8934822101012 Giấy vệ sinh Pulppy 10 cuộn",
+  "                      3  68.000  204.000",
+  "KM giảm 10%                      -20.400",
+  "8936036021230 Dầu ăn Neptune 1L",
+  "                      2  59.000  118.000",
+  "KM giảm 10%                      -11.800",
+  "----------------------------------------",
+  "Tổng tiền hàng:                  692.900",
+  "Tổng thanh toán:                 637.300",
+  "Tiền mặt:                        500.000",
+  "Tiền thừa:                      -137.300",
+  "Điểm tích lũy: 12",
+  "Cảm ơn quý khách"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Nước mắm Nam Ngư 500ml",
+    "qty": 5,
+    "price": 162500
+   },
+   {
+    "name": "Sữa tươi TH true milk 1L",
+    "qty": 2,
+    "price": 71800
+   },
+   {
+    "name": "Trứng gà Ba Huân hộp 10",
+    "qty": 1,
+    "price": 33000
+   },
+   {
+    "name": "Bánh Oreo socola 133g",
+    "qty": 4,
+    "price": 103600
+   },
+   {
+    "name": "Giấy vệ sinh Pulppy 10 cuộn",
+    "qty": 3,
+    "price": 204000
+   },
+   {
+    "name": "Dầu ăn Neptune 1L",
+    "qty": 2,
+    "price": 118000
+   }
+  ],
+  "total": 637300,
+  "charges": -55600
+ },
+ "notes": ""
+}

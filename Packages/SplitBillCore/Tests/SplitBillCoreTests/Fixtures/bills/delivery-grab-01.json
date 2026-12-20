@@ -1,0 +1,48 @@
+{
+ "id": "delivery-grab-01",
+ "kind": "delivery",
+ "style": "phone",
+ "lines": [
+  "GrabFood",
+  "Đơn hàng đã giao",
+  "Tóm tắt đơn hàng",
+  "Bún Bò Huế O Xuân",
+  "3x Trà đào cam sả               117.000₫",
+  "  Ít cay",
+  "2x Mì cay hải sản cấp 2         138.000₫",
+  "  Ít cay",
+  "2x Cơm tấm sườn bì chả          110.000₫",
+  "  + Trân châu đen                20.000₫",
+  "Tạm tính (7 món)                385.000₫",
+  "Phí giao hàng                    22.000₫",
+  "Phí áp dụng                       3.000₫",
+  "Giảm phí giao hàng              -15.000₫",
+  "Khuyến mãi                      -20.000₫",
+  "Tổng cộng                       375.000₫",
+  "Thanh toán bằng GrabPay by Moca",
+  "Tài xế: Nguyễn Văn B - 59X1-12345",
+  "Đặt lại"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Trà đào cam sả",
+    "qty": 3,
+    "price": 117000
+   },
+   {
+    "name": "Mì cay hải sản cấp 2",
+    "qty": 2,
+    "price": 138000
+   },
+   {
+    "name": "Cơm tấm sườn bì chả",
+    "qty": 2,
+    "price": 130000
+   }
+  ],
+  "total": 375000,
+  "charges": -10000
+ },
+ "notes": ""
+}
