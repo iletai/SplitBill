@@ -41,10 +41,23 @@ public enum BillReader {
                 + receipt.items.count * 10 - flagged * 20
             if score > best?.score ?? Int.min { best = Candidate(kind: kind, receipt: receipt, score: score) }
         }
-        let chosen = best ?? Candidate(kind: .restaurant, receipt: ReceiptParser.parse(lines: lines), score: 0)
+        var chosen = best ?? Candidate(kind: .restaurant, receipt: ReceiptParser.parse(lines: lines), score: 0)
+        if !chosen.receipt.reconciles, let repaired = repaired(lines: lines, kind: chosen.kind) {
+            chosen = Candidate(kind: chosen.kind, receipt: repaired, score: chosen.score)
+        }
         let kind = hint == .eInvoice || guess.kind == .eInvoice ? .eInvoice : chosen.kind
         return finish(chosen.receipt, kind: kind, platform: chosen.kind == .delivery ? guess.platform ?? BillClassifier.platform(TextFold.padded(lines.joined(separator: " "))) : nil,
                       lines: lines, paymentQR: paymentQR)
+    }
+
+    /// Names and amounts paired one row off (tilted photo): the first re-pairing that adds up, with the most items.
+    static func repaired(lines: [String], kind: BillKind) -> ParsedReceipt? {
+        var best: ParsedReceipt?
+        for variant in RowRepair.variants(lines) {
+            guard let receipt = receipt(for: kind, lines: variant), receipt.reconciles, receipt.printedTotal != nil else { continue }
+            if receipt.items.count > best?.items.count ?? 0 { best = receipt }
+        }
+        return best
     }
 
     /// An e-invoice XML file: exact, no guessing.

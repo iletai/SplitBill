@@ -92,3 +92,37 @@ struct LongBillTests {
         #expect(LongBill.merge([["Lẩu 100.000", "-----"], ["-----", "Bia 20.000"]]).count == 4)
     }
 }
+
+/// Rows Vision really produced from tilted photos in the scan lab, where names and amounts came out one row apart.
+struct RowRepairTests {
+    @Test func dishesShiftedOneRowDown() {
+        let lines = ["BIA HƠI HÀ NỘI 68", "PHIẾU THANH TOÁN", "Tên món SL Đ. Gia T. Tiền", "2 159.000 318.000", "Sườn nướng BBQ 1 60.000 60.000",
+                     "Chả giò 99.000 99.000", "Lòng bò nướng 1 95.000 95.000", "Nghêu hấp sả 23 35.000 805.000", "Bia Heineken", "1.377.000",
+                     "Tạm tính: 137.700", "VAT 10%:", "TỔNG CỘNG: 1.514.700d", "Tiền khách đưa: 1.600.000", "85.300", "Tiền thối lại:"]
+        let reading = BillReader.read(lines: lines)
+        #expect(reading.reconciles)
+        #expect(reading.items.map(\.price) == [318_000, 60_000, 99_000, 95_000, 805_000])
+        #expect(reading.items.first?.name == "Sườn nướng BBQ")
+    }
+
+    @Test func totalsShiftedOneRowUp() {
+        let lines = ["CO.OPMART", "8934673573112 Nước mắm Nam Ngư 500ml", "5 32.500 162.500", "8936017364110 Bánh Oreo socola 133g", "4 25.900 103.600",
+                     "Tổng tiền hàng: 266.100", "266.100", "Tổng thanh toán: 300.000", "Tiền mặt: 33.900", "Tiền thừa:"]
+        let reading = BillReader.read(lines: lines)
+        #expect(reading.printedTotal == 266_100)
+        #expect(reading.reconciles)
+    }
+
+    @Test func toppingPriceOnTheNextRow() {
+        let lines = ["ShopeeFood", "Chi tiết đơn hàng", "Bún bò Huế đặc biệt x3 195.000đ", "+ Kem cheese", "45.000đ", "Phở bò tái nạm x3 180.000đ",
+                     "Tạm tính (6 món) 420.000đ", "Phí vận chuyển 16.000đ", "Giảm giá phí vận chuyển -15.000đ", "Tổng cộng 421.000đ"]
+        let reading = BillReader.read(lines: lines)
+        #expect(reading.kind == .delivery)
+        #expect(reading.items.map(\.price) == [240_000, 180_000])
+        #expect(reading.reconciles)
+    }
+
+    @Test func aBillThatAddsUpIsLeftAlone() {
+        #expect(BillReader.repaired(lines: ["Phở 65.000", "Tổng cộng 65.000"], kind: .restaurant)?.items.count ?? 1 == 1)
+    }
+}

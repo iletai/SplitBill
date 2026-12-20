@@ -13,6 +13,10 @@ public enum DeliveryParser {
         case total(Decimal)
         case noise
         case text(String)
+
+        var isBareAddOn: Bool {
+            if case .addOn(_, .none) = self { true } else { false }
+        }
     }
 
     static let shippingWords = ["phi giao hang", "phi van chuyen", "phi ship", "cuoc giao hang", "phi giao", "delivery fee", "shipping"]
@@ -34,6 +38,8 @@ public enum DeliveryParser {
         var lastItem: Int?
         var pendingItem: (qty: Decimal, name: String)?
         var sawItem = false
+        /// "+ Kem cheese" read without its price, which Vision put on the next row.
+        var bareAddOn = false
 
         /// Add-ons and options only belong to a dish while the fee block has not started.
         var inItemArea: Bool { receipt.charges.isEmpty && receipt.subtotal == nil && receipt.printedTotal == nil }
@@ -47,8 +53,11 @@ public enum DeliveryParser {
         }
 
         mutating func addPrice(_ amount: Decimal) {
-            guard let pending = pendingItem else { return }
-            addItem(qty: pending.qty, name: pending.name, amount: amount)
+            if let pending = pendingItem {
+                addItem(qty: pending.qty, name: pending.name, amount: amount)
+            } else if bareAddOn, let index = lastItem, inItemArea {
+                receipt.items[index].price += amount
+            }
         }
 
         mutating func addNote(_ name: String, amount: Decimal?) {
@@ -57,12 +66,17 @@ public enum DeliveryParser {
             receipt.items[index].name = DeliveryParser.appendNote(receipt.items[index].name, note: name)
         }
 
+        mutating func addOption(_ name: String) {
+            if name.count <= 40, DeliveryParser.isOption(name) { addNote(name, amount: nil) }
+        }
+
         mutating func apply(_ line: Line) {
+            defer { bareAddOn = line.isBareAddOn }
             switch line {
             case .item(let qty, let name, let amount): addItem(qty: qty, name: name, amount: amount)
             case .lonePrice(let amount): addPrice(amount)
             case .addOn(let name, let amount): addNote(name, amount: amount)
-            case .text(let name): if name.count <= 40, DeliveryParser.isOption(name) { addNote(name, amount: nil) }
+            case .text(let name): addOption(name)
             case .subtotal(let amount): receipt.subtotal = amount
             case .charge(let charge): receipt.charges.append(charge)
             // The first "Tổng" after the fees wins; later "Thanh toán 57.000" lines repeat it.
