@@ -5,13 +5,19 @@ public enum Allocator {
     /// Floors each exact share to the currency unit, then hands the leftover units to the largest
     /// fractional remainders (ties: lowest index). Zero weights never receive anything.
     public static func allocate(_ total: Decimal, weights: [Decimal], currency: Currency) -> [Decimal] {
+        allocate(currency.round(total), weights: weights, unit: currency.unit)
+    }
+
+    /// Same, in steps of `unit` (e.g. 1.000 VND). `total` should be a whole number of steps; any part below one step is dropped.
+    public static func allocate(_ total: Decimal, weights: [Decimal], unit: Decimal) -> [Decimal] {
         let positive = weights.map { max($0, 0) }
         let weightSum = positive.reduce(0, +)
         guard !weights.isEmpty, weightSum > 0 else { return weights.map { _ in 0 } }
 
         let sign: Decimal = total < 0 ? -1 : 1
-        let unit = currency.unit
-        let totalUnits = currency.round(abs(total)) / unit
+        var exactUnits = abs(total) / unit
+        var totalUnits = Decimal()
+        NSDecimalRound(&totalUnits, &exactUnits, 0, .plain)
         var floors: [Decimal] = []
         var remainders: [(index: Int, fraction: Decimal)] = []
         for (index, weight) in positive.enumerated() {

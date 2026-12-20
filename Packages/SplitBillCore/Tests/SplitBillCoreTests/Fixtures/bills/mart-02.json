@@ -1,0 +1,69 @@
+{
+ "id": "mart-02",
+ "kind": "supermarket",
+ "style": "thermal",
+ "lines": [
+  "BÁCH HÓA XANH - CN 1.248",
+  "Đ/c: 45 Nguyễn Huệ, Q.1",
+  "MST: 0104918404-123",
+  "HÓA ĐƠN BÁN LẺ",
+  "20/12/2026 18:40  Quầy 03  NV: 0123",
+  "Mặt hàng        SL   Đ.Giá     T.Tiền",
+  "----------------------------------------",
+  "8934673573112 Nước mắm Nam Ngư 500ml",
+  "                       1  32.500  32.500",
+  "8934563138165 Mì Hảo Hảo tôm chua cay",
+  "                        3  4.500  13.500",
+  "8935012413017 Kem đánh răng P/S 230g",
+  "                       2  36.500  73.000",
+  "8934868151231 Bột giặt OMO 800g",
+  "                       2  49.000  98.000",
+  "8934822101012 Giấy vệ sinh Pulppy 10 cuộn",
+  "                      5  68.000  340.000",
+  "Táo Envy 1,214 kg x 189.000 229.400",
+  "----------------------------------------",
+  "Tổng tiền hàng:                  786.400",
+  "Tổng thanh toán:                 786.400",
+  "Tiền mặt:                        500.000",
+  "Tiền thừa:                      -286.400",
+  "Điểm tích lũy: 12",
+  "Cảm ơn quý khách"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Nước mắm Nam Ngư 500ml",
+    "qty": 1,
+    "price": 32500
+   },
+   {
+    "name": "Mì Hảo Hảo tôm chua cay",
+    "qty": 3,
+    "price": 13500
+   },
+   {
+    "name": "Kem đánh răng P/S 230g",
+    "qty": 2,
+    "price": 73000
+   },
+   {
+    "name": "Bột giặt OMO 800g",
+    "qty": 2,
+    "price": 98000
+   },
+   {
+    "name": "Giấy vệ sinh Pulppy 10 cuộn",
+    "qty": 5,
+    "price": 340000
+   },
+   {
+    "name": "Táo Envy",
+    "qty": 1,
+    "price": 229400
+   }
+  ],
+  "total": 786400,
+  "charges": 0
+ },
+ "notes": ""
+}

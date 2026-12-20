@@ -1,0 +1,44 @@
+{
+ "id": "vat-05",
+ "kind": "vatInvoice",
+ "style": "a4",
+ "lines": [
+  "HÓA ĐƠN GIÁ TRỊ GIA TĂNG",
+  "(Bản thể hiện của hóa đơn điện tử)",
+  "Ngày 20 tháng 12 năm 2026",
+  "Ký hiệu: 1C26TPL   Số: 0001205",
+  "Đơn vị bán hàng: CÔNG TY TNHH NHÀ HÀNG PHAN",
+  "Mã số thuế: 0312345678",
+  "Địa chỉ: 123 Nguyễn Trãi, Q.5, TP.HCM",
+  "Họ tên người mua hàng: Nguyễn Văn A",
+  "Hình thức thanh toán: TM/CK",
+  "STT Tên hàng hóa, dịch vụ  Đơn vị tính  Số lượng  Đơn giá  Thành tiền",
+  "1 2 3 4 5 6=4x5",
+  "1 Thuê xe 16 chỗ Ngày 2 1.800.000 3.600.000",
+  "2 Phí cầu đường Lần 1 240.000 240.000",
+  "Cộng tiền hàng:                                    3.840.000",
+  "Thuế suất GTGT: 10%",
+  "Tiền thuế GTGT:                                      384.000",
+  "Tổng cộng tiền thanh toán:                         4.224.000",
+  "Số tiền viết bằng chữ: (theo số trên)",
+  "Người mua hàng            Người bán hàng",
+  "Tra cứu tại: https://hoadon.example.vn  Mã tra cứu: AB12CD34"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Thuê xe 16 chỗ",
+    "qty": 2,
+    "price": 3600000
+   },
+   {
+    "name": "Phí cầu đường",
+    "qty": 1,
+    "price": 240000
+   }
+  ],
+  "total": 4224000,
+  "charges": 384000
+ },
+ "notes": ""
+}

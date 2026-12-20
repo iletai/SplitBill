@@ -1,0 +1,55 @@
+{
+ "id": "delivery-be-01",
+ "kind": "delivery",
+ "style": "phone",
+ "lines": [
+  "beFood",
+  "Giao thành công",
+  "Thông tin đơn hàng",
+  "Trà Sữa Tocotoco - Q.3",
+  "1x Bún chả Hà Nội                55.000₫",
+  "3x Phở bò tái nạm               180.000₫",
+  "  + Trân châu đen                30.000₫",
+  "3x Mì cay hải sản cấp 2         207.000₫",
+  "  + Kem cheese                   45.000₫",
+  "  Ít cay",
+  "2x Cơm tấm sườn bì chả          110.000₫",
+  "  + Kem cheese                   30.000₫",
+  "Tạm tính (9 món)                657.000₫",
+  "Phí giao hàng                    18.000₫",
+  "Phí nền tảng                      5.000₫",
+  "Ưu đãi phí giao hàng            -15.000₫",
+  "Mã giảm giá                     -10.000₫",
+  "Tổng cộng                       655.000₫",
+  "Thanh toán bằng Tiền mặt",
+  "Tài xế: Nguyễn Văn B - 59X1-12345",
+  "Đặt lại"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Bún chả Hà Nội",
+    "qty": 1,
+    "price": 55000
+   },
+   {
+    "name": "Phở bò tái nạm",
+    "qty": 3,
+    "price": 210000
+   },
+   {
+    "name": "Mì cay hải sản cấp 2",
+    "qty": 3,
+    "price": 252000
+   },
+   {
+    "name": "Cơm tấm sườn bì chả",
+    "qty": 2,
+    "price": 140000
+   }
+  ],
+  "total": 655000,
+  "charges": -2000
+ },
+ "notes": ""
+}

@@ -1,0 +1,61 @@
+{
+ "id": "restaurant-02",
+ "kind": "restaurant",
+ "style": "thermal",
+ "lines": [
+  "BIA HƠI HÀ NỘI 68",
+  "123 Nguyễn Trãi, P.2, Q.5, TP.HCM",
+  "ĐT: 028 3838 1234",
+  "MST: 0312345678",
+  "PHIẾU THANH TOÁN",
+  "Số HĐ: HD30816",
+  "Bàn: 30   Giờ vào: 19:18",
+  "----------------------------------------",
+  "Tên món         SL   Đ.Giá    T.Tiền",
+  "Sườn nướng BBQ           2  159.000  318.000",
+  "Chả giò                    1  60.000  60.000",
+  "Lòng bò nướng              1  99.000  99.000",
+  "Nghêu hấp sả               1  95.000  95.000",
+  "Bia Heineken             23  35.000  805.000",
+  "----------------------------------------",
+  "Tạm tính:                      1.377.000",
+  "VAT 10%:                         137.700",
+  "TỔNG CỘNG:                    1.514.700đ",
+  "Tiền khách đưa:                1.600.000",
+  "Tiền thối lại:                    85.300",
+  "Wifi: lauphan123",
+  "Cảm ơn quý khách - Hẹn gặp lại!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Sườn nướng BBQ",
+    "qty": 2,
+    "price": 318000
+   },
+   {
+    "name": "Chả giò",
+    "qty": 1,
+    "price": 60000
+   },
+   {
+    "name": "Lòng bò nướng",
+    "qty": 1,
+    "price": 99000
+   },
+   {
+    "name": "Nghêu hấp sả",
+    "qty": 1,
+    "price": 95000
+   },
+   {
+    "name": "Bia Heineken",
+    "qty": 23,
+    "price": 805000
+   }
+  ],
+  "total": 1514700,
+  "charges": 137700
+ },
+ "notes": ""
+}

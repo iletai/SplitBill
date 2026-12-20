@@ -1,0 +1,66 @@
+{
+ "id": "restaurant-12",
+ "kind": "restaurant",
+ "style": "thermal",
+ "lines": [
+  "QUÁN NƯỚNG GÓC PHỐ",
+  "123 Nguyễn Trãi, P.2, Q.5, TP.HCM",
+  "ĐT: 028 3838 1234",
+  "MST: 0312345678",
+  "PHIẾU THANH TOÁN",
+  "Số HĐ: HD54012",
+  "Bàn: 25   Giờ vào: 19:47",
+  "----------------------------------------",
+  "Tên món         SL   Đ.Giá    T.Tiền",
+  "Mì xào hải sản             1  89.000  89.000",
+  "Cơm chiên dương châu      2  85.000  170.000",
+  "Bò Mỹ thêm               1  129.000  129.000",
+  "Bia Tiger bạc            12  32.000  384.000",
+  "Coca Cola                 5  25.000  125.000",
+  "Bia Heineken             20  35.000  700.000",
+  "----------------------------------------",
+  "Tạm tính:                      1.597.000",
+  "TỔNG CỘNG:                    1.597.000đ",
+  "Tiền khách đưa:                1.600.000",
+  "Tiền thối lại:                     3.000",
+  "Wifi: lauphan123",
+  "Cảm ơn quý khách - Hẹn gặp lại!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Mì xào hải sản",
+    "qty": 1,
+    "price": 89000
+   },
+   {
+    "name": "Cơm chiên dương châu",
+    "qty": 2,
+    "price": 170000
+   },
+   {
+    "name": "Bò Mỹ thêm",
+    "qty": 1,
+    "price": 129000
+   },
+   {
+    "name": "Bia Tiger bạc",
+    "qty": 12,
+    "price": 384000
+   },
+   {
+    "name": "Coca Cola",
+    "qty": 5,
+    "price": 125000
+   },
+   {
+    "name": "Bia Heineken",
+    "qty": 20,
+    "price": 700000
+   }
+  ],
+  "total": 1597000,
+  "charges": 0
+ },
+ "notes": ""
+}

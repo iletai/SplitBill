@@ -1,0 +1,47 @@
+{
+ "id": "delivery-grab-02",
+ "kind": "delivery",
+ "style": "phone",
+ "lines": [
+  "GrabFood",
+  "Đơn hàng đã giao",
+  "Tóm tắt đơn hàng",
+  "Gà Rán Popeyes - Lê Lợi",
+  "2x Cơm gà xối mỡ                100.000₫",
+  "  Ít cay",
+  "2x Cơm tấm sườn bì chả          110.000₫",
+  "2x Trà đào cam sả                78.000₫",
+  "  Ít cay",
+  "Tạm tính (6 món)                288.000₫",
+  "Phí giao hàng                    18.000₫",
+  "Phí áp dụng                       5.000₫",
+  "Giảm phí giao hàng              -15.000₫",
+  "Khuyến mãi                      -10.000₫",
+  "Tổng cộng                       286.000₫",
+  "Thanh toán bằng GrabPay by Moca",
+  "Tài xế: Nguyễn Văn B - 59X1-12345",
+  "Đặt lại"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Cơm gà xối mỡ",
+    "qty": 2,
+    "price": 100000
+   },
+   {
+    "name": "Cơm tấm sườn bì chả",
+    "qty": 2,
+    "price": 110000
+   },
+   {
+    "name": "Trà đào cam sả",
+    "qty": 2,
+    "price": 78000
+   }
+  ],
+  "total": 286000,
+  "charges": -2000
+ },
+ "notes": ""
+}

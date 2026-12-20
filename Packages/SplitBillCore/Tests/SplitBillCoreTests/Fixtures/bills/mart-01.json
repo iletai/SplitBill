@@ -1,0 +1,56 @@
+{
+ "id": "mart-01",
+ "kind": "supermarket",
+ "style": "thermal",
+ "lines": [
+  "WINMART+ HCM 123",
+  "Đ/c: 45 Nguyễn Huệ, Q.1",
+  "MST: 0104918404-123",
+  "HÓA ĐƠN BÁN LẺ",
+  "20/12/2026 18:40  Quầy 03  NV: 0123",
+  "Mặt hàng        SL   Đ.Giá     T.Tiền",
+  "----------------------------------------",
+  "8934868151231 Bột giặt OMO 800g",
+  "                       1  49.000  49.000",
+  "8935012413017 Kem đánh răng P/S 230g",
+  "                      5  36.500  182.500",
+  "8936017364110 Bánh Oreo socola 133g",
+  "                      5  25.900  129.500",
+  "8934588012112 Sữa tươi TH true milk 1L",
+  "                       2  35.900  71.800",
+  "----------------------------------------",
+  "Tổng tiền hàng:                  432.800",
+  "Tổng thanh toán:                 432.800",
+  "Tiền mặt:                        500.000",
+  "Tiền thừa:                        67.200",
+  "Điểm tích lũy: 12",
+  "Cảm ơn quý khách"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Bột giặt OMO 800g",
+    "qty": 1,
+    "price": 49000
+   },
+   {
+    "name": "Kem đánh răng P/S 230g",
+    "qty": 5,
+    "price": 182500
+   },
+   {
+    "name": "Bánh Oreo socola 133g",
+    "qty": 5,
+    "price": 129500
+   },
+   {
+    "name": "Sữa tươi TH true milk 1L",
+    "qty": 2,
+    "price": 71800
+   }
+  ],
+  "total": 432800,
+  "charges": 0
+ },
+ "notes": ""
+}

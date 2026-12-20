@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TDiep><DLieu><HDon><DLHDon>
+<TTChung><SHDon>88</SHDon><NLap>2026-12-19</NLap></TTChung>
+<NDHDon>
+<NBan><Ten>CỬA HÀNG TIỆN LỢI ABC</Ten><MST>0109876543</MST></NBan>
+<DSHHDVu>
+<HHDVu><TChat>1</TChat><THHDVu>Sữa tươi TH true milk 1L</THHDVu><SLuong>2</SLuong><DGia>33241</DGia><ThTien>66482</ThTien><TSuat>8%</TSuat></HHDVu>
+<HHDVu><TChat>1</TChat><THHDVu>Kem đánh răng P/S</THHDVu><SLuong>1</SLuong><DGia>33182</DGia><ThTien>33182</ThTien><TSuat>10%</TSuat></HHDVu>
+</DSHHDVu>
+<TToan>
+<THTTLTSuat><LTSuat><TSuat>8%</TSuat><ThTien>66482</ThTien><TThue>5318</TThue></LTSuat><LTSuat><TSuat>10%</TSuat><ThTien>33182</ThTien><TThue>3318</TThue></LTSuat></THTTLTSuat>
+<TgTCThue>99664</TgTCThue><TgTThue>8636</TgTThue><TgTTTBSo>108300</TgTTTBSo>
+</TToan>
+</NDHDon></DLHDon></HDon></DLieu></TDiep>

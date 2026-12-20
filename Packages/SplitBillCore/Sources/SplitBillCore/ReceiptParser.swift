@@ -16,7 +16,7 @@ public struct ParsedReceipt: Sendable {
     public var subtotal: Decimal?
     public var printedTotal: Decimal?
     /// Amount printed next to each charge (parallel to `charges`), kept to correct a percent that does not match it.
-    fileprivate var printedChargeAmounts: [Decimal?] = []
+    var printedChargeAmounts: [Decimal?] = []
 
     /// Items plus charges, the way the app totals them.
     public var computedTotal: Decimal {

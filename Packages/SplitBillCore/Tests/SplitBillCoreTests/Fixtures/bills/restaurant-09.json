@@ -1,0 +1,75 @@
+{
+ "id": "restaurant-09",
+ "kind": "restaurant",
+ "style": "thermal",
+ "lines": [
+  "HẢI SẢN BÀ CƯỜNG",
+  "123 Nguyễn Trãi, P.2, Q.5, TP.HCM",
+  "ĐT: 028 3838 1234",
+  "MST: 0312345678",
+  "PHIẾU THANH TOÁN",
+  "Số HĐ: HD54524",
+  "Bàn: 27   Giờ vào: 19:16",
+  "----------------------------------------",
+  "Tên món         SL   Đ.Giá    T.Tiền",
+  "Bánh xèo                  2  65.000  130.000",
+  "Nghêu hấp sả               1  95.000  95.000",
+  "Cá lóc nướng trui        2  220.000  440.000",
+  "Cơm chiên dương châu      2  85.000  170.000",
+  "Khăn lạnh                    3  3.000  9.000",
+  "Nước suối                  3  15.000  45.000",
+  "Bia Tiger bạc            15  32.000  480.000",
+  "----------------------------------------",
+  "Tạm tính:                      1.369.000",
+  "Phí phục vụ 5%:                   68.450",
+  "Phụ thu lễ:                       50.000",
+  "VAT 8%:                          114.996",
+  "TỔNG CỘNG:                    1.602.446đ",
+  "Tiền khách đưa:                1.700.000",
+  "Tiền thối lại:                    97.554",
+  "Wifi: lauphan123",
+  "Cảm ơn quý khách - Hẹn gặp lại!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Bánh xèo",
+    "qty": 2,
+    "price": 130000
+   },
+   {
+    "name": "Nghêu hấp sả",
+    "qty": 1,
+    "price": 95000
+   },
+   {
+    "name": "Cá lóc nướng trui",
+    "qty": 2,
+    "price": 440000
+   },
+   {
+    "name": "Cơm chiên dương châu",
+    "qty": 2,
+    "price": 170000
+   },
+   {
+    "name": "Khăn lạnh",
+    "qty": 3,
+    "price": 9000
+   },
+   {
+    "name": "Nước suối",
+    "qty": 3,
+    "price": 45000
+   },
+   {
+    "name": "Bia Tiger bạc",
+    "qty": 15,
+    "price": 480000
+   }
+  ],
+  "total": 1602446,
+  "charges": 233446
+ },
+ "notes": ""
+}

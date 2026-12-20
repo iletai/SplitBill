@@ -1,0 +1,36 @@
+{
+ "id": "cafe-04",
+ "kind": "cafe",
+ "style": "thermal",
+ "lines": [
+  "THE COFFEE HOUSE",
+  "Số 5 Hai Bà Trưng, Q.1",
+  "PHIẾU THANH TOÁN",
+  "Order #982  20/12/2026 09:57",
+  "----------------------------------------",
+  "1 Bánh croissant                  39,000",
+  "1 Cà phê muối                     45,000",
+  "----------------------------------------",
+  "Cộng tiền hàng:                   84,000",
+  "Tổng cộng:                        84,000",
+  "Thanh toán: Momo",
+  "Cảm ơn bạn!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Bánh croissant",
+    "qty": 1,
+    "price": 39000
+   },
+   {
+    "name": "Cà phê muối",
+    "qty": 1,
+    "price": 45000
+   }
+  ],
+  "total": 84000,
+  "charges": 0
+ },
+ "notes": ""
+}
