@@ -95,11 +95,21 @@ public enum DeliveryParser {
 
     /// "1x Cơm tấm", "2 x Trà đá", "x2 Trà sữa", "Trà sữa x2".
     private static func quantityItem(_ head: String, amount: Decimal?) -> Line? {
-        let match = head.wholeMatch(of: /(?<qty>\d{1,2})\s*[xX×]\s+(?<name>.*\p{L}.*)/).map { (String($0.qty), String($0.name)) }
-            ?? head.wholeMatch(of: /[xX×]\s*(?<qty>\d{1,2})\s+(?<name>.*\p{L}.*)/).map { (String($0.qty), String($0.name)) }
-            ?? head.wholeMatch(of: /(?<name>.*\p{L}.*?)\s+[xX×]\s*(?<qty>\d{1,2})/).map { (String($0.qty), String($0.name)) }
-        guard let (qtyText, name) = match, let qty = Decimal(string: qtyText) else { return nil }
+        guard let (qtyText, name) = quantityAndName(head), let qty = Decimal(string: qtyText) else { return nil }
         return .item(qty: qty, name: clean(name), amount: amount)
+    }
+
+    private static func quantityAndName(_ head: String) -> (String, String)? {
+        if let match = head.wholeMatch(of: /(?<qty>\d{1,2})\s*[xX×]\s+(?<name>.*\p{L}.*)/) {
+            return (String(match.qty), String(match.name))
+        }
+        if let match = head.wholeMatch(of: /[xX×]\s*(?<qty>\d{1,2})\s+(?<name>.*\p{L}.*)/) {
+            return (String(match.qty), String(match.name))
+        }
+        if let match = head.wholeMatch(of: /(?<name>.*\p{L}.*?)\s+[xX×]\s*(?<qty>\d{1,2})/) {
+            return (String(match.qty), String(match.name))
+        }
+        return nil
     }
 
     private static func unpriced(_ head: String) -> Line {
