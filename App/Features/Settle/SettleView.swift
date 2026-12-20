@@ -186,7 +186,7 @@ struct SettleTicket: View {
                     if let image = QRCode.image(for: payload) {
                         Image(uiImage: image).interpolation(.none).resizable().scaledToFit()
                             .padding(Spacing.sm).background(.white, in: .rect(cornerRadius: 12))
-                            .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color(.owe), lineWidth: 4) }
+                            .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color(.lantern), lineWidth: 4) }
                             .frame(maxWidth: 240)
                             .accessibilityLabel("st.qr.alt \(payeeName)")
                             .onAppear { AnalyticsService.shared.log(.settleQRShown) }
@@ -204,9 +204,9 @@ struct SettleTicket: View {
     private var stamp: some View {
         Text("st.paid").textCase(.uppercase)
             .font(.system(.largeTitle, design: .rounded, weight: .heavy))
-            .foregroundStyle(Color(.owe))
+            .foregroundStyle(Color(.owed))
             .padding(.horizontal, Spacing.lg).padding(.vertical, Spacing.xs)
-            .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(Color(.owe), lineWidth: 5) }
+            .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(Color(.owed), lineWidth: 5) }
             .rotationEffect(.degrees(-11))
             .transition(reduceMotion ? .opacity : .scale(scale: 0.7).combined(with: .opacity))
     }

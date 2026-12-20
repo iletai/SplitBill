@@ -30,6 +30,13 @@ for line in open(results_path, encoding="utf-8"):
     exact = total_ok and r["reconciles"] and got_prices == exp_prices
     kind_ok = r["kind"] == bill["kind"]
     rows.append((bill_id, shot, bill["kind"], r["kind"], kind_ok, total_ok, r["reconciles"], item_recall, exact, r["confidence"], r["seconds"]))
+    if not exact:
+        # Enough to fix the reader without the artifact: what Vision saw and what was read.
+        print(f"--- MISS {bill_id} {shot}: total {r['total']} (want {exp['total']}), reconciles {r['reconciles']}, kind {r['kind']}")
+        print("    got  " + "; ".join(f"{i['name']}={round(i['price'])}" for i in r["items"]))
+        print("    want " + "; ".join(f"{i['name']}={i['price']}" for i in exp["items"]))
+        for text in r["lines"]:
+            print("    | " + text)
     k = by_kind.setdefault(bill["kind"], [0, 0, 0, 0.0])
     k[0] += 1
     k[1] += exact
