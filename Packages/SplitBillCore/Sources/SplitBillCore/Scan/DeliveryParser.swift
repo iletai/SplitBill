@@ -132,7 +132,7 @@ public enum DeliveryParser {
     /// Delivery and platform fees are per order (equal); food discounts follow the food, delivery discounts the delivery.
     private static func charge(_ head: String, amount: (value: Decimal, negative: Bool), afterItems: Bool) -> Charge? {
         let shipping = TextFold.contains(head, any: shippingWords + ["freeship"])
-        let discount = TextFold.contains(head, any: discountWords) || (amount.negative && afterItems)
+        let discount = TextFold.contains(head, any: discountWords) || (amount.negative && afterItems && !TextFold.contains(head, any: noiseWords))
         if discount { return Charge(kind: .discount, value: .fixed(amount.value), allocation: shipping ? .equal : .proportional) }
         if shipping { return Charge(kind: .shipping, value: .fixed(amount.value)) }
         if TextFold.contains(head, any: feeWords) { return Charge(kind: .fee, value: .fixed(amount.value)) }

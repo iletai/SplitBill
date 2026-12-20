@@ -338,7 +338,9 @@ public enum ReceiptParser {
     private static func chargeKind(padded: String, startsWithLuuY: Bool) -> ChargeKind? {
         func has(_ phrases: [String]) -> Bool { phrases.contains { padded.contains(" \($0) ") } }
         func startsWithAny(_ phrases: [String]) -> Bool { phrases.contains { padded.hasPrefix(" \($0) ") } }
-        if has(["vat", "thue", "tax", "gst", "pst", "hst", "gtgt", "mwst", "ust", "tva", "iva", "steuer"]) { return .tax }
+        // "Thuế" alone is tax, but "Thuê xe", "Thuê phòng" (rent) fold to the same letters: only tax phrases count.
+        if has(["vat", "tax", "gst", "pst", "hst", "gtgt", "mwst", "ust", "tva", "iva", "steuer", "tien thue", "thue gtgt", "thue vat", "thue suat"])
+            || padded == " thue " || padded.hasPrefix(" thue ") && !has(["thue xe", "thue phong", "thue nha", "thue do", "thue san", "thue may"]) { return .tax }
         if has(["phi dich vu", "phi phuc vu", "phi dv", "phi pv", "phu thu", "service", "service charge", "svc", "bedienung", "servizio"]) { return .service }
         if has(["tip", "boa", "gratuity", "trinkgeld", "pourboire", "propina"]) { return .tip }
         if has(["giam gia", "khuyen mai", "discount", "chiet khau", "voucher", "promo", "coupon"]) || startsWithAny(["giam", "uu dai"]), !startsWithLuuY { return .discount }
@@ -354,7 +356,7 @@ public enum ReceiptParser {
 
         // "Final total in USD 45.18" is the same bill in another currency; "Food = 120,000" is a section.
         if has(["in usd", "in eur", "in gbp", "in vnd", "quy doi"]) || tokens.last == "in" || sectionHeadings.contains(joined) { return .noise }
-        if joined.contains("subtotal") || has(["tam tinh", "subtotal", "sub total", "cong tien hang", "tong tien hang", "zwischensumme", "sous total", "sous-total"]) || starts(["tong hang"]) { return .subtotal }
+        if joined.contains("subtotal") || has(["tam tinh", "subtotal", "sub total", "cong tien hang", "tong tien hang", "cong tien", "zwischensumme", "sous total", "sous-total"]) || starts(["tong hang"]) { return .subtotal }
         if starts(["tong cong", "tong tien", "tien thanh toan", "tien phai tra", "phai thanh toan", "tong so tien", "tong gia tri", "tong bill", "tong thanh toan", "khach can tra", "can thanh toan", "phai tra", "so tien phai tra", "total", "grand total", "final total", "final amount", "purchase total",
                    "amount due", "balance due", "net total", "amount to pay", "to pay", "total due", "bill total", "payable", "gesamt", "gesamtbetrag", "summe", "betrag",
                    "montant"]), tokens.count <= 6 { return .total }

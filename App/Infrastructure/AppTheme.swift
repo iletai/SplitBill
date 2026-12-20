@@ -11,7 +11,7 @@ enum AppTheme: String, CaseIterable, Identifiable {
     var tint: Color {
         switch self {
         case .lantern: Color(.lanternInk)
-        case .jade: Color(.owed)
+        case .jade: Color(.warn)
         case .plum: Color(.plum)
         case .sky: Color(.sky)
         }

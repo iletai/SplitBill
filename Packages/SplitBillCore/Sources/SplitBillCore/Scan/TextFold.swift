@@ -26,7 +26,8 @@ enum TextFold {
     /// The last amount printed on a line ("Phí giao hàng 16.000₫" -> 16000, "-20.000đ" -> 20000), sign separate.
     static func trailingAmount(_ line: String) -> (value: Decimal, negative: Bool)? {
         let line = repairZeros(line)
-        let pattern = /(?<sign>[-−–]\s*)?(?<amount>\d{1,3}(?:[.,]\d{3})+|\d{4,9})\s*(?:đ|₫|d|vnd|vnđ|VND|VNĐ|Đ|D)?\s*$/
+        // The amount starts a token: "59X1-12345" (a licence plate) is not "minus 12.345".
+        let pattern = /(?:^|[\s:])(?<sign>[-−–]\s*)?(?<amount>\d{1,3}(?:[.,]\d{3})+|\d{4,9})\s*(?:đ|₫|d|vnd|vnđ|VND|VNĐ|Đ|D)?\s*$/
         guard let match = line.firstMatch(of: pattern),
               let value = Decimal(string: String(match.amount).filter(\.isNumber)) else { return nil }
         return (value, match.sign != nil)
@@ -35,7 +36,7 @@ enum TextFold {
     /// The line without its trailing amount.
     static func head(_ line: String) -> String {
         let line = repairZeros(line)
-        let pattern = /[-−–]?\s*(?:\d{1,3}(?:[.,]\d{3})+|\d{4,9})\s*(?:đ|₫|d|vnd|vnđ|VND|VNĐ|Đ|D)?\s*$/
+        let pattern = /(?:^|[\s:])[-−–]?\s*(?:\d{1,3}(?:[.,]\d{3})+|\d{4,9})\s*(?:đ|₫|d|vnd|vnđ|VND|VNĐ|Đ|D)?\s*$/
         guard let match = line.firstMatch(of: pattern) else { return line.trimmingCharacters(in: .whitespaces) }
         return String(line[..<match.range.lowerBound]).trimmingCharacters(in: CharacterSet(charactersIn: " :.-\t"))
     }

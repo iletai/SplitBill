@@ -35,12 +35,24 @@ final class ExpenseDraft {
     var printedTotal: Decimal?
     /// Scanned lines the parser was unsure about; cleared per line once the user edits it.
     var flagged: Set<UUID> = []
+    /// Round each share to this step (1.000 đ by default for VND, see Settings); the payer absorbs the leftover.
+    var roundingStep: Decimal?
+
+    /// Settings > Rounding, in currency units; 0 = exact. Unset means 1.000 for VND.
+    static let roundingKey = "split.roundingStep"
+
+    static func defaultRounding(for currency: Currency) -> Decimal? {
+        guard currency.fractionDigits == 0 else { return nil }
+        let stored = UserDefaults.standard.object(forKey: roundingKey) as? Int ?? 1000
+        return stored > 1 ? Decimal(stored) : nil
+    }
 
     init(people: [Person], currency: Currency, payerID: UUID) {
         self.people = people
         self.currency = currency
         self.payerID = payerID
         included = Set(people.map(\.id))
+        roundingStep = Self.defaultRounding(for: currency)
     }
 
     /// Writes a whole dictionary instead of `dict[id] = x`: the in-place form holds a modify access while @Observable
@@ -55,8 +67,11 @@ final class ExpenseDraft {
         let participants = people.filter { included.contains($0.id) || mode == .items }
             .map { Participant(id: $0.id, weight: $0.weight) }
         return SplitEngine.compute(SplitRequest(total: amount, currency: currency, mode: mode, participants: participants,
-                                                values: values, items: items, charges: charges))
+                                                values: values, items: items, charges: charges,
+                                                roundingStep: roundingStep, roundingTarget: multiPayer ? nil : payerID))
     }
+
+    var payerName: String { people.first { $0.id == payerID }?.name ?? "" }
 
     var total: Decimal { mode == .items ? result.total : amount }
 
@@ -79,7 +94,7 @@ final class ExpenseDraft {
     var equalRounding: (names: [String], remainder: Decimal) {
         let people = people.filter { included.contains($0.id) }
         let weightSum = people.reduce(0) { $0 + max($1.weight, 0) }
-        guard mode == .equal, weightSum > 0, amount > 0 else { return ([], 0) }
+        guard mode == .equal, weightSum > 0, amount > 0, roundingStep == nil else { return ([], 0) }
         let unit = currency.unit
         let units = currency.round(amount) / unit
         let shares = result.shares

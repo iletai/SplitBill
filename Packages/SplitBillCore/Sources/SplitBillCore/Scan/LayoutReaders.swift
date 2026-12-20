@@ -58,22 +58,49 @@ enum LayoutReaders {
     /// Drops barcode / item-code columns, turns weighed lines ("0,452 kg x 129.000 58.308") into one priced row, and folds a
     /// line discount ("KM -7.180") into a discount the generic parser understands.
     static func supermarket(_ lines: [String]) -> [String] {
-        lines.compactMap { raw in
+        var out: [String] = []
+        var pendingName: String?
+        for raw in lines {
             var line = raw.trimmingCharacters(in: .whitespaces)
             // Leading EAN-8/13 or SKU code: "8934588012112 Sữa tươi" or a code alone on its line.
+            var hadCode = false
             if let match = line.firstMatch(of: /^\d{6,14}\s*/) {
                 line = String(line[match.range.upperBound...])
-                if line.isEmpty { return nil }
+                hadCode = true
+                if line.isEmpty { continue }
             }
-            if let weighed = line.wholeMatch(of: /(?<name>.*?)\s*(?<qty>\d+[.,]\d{1,3})\s*(?:kg|KG|Kg)\s*[xX×*]?\s*(?<unit>\d{1,3}(?:[.,]\d{3})+)\s+(?<total>\d{1,3}(?:[.,]\d{3})+)/) {
-                let name = String(weighed.name).trimmingCharacters(in: .whitespaces)
-                return "\(name.isEmpty ? "Hàng cân" : name) (\(weighed.qty) kg) \(weighed.total)"
+            // The name line under a code is followed by "qty unit total" alone; join them even when the name ends in a
+            // number ("Trứng gà hộp 10"), which the generic reader would take for a price column.
+            if let name = pendingName {
+                pendingName = nil
+                if line.wholeMatch(of: /[\d.,\sxX×*]+/) != nil {
+                    out.append("\(name) \(line)")
+                    continue
+                }
+                out.append(name)
             }
-            if TextFold.starts(line, any: ["km", "giam", "chiet khau", "ck"]), let amount = TextFold.trailingAmount(line) {
-                return "Giảm giá \(amount.value)"
+            if hadCode, TextFold.trailingAmount(line) == nil {
+                pendingName = line
+                continue
             }
-            return line
+            out.append(supermarketRow(line))
         }
+        if let name = pendingName { out.append(name) }
+        return out
+    }
+
+    private static func supermarketRow(_ line: String) -> String {
+        if let weighed = line.wholeMatch(of: /(?<name>.*?)\s*(?<qty>\d+[.,]\d{1,3})\s*(?:kg|KG|Kg)\s*[xX×*]?\s*(?<unit>\d{1,3}(?:[.,]\d{3})+)\s+(?<total>\d{1,3}(?:[.,]\d{3})+)/) {
+            let name = String(weighed.name).trimmingCharacters(in: .whitespaces)
+            return "\(name.isEmpty ? "Hàng cân" : name) (\(weighed.qty) kg) \(weighed.total)"
+        }
+        // "KM giảm 10% -400": a line discount, amount printed last (even under 1.000 đ).
+        if TextFold.starts(line, any: ["km", "giam", "chiet khau", "ck", "khuyen mai"]),
+           let match = line.firstMatch(of: /[-−–]?\s*(?<amount>\d{1,3}(?:[.,]\d{3})*)\s*(?:đ|₫)?\s*$/),
+           let value = Decimal(string: String(match.amount).filter(\.isNumber)) {
+            return "Giảm giá \(value),00"
+        }
+        return line
     }
 
     // MARK: Café / milk tea

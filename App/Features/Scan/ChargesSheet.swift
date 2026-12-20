@@ -31,8 +31,11 @@ struct ChargesSheet: View {
                         ChargeRow(charge: $charges[index], currency: currency, subtotal: subtotal) { charges.remove(at: index) }
                     }
                     Menu {
-                        ForEach([ChargeKind.tax, .service, .tip, .discount], id: \.self) { kind in
-                            Button(kind.titleKey) { charges.append(Charge(kind: kind, value: .percent(kind == .tax ? 8 : 5))) }
+                        ForEach(ChargeKind.allCases, id: \.self) { kind in
+                            Button(kind.titleKey) {
+                                let value: ChargeValue = [.tax, .service].contains(kind) ? .percent(kind == .tax ? 8 : 5) : .fixed(0)
+                                charges.append(Charge(kind: kind, value: value))
+                            }
                         }
                     } label: {
                         Label("rv.addCharge", systemImage: "plus.circle").frame(minHeight: 44)
@@ -85,6 +88,23 @@ private struct ChargeRow: View {
     let onDelete: () -> Void
 
     var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            valueRow
+            // Who carries it: by what each person had (VAT, service) or the same for everyone (delivery, platform fee).
+            Picker("adj.allocation", selection: allocationBinding) {
+                Text("adj.allocation.proportional").tag(ChargeAllocation.proportional)
+                Text("adj.allocation.equal").tag(ChargeAllocation.equal)
+            }
+            .pickerStyle(.segmented)
+            .padding(.bottom, Spacing.sm)
+        }
+    }
+
+    private var allocationBinding: Binding<ChargeAllocation> {
+        Binding(get: { charge.effectiveAllocation }, set: { charge.allocation = $0 })
+    }
+
+    private var valueRow: some View {
         HStack(spacing: Spacing.sm) {
             Text(charge.kind.titleKey)
             Spacer()
