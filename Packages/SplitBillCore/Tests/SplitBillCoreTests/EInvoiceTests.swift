@@ -72,3 +72,23 @@ struct EInvoiceTests {
         #expect(EInvoiceQR.parse("hello") == nil)
     }
 }
+
+struct LongBillTests {
+    @Test func overlappingPhotosKeepSharedRowsOnce() {
+        let first = ["LẨU PHAN", "Lẩu bò 459.000", "Bò Mỹ 2 x 129.000 258.000", "Rau nấm 69.000"]
+        let second = ["Bo My 2 x 129.000 258.000", "Rau nam 69.000", "Bia Tiger 12 x 32.000 384.000", "Tổng cộng 1.170.000"]
+        let merged = LongBill.merge([first, second])
+        #expect(merged.count == 6)
+        let reading = BillReader.read(lines: merged)
+        #expect(reading.items.count == 4)
+        #expect(reading.reconciles)
+    }
+
+    @Test func pagesWithoutOverlapAreJustJoined() {
+        #expect(LongBill.merge([["a 10.000", "b 20.000"], ["c 30.000"]]) == ["a 10.000", "b 20.000", "c 30.000"])
+    }
+
+    @Test func aRepeatedSeparatorIsNotAnOverlap() {
+        #expect(LongBill.merge([["Lẩu 100.000", "-----"], ["-----", "Bia 20.000"]]).count == 4)
+    }
+}

@@ -34,8 +34,11 @@ public enum BillReader {
         var best: Candidate?
         for (rank, kind) in kinds.enumerated() {
             guard let receipt = receipt(for: kind, lines: lines) else { continue }
-            // Reconciling beats everything; among equals the user's hint, then the classifier's order.
-            let score = receipt.quality * 10 - rank
+            // Reconciling beats everything, then having a printed total; among those the user's hint and the classifier's
+            // order decide (a generic read that turns fees into "items" must not win on item count).
+            let flagged = receipt.items.filter(\.needsCheck).count
+            let score = (receipt.reconciles ? 1_000_000 : 0) + (receipt.printedTotal == nil ? 0 : 100_000) - rank * 1000
+                + receipt.items.count * 10 - flagged * 20
             if score > best?.score ?? Int.min { best = Candidate(kind: kind, receipt: receipt, score: score) }
         }
         let chosen = best ?? Candidate(kind: .restaurant, receipt: ReceiptParser.parse(lines: lines), score: 0)
@@ -55,14 +58,23 @@ public enum BillReader {
     static func receipt(for kind: BillKind, lines: [String]) -> ParsedReceipt? {
         let parsed: ParsedReceipt
         switch kind {
-        case .delivery: return DeliveryParser.parse(lines: lines)
+        case .delivery: return DeliveryParser.parse(lines: lines).map(withoutTitleItem)
         case .vatInvoice, .eInvoice: parsed = ReceiptParser.parse(lines: LayoutReaders.vatInvoice(lines))
         case .supermarket: parsed = ReceiptParser.parse(lines: LayoutReaders.supermarket(lines))
         case .cafe: parsed = ReceiptParser.parse(lines: LayoutReaders.cafe(lines))
         case .handwritten: parsed = ReceiptParser.parse(lines: LayoutReaders.handwritten(lines))
         case .restaurant, .auto: parsed = ReceiptParser.parse(lines: lines)
         }
-        return parsed.items.isEmpty ? nil : parsed
+        return parsed.items.isEmpty ? nil : withoutTitleItem(parsed)
+    }
+
+    /// A shop name with a number ("Lẩu dê 404", "BÁCH HÓA XANH - CN 1.248") reads as a first item. When dropping the first
+    /// item is exactly what makes the bill add up, it was the title.
+    static func withoutTitleItem(_ receipt: ParsedReceipt) -> ParsedReceipt {
+        guard !receipt.reconciles, receipt.printedTotal != nil, receipt.items.count >= 2 else { return receipt }
+        var trimmed = receipt
+        trimmed.items.removeFirst()
+        return trimmed.reconciles ? trimmed : receipt
     }
 
     static func finish(_ receipt: ParsedReceipt, kind: BillKind, platform: DeliveryPlatform?, lines: [String], paymentQR: String?) -> BillReading {

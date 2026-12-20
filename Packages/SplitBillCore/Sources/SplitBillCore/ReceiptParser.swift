@@ -364,6 +364,8 @@ public enum ReceiptParser {
         // After the totals: "Tong cong (da gom VAT)" is a total, "Gia da bao gom VAT" is only a note.
         if isInformational(head, padded: padded) { return .noise }
         if let charge = chargeKind(padded: padded, startsWithLuuY: starts(["luu y"])) { return .charge(charge) }
+        // Karaoke and billiards bill time: "Giờ hát phòng VIP", "Tiền giờ", "Giờ chơi bida" are items, not a timestamp.
+        if starts(["gio hat", "tien gio", "gio choi", "tien phong", "gio thue"]) { return .item }
         if noisePhrases.contains(where: { joined.hasPrefix($0 + " ") || joined == $0 }) { return .noise }
         return .item
     }

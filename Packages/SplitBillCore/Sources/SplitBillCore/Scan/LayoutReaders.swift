@@ -17,8 +17,9 @@ enum LayoutReaders {
         let folded = lines.map(TextFold.padded)
         let header = folded.firstIndex { ($0.contains(" stt ") || $0.contains(" tt ")) && ($0.contains(" ten hang ") || $0.contains(" hang hoa ") || $0.contains(" dich vu ")) }
             ?? folded.firstIndex { $0.contains(" ten hang hoa ") || $0.contains(" don vi tinh ") }
-        let footer = folded.firstIndex { $0.contains(" viet bang chu ") || $0.contains(" nguoi mua hang ") || $0.contains(" nguoi ban hang ") }
         let start = header.map { $0 + 1 } ?? 0
+        // The buyer block ("Họ tên người mua hàng") sits above the table: only a signature line after it ends the body.
+        let footer = folded.indices.dropFirst(start).first { folded[$0].contains(" viet bang chu ") || folded[$0].contains(" nguoi mua hang ") || folded[$0].contains(" nguoi ban hang ") }
         let end = max(start, footer ?? lines.count)
         var body = Array(lines[start..<end])
         let hasTaxAmount = body.contains { TextFold.contains($0, any: ["tien thue", "tien thue gtgt", "thue gtgt", "vat amount"]) && TextFold.trailingAmount($0) != nil }

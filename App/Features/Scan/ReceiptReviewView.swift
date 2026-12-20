@@ -178,6 +178,8 @@ extension ChargeKind {
         case .service: "rv.service"
         case .tip: "rv.tip"
         case .discount: "rv.discount"
+        case .shipping: "rv.shipping"
+        case .fee: "rv.fee"
         }
     }
 }

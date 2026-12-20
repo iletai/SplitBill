@@ -5,9 +5,9 @@
       "color": {
         "color-space": "srgb",
         "components": {
-          "red": "0.1843",
-          "green": "0.4980",
-          "blue": "0.8196",
+          "red": "0.1451",
+          "green": "0.3882",
+          "blue": "0.9216",
           "alpha": "1.00"
         }
       }
@@ -23,8 +23,8 @@
       "color": {
         "color-space": "srgb",
         "components": {
-          "red": "0.4353",
-          "green": "0.7216",
+          "red": "0.5176",
+          "green": "0.6784",
           "blue": "1.0000",
           "alpha": "1.00"
         }
