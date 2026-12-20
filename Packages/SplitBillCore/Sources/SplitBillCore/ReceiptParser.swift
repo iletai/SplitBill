@@ -356,7 +356,8 @@ public enum ReceiptParser {
 
         // "Final total in USD 45.18" is the same bill in another currency; "Food = 120,000" is a section.
         if has(["in usd", "in eur", "in gbp", "in vnd", "quy doi"]) || tokens.last == "in" || sectionHeadings.contains(joined) { return .noise }
-        if joined.contains("subtotal") || has(["tam tinh", "subtotal", "sub total", "cong tien hang", "tong tien hang", "cong tien", "zwischensumme", "sous total", "sous-total"]) || starts(["tong hang"]) { return .subtotal }
+        if joined.contains("subtotal") || has(["tam tinh", "subtotal", "sub total", "cong tien hang", "tong tien hang", "zwischensumme", "sous total", "sous-total"]) || starts(["tong hang"])
+            || (starts(["cong tien"]) && tokens.count <= 3) { return .subtotal }
         if starts(["tong cong", "tong tien", "tien thanh toan", "tien phai tra", "phai thanh toan", "tong so tien", "tong gia tri", "tong bill", "tong thanh toan", "khach can tra", "can thanh toan", "phai tra", "so tien phai tra", "total", "grand total", "final total", "final amount", "purchase total",
                    "amount due", "balance due", "net total", "amount to pay", "to pay", "total due", "bill total", "payable", "gesamt", "gesamtbetrag", "summe", "betrag",
                    "montant"]), tokens.count <= 6 { return .total }

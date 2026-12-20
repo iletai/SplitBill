@@ -61,7 +61,7 @@ enum LayoutReaders {
         var out: [String] = []
         var pendingName: String?
         for raw in lines {
-            var line = raw.trimmingCharacters(in: .whitespaces)
+            var line = TextFold.repairZeros(raw.trimmingCharacters(in: .whitespaces))
             // Leading EAN-8/13 or SKU code: "8934588012112 Sữa tươi" or a code alone on its line.
             var hadCode = false
             if let match = line.firstMatch(of: /^\d{6,14}\s*/) {
