@@ -63,7 +63,13 @@ jobs:
         # The editable App Store version takes the app's MARKETING_VERSION (renamed if it differs).
         run: |
           export DELIVER_APP_VERSION=$(sed -n 's/^MARKETING_VERSION *= *//p' Config/Shared.xcconfig | head -1 | tr -d ' ')
-          bundle exec fastlane screenshots capture:false upload:true --env prod
+          # ASC deletes old screenshots slowly ("Failed verification of all screenshots deleted"): retry with a pause.
+          for attempt in 1 2 3 4; do
+            bundle exec fastlane screenshots capture:false upload:true --env prod && exit 0
+            echo "::warning::screenshot upload attempt $attempt failed, waiting 90s"
+            sleep 90
+          done
+          exit 1
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}

@@ -4,6 +4,12 @@ All notable user-facing changes. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-20
+
+### Fixed
+
+- App Store upload: age rating file path (1.0.0 never reached the App Store).
+
 ## [1.0.0] - 2026-12-20
 
 ### Added
