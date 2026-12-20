@@ -1,1 +1,5 @@
-Phát hành lần đầu.
+Giao diện mới, sáng tối đầy đủ.
+- Quét được nhiều loại bill: nhà hàng, quán cà phê, siêu thị, hóa đơn VAT, hóa đơn điện tử (XML, PDF, QR), Grab, ShopeeFood, Be, bill viết tay, bill dài nhiều ảnh.
+- Chia công bằng hơn: phí ship chia đều, VAT và phí phục vụ theo tỉ lệ món, làm tròn 1.000đ, phần lẻ tính cho người trả.
+- Widget số dư, nút quét nhanh và widget màn hình khóa.
+- Chọn ngôn ngữ Tiếng Việt hoặc English ngay trong app.

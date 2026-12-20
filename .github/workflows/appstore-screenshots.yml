@@ -1,0 +1,71 @@
+name: App Store Screenshots
+
+# capture: runs fastlane snapshot (UITests/SnapshotUITests, fastlane/Snapfile) and pushes the raw PNGs to branch asc-raw.
+# upload: sends fastlane/screenshots/<lang>/ (committed, framed) to the Prod App Store version; replaces the old set.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [capture, upload]
+        default: capture
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    if: inputs.mode == 'capture'
+    runs-on: macos-26
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90  # v1.7.0
+        with:
+          xcode-version: latest-stable
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f  # v1.345.0
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - run: which xcodegen || brew install xcodegen
+      - run: xcodegen generate
+      - name: Snapshot
+        run: bundle exec fastlane snapshot
+      - name: Push raw PNGs to asc-raw
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          out=$(mktemp -d)
+          cp -R fastlane/screenshots/. "$out/"
+          find "$out" -name '*.html' -delete
+          cd "$out"
+          git init -q -b asc-raw
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          echo "run $GITHUB_RUN_ID sha $GITHUB_SHA" > RUN.txt
+          git add -A && git commit -qm "Raw App Store screenshots $GITHUB_SHA"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" asc-raw
+
+  upload:
+    if: inputs.mode == 'upload'
+    runs-on: macos-26
+    timeout-minutes: 30
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f  # v1.345.0
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Upload screenshots
+        # The editable App Store version takes the app's MARKETING_VERSION (renamed if it differs).
+        run: |
+          export DELIVER_APP_VERSION=$(sed -n 's/^MARKETING_VERSION *= *//p' Config/Shared.xcconfig | head -1 | tr -d ' ')
+          bundle exec fastlane screenshots capture:false upload:true --env prod
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_CONTENT_BASE64: ${{ secrets.ASC_KEY_CONTENT_BASE64 }}

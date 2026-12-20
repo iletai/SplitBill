@@ -1,4 +1,13 @@
-No account or sign-in is needed; the app stores data on the device.
-Test flow: Groups tab, add 2-3 people, open an expense, then use Scan to read a paper receipt (or add items manually).
-Pro paywall: opened from the Pro entry in Settings or when the free scan quota is used. Purchases use the subscription and lifetime products listed in App Store Connect. Restore Purchases is on the paywall and in Settings. Privacy policy and Terms of Use links are on the paywall, in Settings and in Help.
+1. Purpose and audience: SplitBill helps friends, families and coworkers in Vietnam split a shared bill fairly. It reads a paper receipt, e-invoice or delivery order, lets the user tap who had what, splits tax, service and shipping fairly, rounds to 1,000 VND and shows a VietQR code so each person can pay the payer back.
+
+2. How to use it: no account or sign-in is needed. Data stays on the device. Skip or finish the short intro, tap the group "Lẩu thứ Sáu" if present or create a group with 2-3 people, then tap Scan bill. Scan any printed receipt with the camera, or pick a photo, or tap "Add manually". Check the items, tap Split by item, assign items, then Save. Open Balances to see who owes whom and tap a transfer to show the VietQR payment code. Settings has language (Vietnamese/English), appearance (light/dark), rounding and Restore Purchases. Widgets: Home Screen balance, scan shortcut and Lock Screen.
+
+3. External services: Apple Vision and VisionKit (on-device text recognition), StoreKit 2 (purchases), Firebase Analytics and Crashlytics (anonymous usage and crash reports, no names or amounts), microCMS (reads an optional "update available" notice). VietQR codes are generated on the device; no payment is processed by the app.
+
+4. Regions: the app works the same in all regions. It is designed for Vietnamese receipts and VND but works with any currency.
+
+5. Regulated content: none. The app does not move money; it only shows a standard VietQR code that the user scans in their own bank app.
+
+6. In-App Purchases: SplitBill Pro (monthly or yearly subscription, or lifetime) unlocks unlimited scans (free plan: limited scans per month), CSV and PDF export, charts and themes. The paywall opens from Settings > View plans or when the free scans are used. Restore Purchases is on the paywall and in Settings. Privacy Policy and Terms of Use links are on the paywall, in Settings and in Help.
+
 The camera is used only to scan receipts. Photos are not uploaded.
