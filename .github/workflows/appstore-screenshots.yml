@@ -1,13 +1,14 @@
 name: App Store Screenshots
 
 # capture: runs fastlane snapshot (UITests/SnapshotUITests, fastlane/Snapfile) and pushes the raw PNGs to branch asc-raw.
+# record: screen recording of ReviewDemoUITests on a simulator for App Review, pushed to branch asc-review.
 # upload: sends fastlane/screenshots/<lang>/ (committed, framed) to the Prod App Store version; replaces the old set.
 on:
   workflow_dispatch:
     inputs:
       mode:
         type: choice
-        options: [capture, upload]
+        options: [capture, upload, record]
         default: capture
 
 permissions:
@@ -47,6 +48,57 @@ jobs:
           echo "run $GITHUB_RUN_ID sha $GITHUB_SHA" > RUN.txt
           git add -A && git commit -qm "Raw App Store screenshots $GITHUB_SHA"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" asc-raw
+
+  record:
+    if: inputs.mode == 'record'
+    runs-on: macos-26
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90  # v1.7.0
+        with:
+          xcode-version: latest-stable
+      - run: which xcodegen || brew install xcodegen
+      - run: xcodegen generate
+      - name: Boot simulator
+        run: |
+          udid=$(xcrun simctl list devices available -j | python3 -I -c '
+          import json, sys
+          ds = [d for v in json.load(sys.stdin)["devices"].values() for d in v]
+          pick = [d for d in ds if d["name"] == "iPhone 17 Pro"] or [d for d in ds if d["name"].startswith("iPhone")]
+          print(pick[0]["udid"])')
+          echo "SIM=$udid" >> "$GITHUB_ENV"
+          xcrun simctl boot "$udid" || true
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+      - name: Build for testing
+        run: xcodebuild build-for-testing -scheme SplitBill-Dev -configuration Debug-Dev -destination "platform=iOS Simulator,id=$SIM" -derivedDataPath build/dd -quiet
+      - name: Record walkthrough
+        env:
+          TEST_RUNNER_REVIEW_DEMO: '1'
+        run: |
+          mkdir -p build/rec
+          xcrun simctl io "$SIM" recordVideo --codec h264 --force build/rec/splitbill-review.mp4 &
+          rec=$!
+          sleep 3
+          xcodebuild test-without-building -scheme SplitBill-Dev -configuration Debug-Dev -destination "platform=iOS Simulator,id=$SIM" \
+            -derivedDataPath build/dd -only-testing:SplitBillUITests/ReviewDemoUITests || echo "::warning::walkthrough test reported failures"
+          sleep 2
+          kill -INT $rec; wait $rec || true
+          ls -la build/rec
+      - name: Push recording to asc-review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd build/rec
+          git init -q -b asc-review
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          echo "run $GITHUB_RUN_ID sha $GITHUB_SHA" > RUN.txt
+          git add -A && git commit -qm "App Review walkthrough $GITHUB_SHA"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" asc-review
 
   upload:
     if: inputs.mode == 'upload'
