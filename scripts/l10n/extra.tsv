@@ -28,18 +28,18 @@ st.note %@	Note: %@	Nội dung: %@
 common.close	Close	Đóng
 pw.f6	Custom colour themes	Giao diện màu tùy chọn
 set.theme	Colour theme	Màu giao diện
-theme.lantern	Lantern	Đèn lồng
-theme.jade	Jade	Ngọc
-theme.plum	Plum	Mận
-theme.sky	Sky	Trời
+theme.lantern	Green	Xanh lá
+theme.jade	Amber	Cam
+theme.plum	Purple	Tím
+theme.sky	Blue	Xanh dương
 gd.charts	Spending by category	Chi tiêu theo danh mục
 exp.range.all	All time	Tất cả
 exp.range.30	Last 30 days	30 ngày qua
 exp.range.90	Last 90 days	90 ngày qua
 exp.pdf.total %@	Total %@	Tổng %@
 widget.empty	Create a group in SplitBill to see its balance here.	Tạo nhóm trong SplitBill để xem số dư ở đây.
-widget.owed	You are owed	Bạn được nhận
-widget.owe	You owe	Bạn cần trả
+widget.owed	To receive	Được nhận
+widget.owe	You owe	Bạn nợ
 widget.add	Add expense	Thêm khoản chi
 widget.name	Group balance	Số dư nhóm
 widget.description	Your balance in a group, with a shortcut to add an expense.	Số dư của bạn trong một nhóm, kèm lối tắt thêm khoản chi.
@@ -173,3 +173,78 @@ eq.next	Continue	Tiếp tục
 eq.toItems	Split by item instead	Chuyển sang chia theo món
 assign.toEqual	Split equally	Chia đều
 ex.items.reference	Items from the receipt, for reference. This expense was split equally.	Các món trên hóa đơn, chỉ để tham khảo. Khoản chi này chia đều.
+home.summary.title	Your balance	Số dư của bạn
+home.summary.owed	Others owe you	Người khác nợ bạn
+home.summary.owe	You owe	Bạn nợ người khác
+home.groups	Your groups	Nhóm của bạn
+home.recent	Recent bills	Bill gần đây
+home.pickGroup	Which group is this for?	Bill này của nhóm nào?
+home.action.scan	Scan bill	Quét bill
+home.action.manual	Add by hand	Nhập tay
+home.action.collect	Collect by QR	Thu tiền QR
+home.group.meta %lld %lld	%lld people · %lld bills	%lld người · %lld bill
+balance.owed.short	to receive	được nhận
+balance.owe.short	you owe	bạn nợ
+groups.title	SplitBill	Chia Bill
+scan.title	Scan a bill	Quét bill
+scan.capture	Scan with camera	Chụp bill
+scan.capture.qr	Scan the invoice or its QR	Chụp hóa đơn hoặc mã QR
+scan.photos	From photos	Từ thư viện
+scan.file	E-invoice file	File HĐ điện tử
+scan.kind.title	What kind of bill?	Loại bill nào?
+scan.kind.auto	Detect	Tự nhận diện
+scan.kind.auto.hint	SplitBill tells a thermal receipt, a VAT invoice, an e-invoice and a delivery app screenshot apart, then reads items, service fee, VAT and discounts.	App tự biết đây là bill in nhiệt, hóa đơn VAT, hóa đơn điện tử hay ảnh chụp app giao đồ ăn, rồi đọc món, phí phục vụ, VAT và giảm giá.
+scan.kind.restaurant	Restaurant	Nhà hàng, quán
+scan.kind.restaurant.hint	Thermal receipts, even faded or curled. Service fee, VAT and discounts are kept apart so they are split fairly.	Bill in nhiệt, kể cả bị mờ hay cong. Phí phục vụ, VAT, giảm giá được tách riêng để chia đúng tỉ lệ.
+scan.kind.cafe	Café, milk tea	Cà phê, trà sữa
+scan.kind.cafe.hint	Size and sugar lines are skipped; a paid topping goes with its drink.	Bỏ qua dòng size, đá, đường; topping có tiền được tính vào món của người uống.
+scan.kind.vat	VAT invoice	Hóa đơn VAT
+scan.kind.vat.hint	Reads the table: item, unit, quantity, price, amount, and the 8% or 10% VAT.	Đọc bảng: tên hàng, ĐVT, số lượng, đơn giá, thành tiền và thuế suất 8% hoặc 10%.
+scan.kind.einvoice	E-invoice	HĐ điện tử
+scan.kind.einvoice.hint	Open the XML or PDF file from the email for an exact read, or scan the printed invoice and its QR.	Mở file XML hoặc PDF trong email để đọc chính xác, hoặc chụp hóa đơn in và mã QR tra cứu.
+scan.kind.delivery	Grab, ShopeeFood, Be	Grab, ShopeeFood, Be
+scan.kind.delivery.hint	Pick a screenshot of the order. Delivery and platform fees are split equally, food discounts by what each person ate.	Chọn ảnh chụp đơn hàng. Phí ship, phí nền tảng chia đều, giảm giá món chia theo món mỗi người ăn.
+scan.kind.supermarket	Supermarket	Siêu thị
+scan.kind.supermarket.hint	Barcodes, weighed goods and line discounts are handled.	Bỏ mã vạch, đọc được hàng cân ký và dòng khuyến mãi.
+scan.kind.handwritten	Hand-written	Bill viết tay
+scan.kind.handwritten.hint	Street-stall bills: 150 is read as 150.000 đ. Every row is marked for a quick check.	Bill quán vỉa hè: số 150 được hiểu là 150.000đ. Mọi dòng được đánh dấu để bạn xem nhanh.
+scan.tip.long	A long bill? Take several photos from top to bottom, the overlap is removed.	Bill dài? Chụp nhiều tấm từ trên xuống, phần trùng sẽ tự bỏ.
+scan.tip.flat	Lay it flat in good light; avoid the flash on glossy paper.	Để bill phẳng, đủ sáng; tránh đèn flash trên giấy bóng.
+scan.tip.qr	Keep the QR on the bill in the photo: its amount checks the total.	Chụp cả mã QR trên bill: số tiền trong mã giúp kiểm tra tổng.
+rv.shipping	Delivery fee	Phí giao hàng
+rv.fee	Platform fee	Phí dịch vụ app
+rv.difference.line	Difference to the printed total	Chênh lệch với tổng in trên bill
+rv.difference.add	Add the difference as a line	Thêm dòng chênh lệch
+rv.mismatch.body %@	The bill says %@. Fix a row, or add the difference so the split matches what was paid.	Bill ghi %@. Sửa dòng sai, hoặc thêm dòng chênh lệch để tổng chia khớp số đã trả.
+rv.einvoice.lookup	Open the tax office lookup	Mở trang tra cứu hóa đơn
+rv.banner.ok %@	%@: everything adds up	%@: tổng đã khớp
+rv.banner.check %@	%@: please check	%@: cần xem lại
+rv.banner.ok.detail	Items, fees and VAT match the printed total.	Món, phí và VAT khớp với tổng in trên bill.
+rv.banner.thousands	Amounts read as thousands	Số tiền hiểu theo nghìn đồng
+rv.banner.inclusive	VAT is already in the prices	VAT đã gồm trong giá
+rv.banner.nototal	No total printed	Bill không in tổng
+rv.banner.qr %@	The payment QR asks for %@	Mã QR thanh toán ghi %@
+adj.allocation	Who pays it	Ai chịu
+adj.allocation.proportional	By what they had	Theo món
+adj.allocation.equal	Equally	Chia đều
+split.round.title %@	Round to %@	Làm tròn %@
+split.round.body %@	The odd part goes to %@, who paid.	Phần lẻ tính cho %@, người đã trả.
+split.round.body.multi	The odd part goes to the largest share.	Phần lẻ tính cho người có phần lớn nhất.
+settings.general	Language and splitting	Ngôn ngữ và cách chia
+settings.language	Language	Ngôn ngữ
+language.system	Same as phone	Theo máy
+language.vi	Tiếng Việt	Tiếng Việt
+language.en	English	English
+settings.rounding	Round shares	Làm tròn phần chia
+settings.rounding.none	Exact	Không làm tròn
+settings.rounding.footer	For VND bills: each share is rounded and whoever paid takes the odd part, so the total stays exact.	Với bill VND: mỗi phần được làm tròn, người trả tiền chịu phần lẻ, nên tổng vẫn đúng.
+widget.brand	SplitBill	Chia Bill
+widget.scan	Scan bill	Quét bill
+widget.scan.sub	Opens the camera	Mở thẳng camera
+widget.scan.name	Scan a bill	Quét bill
+widget.scan.description	Opens SplitBill's bill scanner in one tap.	Mở màn quét bill chỉ với một chạm.
+widget.lock.name	Balance	Số dư
+widget.lock.description	What you are owed across groups; tap to scan a bill.	Số tiền được nhận ở mọi nhóm; chạm để quét bill.
+widget.lock.open	open	chưa trả
+widget.lock.title	SplitBill	Chia Bill
+widget.lock.tap	Tap to scan	Chạm để quét

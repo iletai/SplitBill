@@ -1,0 +1,39 @@
+{
+ "id": "delivery-grab-03",
+ "kind": "delivery",
+ "style": "phone",
+ "lines": [
+  "GrabFood",
+  "Đơn hàng đã giao",
+  "Tóm tắt đơn hàng",
+  "Bún Bò Huế O Xuân",
+  "3x Cơm gà xối mỡ                150.000₫",
+  "3x Bún bò Huế đặc biệt          195.000₫",
+  "Tạm tính (6 món)                345.000₫",
+  "Phí giao hàng                    22.000₫",
+  "Phí áp dụng                       3.000₫",
+  "Giảm phí giao hàng              -15.000₫",
+  "Khuyến mãi                      -20.000₫",
+  "Tổng cộng                       335.000₫",
+  "Thanh toán bằng GrabPay by Moca",
+  "Tài xế: Nguyễn Văn B - 59X1-12345",
+  "Đặt lại"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Cơm gà xối mỡ",
+    "qty": 3,
+    "price": 150000
+   },
+   {
+    "name": "Bún bò Huế đặc biệt",
+    "qty": 3,
+    "price": 195000
+   }
+  ],
+  "total": 335000,
+  "charges": -10000
+ },
+ "notes": ""
+}

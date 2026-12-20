@@ -1,0 +1,41 @@
+{
+ "id": "delivery-be-02",
+ "kind": "delivery",
+ "style": "phone",
+ "lines": [
+  "beFood",
+  "Giao thành công",
+  "Thông tin đơn hàng",
+  "Gà Rán Popeyes - Lê Lợi",
+  "3x Trà đào cam sả               117.000₫",
+  "  + Kem cheese                   45.000₫",
+  "1x Cơm gà xối mỡ                 50.000₫",
+  "  + Thạch cà phê                 10.000₫",
+  "Tạm tính (4 món)                222.000₫",
+  "Phí giao hàng                    16.000₫",
+  "Phí nền tảng                      5.000₫",
+  "Ưu đãi phí giao hàng            -15.000₫",
+  "Mã giảm giá                     -10.000₫",
+  "Tổng cộng                       218.000₫",
+  "Thanh toán bằng Tiền mặt",
+  "Tài xế: Nguyễn Văn B - 59X1-12345",
+  "Đặt lại"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Trà đào cam sả",
+    "qty": 3,
+    "price": 162000
+   },
+   {
+    "name": "Cơm gà xối mỡ",
+    "qty": 1,
+    "price": 60000
+   }
+  ],
+  "total": 218000,
+  "charges": -4000
+ },
+ "notes": ""
+}

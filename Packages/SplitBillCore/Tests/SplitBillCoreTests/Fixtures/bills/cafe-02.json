@@ -1,0 +1,38 @@
+{
+ "id": "cafe-02",
+ "kind": "cafe",
+ "style": "thermal",
+ "lines": [
+  "PHÚC LONG COFFEE & TEA",
+  "Số 5 Hai Bà Trưng, Q.1",
+  "PHIẾU THANH TOÁN",
+  "Order #852  20/12/2026 09:41",
+  "----------------------------------------",
+  "3 Trà sữa trân châu (L)          147,000",
+  "  - 50% đường",
+  "2 Bạc xỉu đá (L)                 118,000",
+  "  - Nhiều đá",
+  "----------------------------------------",
+  "Cộng tiền hàng:                  265,000",
+  "Tổng cộng:                       265,000",
+  "Thanh toán: Momo",
+  "Cảm ơn bạn!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Trà sữa trân châu (L)",
+    "qty": 3,
+    "price": 147000
+   },
+   {
+    "name": "Bạc xỉu đá (L)",
+    "qty": 2,
+    "price": 118000
+   }
+  ],
+  "total": 265000,
+  "charges": 0
+ },
+ "notes": ""
+}

@@ -1,0 +1,51 @@
+{
+ "id": "vat-04",
+ "kind": "vatInvoice",
+ "style": "a4",
+ "lines": [
+  "HÓA ĐƠN GIÁ TRỊ GIA TĂNG",
+  "(Bản thể hiện của hóa đơn điện tử)",
+  "Ngày 20 tháng 12 năm 2026",
+  "Ký hiệu: 1C26TPL   Số: 0001204",
+  "Đơn vị bán hàng: CÔNG TY TNHH NHÀ HÀNG PHAN",
+  "Mã số thuế: 0312345678",
+  "Địa chỉ: 123 Nguyễn Trãi, Q.5, TP.HCM",
+  "Họ tên người mua hàng: Nguyễn Văn A",
+  "Hình thức thanh toán: TM/CK",
+  "STT Tên hàng hóa, dịch vụ  Đơn vị tính  Số lượng  Đơn giá  Thành tiền",
+  "1 2 3 4 5 6=4x5",
+  "1 Cà phê sữa Ly 6 35.000 210.000",
+  "2 Bánh mì Cái 6 25.000 150.000",
+  "3 Nước cam Ly 2 45.000 90.000",
+  "Cộng tiền hàng:                                      450.000",
+  "Chiết khấu thương mại:                                20.000",
+  "Thuế suất GTGT: 8%",
+  "Tiền thuế GTGT:                                       34.400",
+  "Tổng cộng tiền thanh toán:                           464.400",
+  "Số tiền viết bằng chữ: (theo số trên)",
+  "Người mua hàng            Người bán hàng",
+  "Tra cứu tại: https://hoadon.example.vn  Mã tra cứu: AB12CD34"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Cà phê sữa",
+    "qty": 6,
+    "price": 210000
+   },
+   {
+    "name": "Bánh mì",
+    "qty": 6,
+    "price": 150000
+   },
+   {
+    "name": "Nước cam",
+    "qty": 2,
+    "price": 90000
+   }
+  ],
+  "total": 464400,
+  "charges": 14400
+ },
+ "notes": ""
+}

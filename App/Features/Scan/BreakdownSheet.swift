@@ -11,7 +11,7 @@ struct BreakdownSheet: View {
         let request = SplitRequest(currency: draft.currency, mode: .items,
                                    participants: draft.people.map { Participant(id: $0.id, weight: $0.weight) },
                                    items: draft.items, charges: draft.charges)
-        let result = SplitEngine.compute(request)
+        let result = draft.result
         let breakdown = SplitEngine.breakdown(request)
         NavigationStack {
             List {
@@ -20,7 +20,7 @@ struct BreakdownSheet: View {
                         row(person, share: result.shares[person.id] ?? 0, items: breakdown.items[person.id] ?? 0)
                     }
                 }
-                if breakdown.remainder > 0 {
+                if breakdown.remainder > 0, draft.roundingStep == nil {
                     Section("adj.round.title") {
                         Text(roundingText(breakdown)).font(.footnote)
                     }

@@ -1,0 +1,41 @@
+{
+ "id": "delivery-be-03",
+ "kind": "delivery",
+ "style": "phone",
+ "lines": [
+  "beFood",
+  "Giao thành công",
+  "Thông tin đơn hàng",
+  "Gà Rán Popeyes - Lê Lợi",
+  "3x Mì cay hải sản cấp 2         207.000₫",
+  "2x Cơm tấm sườn bì chả          110.000₫",
+  "  + Shot espresso                30.000₫",
+  "  Ít cay",
+  "Tạm tính (5 món)                347.000₫",
+  "Phí giao hàng                    15.000₫",
+  "Phí nền tảng                      5.000₫",
+  "Ưu đãi phí giao hàng            -15.000₫",
+  "Mã giảm giá                     -20.000₫",
+  "Tổng cộng                       332.000₫",
+  "Thanh toán bằng Tiền mặt",
+  "Tài xế: Nguyễn Văn B - 59X1-12345",
+  "Đặt lại"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Mì cay hải sản cấp 2",
+    "qty": 3,
+    "price": 207000
+   },
+   {
+    "name": "Cơm tấm sườn bì chả",
+    "qty": 2,
+    "price": 140000
+   }
+  ],
+  "total": 332000,
+  "charges": -15000
+ },
+ "notes": ""
+}

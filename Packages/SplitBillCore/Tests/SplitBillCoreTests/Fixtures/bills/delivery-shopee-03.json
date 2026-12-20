@@ -1,0 +1,48 @@
+{
+ "id": "delivery-shopee-03",
+ "kind": "delivery",
+ "style": "phone",
+ "lines": [
+  "ShopeeFood",
+  "Đơn hàng đã hoàn tất",
+  "Chi tiết đơn hàng",
+  "Bún Bò Huế O Xuân",
+  "Mì cay hải sản cấp 2 x2         138.000đ",
+  "  + Trân châu đen                20.000₫",
+  "  Ít cay",
+  "Phở bò tái nạm x3               180.000đ",
+  "Bún chả Hà Nội x2               110.000đ",
+  "  + Trân châu đen                20.000₫",
+  "  Ít cay",
+  "Tạm tính (7 món)                468.000₫",
+  "Phí vận chuyển                   22.000₫",
+  "Phí dịch vụ                       2.000₫",
+  "Giảm giá phí vận chuyển         -15.000₫",
+  "Tổng cộng                       477.000₫",
+  "Thanh toán bằng ShopeePay",
+  "Tài xế: Nguyễn Văn B - 59X1-12345",
+  "Đặt lại"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Mì cay hải sản cấp 2",
+    "qty": 2,
+    "price": 158000
+   },
+   {
+    "name": "Phở bò tái nạm",
+    "qty": 3,
+    "price": 180000
+   },
+   {
+    "name": "Bún chả Hà Nội",
+    "qty": 2,
+    "price": 130000
+   }
+  ],
+  "total": 477000,
+  "charges": 9000
+ },
+ "notes": ""
+}

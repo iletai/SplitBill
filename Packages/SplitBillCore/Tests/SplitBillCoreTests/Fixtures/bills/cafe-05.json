@@ -1,0 +1,52 @@
+{
+ "id": "cafe-05",
+ "kind": "cafe",
+ "style": "thermal",
+ "lines": [
+  "GONG CHA VIỆT NAM",
+  "Số 5 Hai Bà Trưng, Q.1",
+  "PHIẾU THANH TOÁN",
+  "Order #233  20/12/2026 09:47",
+  "----------------------------------------",
+  "3 Bánh tiramisu                  135,000",
+  "  - Ít ngọt",
+  "3 Trà sen vàng (M)               165,000",
+  "  - Không đường",
+  "  + Shot espresso                 45,000",
+  "1 Trà sữa trân châu (L)           49,000",
+  "  - Ít ngọt",
+  "----------------------------------------",
+  "Cộng tiền hàng:                  394,000",
+  "VAT 10%:                          39,400",
+  "Tổng cộng:                       433,400",
+  "Thanh toán: Momo",
+  "Cảm ơn bạn!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Bánh tiramisu",
+    "qty": 3,
+    "price": 135000
+   },
+   {
+    "name": "Trà sen vàng (M)",
+    "qty": 3,
+    "price": 165000
+   },
+   {
+    "name": "Shot espresso",
+    "qty": 1,
+    "price": 45000
+   },
+   {
+    "name": "Trà sữa trân châu (L)",
+    "qty": 1,
+    "price": 49000
+   }
+  ],
+  "total": 433400,
+  "charges": 39400
+ },
+ "notes": ""
+}

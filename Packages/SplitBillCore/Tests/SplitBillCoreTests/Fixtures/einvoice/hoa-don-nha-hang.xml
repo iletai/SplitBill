@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<HDon>
+  <DLHDon Id="data">
+    <TTChung>
+      <PBan>2.0.1</PBan>
+      <THDon>Hóa đơn giá trị gia tăng</THDon>
+      <KHMSHDon>1</KHMSHDon>
+      <KHHDon>C26TPL</KHHDon>
+      <SHDon>1205</SHDon>
+      <NLap>2026-12-20</NLap>
+      <DVTTe>VND</DVTTe>
+      <HTTToan>TM/CK</HTTToan>
+    </TTChung>
+    <NDHDon>
+      <NBan>
+        <Ten>CÔNG TY TNHH NHÀ HÀNG PHAN</Ten>
+        <MST>0312345678</MST>
+        <DChi>123 Nguyễn Trãi, Q.5, TP.HCM</DChi>
+      </NBan>
+      <NMua>
+        <Ten>Nguyễn Văn A</Ten>
+      </NMua>
+      <DSHHDVu>
+        <HHDVu>
+          <TChat>1</TChat><STT>1</STT><THHDVu>Lẩu thái hải sản</THHDVu><DVTinh>Nồi</DVTinh>
+          <SLuong>1</SLuong><DGia>329000</DGia><ThTien>329000</ThTien><TSuat>8%</TSuat>
+        </HHDVu>
+        <HHDVu>
+          <TChat>1</TChat><STT>2</STT><THHDVu>Bia Tiger bạc</THHDVu><DVTinh>Lon</DVTinh>
+          <SLuong>24</SLuong><DGia>32000</DGia><ThTien>768000</ThTien><TSuat>8%</TSuat>
+        </HHDVu>
+        <HHDVu>
+          <TChat>2</TChat><STT>3</STT><THHDVu>Khăn lạnh (khuyến mại)</THHDVu><DVTinh>Cái</DVTinh>
+          <SLuong>5</SLuong><DGia>0</DGia><ThTien>0</ThTien><TSuat>KCT</TSuat>
+        </HHDVu>
+        <HHDVu>
+          <TChat>3</TChat><STT>4</STT><THHDVu>Chiết khấu thẻ thành viên</THHDVu>
+          <ThTien>50000</ThTien><TSuat>8%</TSuat>
+        </HHDVu>
+        <HHDVu>
+          <TChat>4</TChat><STT>5</STT><THHDVu>Bàn số 12</THHDVu>
+        </HHDVu>
+      </DSHHDVu>
+      <TToan>
+        <THTTLTSuat>
+          <LTSuat><TSuat>8%</TSuat><ThTien>1047000</ThTien><TThue>83760</TThue></LTSuat>
+        </THTTLTSuat>
+        <TgTCThue>1047000</TgTCThue>
+        <TgTThue>83760</TgTThue>
+        <TTCKTMai>50000</TTCKTMai>
+        <TgTTTBSo>1130760</TgTTTBSo>
+        <TgTTTBChu>Một triệu một trăm ba mươi nghìn bảy trăm sáu mươi đồng</TgTTTBChu>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+  <MCCQT>00A1B2C3D4E5F6</MCCQT>
+</HDon>

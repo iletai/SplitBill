@@ -1,0 +1,40 @@
+{
+ "id": "handwritten-02",
+ "kind": "handwritten",
+ "style": "handwritten",
+ "lines": [
+  "Bàn 5",
+  "Lẩu dê 350",
+  "Dê nướng 250",
+  "Bia 12 240",
+  "Nước ngọt 2 30",
+  "Tổng 870"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Lẩu dê",
+    "qty": 1,
+    "price": 350000
+   },
+   {
+    "name": "Dê nướng",
+    "qty": 1,
+    "price": 250000
+   },
+   {
+    "name": "Bia",
+    "qty": 12,
+    "price": 240000
+   },
+   {
+    "name": "Nước ngọt",
+    "qty": 2,
+    "price": 30000
+   }
+  ],
+  "total": 870000,
+  "charges": 0
+ },
+ "notes": ""
+}

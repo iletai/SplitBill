@@ -1,0 +1,57 @@
+{
+ "id": "restaurant-13-karaoke",
+ "kind": "restaurant",
+ "style": "thermal",
+ "lines": [
+  "KARAOKE NICE",
+  "123 Nguyễn Trãi, P.2, Q.5, TP.HCM",
+  "ĐT: 028 3838 1234",
+  "MST: 0312345678",
+  "HÓA ĐƠN TÍNH TIỀN",
+  "Phòng: VIP 05",
+  "Giờ vào 20:05  Giờ ra 23:10",
+  "Giờ hát phòng VIP             3  900.000",
+  "Bia Heineken                 24  840.000",
+  "Trái cây dĩa lớn              1  250.000",
+  "Khô mực nướng                 1  180.000",
+  "Khăn lạnh                      6  18.000",
+  "----------------------------------------",
+  "Cộng tiền:                     2.188.000",
+  "Phí DV 5%:                       109.400",
+  "Thuế VAT 8%:                     183.792",
+  "Thanh toán:                    2.481.192",
+  "Hình thức: Chuyển khoản"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Giờ hát phòng VIP",
+    "qty": 3,
+    "price": 900000
+   },
+   {
+    "name": "Bia Heineken",
+    "qty": 24,
+    "price": 840000
+   },
+   {
+    "name": "Trái cây dĩa lớn",
+    "qty": 1,
+    "price": 250000
+   },
+   {
+    "name": "Khô mực nướng",
+    "qty": 1,
+    "price": 180000
+   },
+   {
+    "name": "Khăn lạnh",
+    "qty": 6,
+    "price": 18000
+   }
+  ],
+  "total": 2481192,
+  "charges": 293192
+ },
+ "notes": ""
+}

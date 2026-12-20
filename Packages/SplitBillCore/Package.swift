@@ -7,6 +7,6 @@ let package = Package(
     products: [.library(name: "SplitBillCore", targets: ["SplitBillCore"])],
     targets: [
         .target(name: "SplitBillCore"),
-        .testTarget(name: "SplitBillCoreTests", dependencies: ["SplitBillCore"])
+        .testTarget(name: "SplitBillCoreTests", dependencies: ["SplitBillCore"], resources: [.copy("Fixtures")])
     ]
 )

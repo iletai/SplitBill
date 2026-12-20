@@ -1,0 +1,70 @@
+{
+ "id": "restaurant-05",
+ "kind": "restaurant",
+ "style": "thermal",
+ "lines": [
+  "BIA HƠI HÀ NỘI 68",
+  "123 Nguyễn Trãi, P.2, Q.5, TP.HCM",
+  "ĐT: 028 3838 1234",
+  "MST: 0312345678",
+  "PHIẾU THANH TOÁN",
+  "Số HĐ: HD96582",
+  "Bàn: 1   Giờ vào: 19:33",
+  "----------------------------------------",
+  "Tên món         SL   Đ.Giá    T.Tiền",
+  "Ba chỉ bò Mỹ             1  139.000  139.000",
+  "Đậu hũ chiên               2  45.000  90.000",
+  "Rau muống xào tỏi",
+  "                       1  49.000  49.000",
+  "Sườn nướng BBQ           1  159.000  159.000",
+  "Bia Sài Gòn xanh",
+  "                     11  22.000  242.000",
+  "Sting dâu                  2  20.000  40.000",
+  "----------------------------------------",
+  "Tạm tính:                        719.000",
+  "Phí phục vụ 5%:                   35.950",
+  "VAT 8%:                           60.396",
+  "TỔNG CỘNG:                      815.346đ",
+  "Tiền khách đưa:                  900.000",
+  "Tiền thối lại:                    84.654",
+  "Wifi: lauphan123",
+  "Cảm ơn quý khách - Hẹn gặp lại!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Ba chỉ bò Mỹ",
+    "qty": 1,
+    "price": 139000
+   },
+   {
+    "name": "Đậu hũ chiên",
+    "qty": 2,
+    "price": 90000
+   },
+   {
+    "name": "Rau muống xào tỏi",
+    "qty": 1,
+    "price": 49000
+   },
+   {
+    "name": "Sườn nướng BBQ",
+    "qty": 1,
+    "price": 159000
+   },
+   {
+    "name": "Bia Sài Gòn xanh",
+    "qty": 11,
+    "price": 242000
+   },
+   {
+    "name": "Sting dâu",
+    "qty": 2,
+    "price": 40000
+   }
+  ],
+  "total": 815346,
+  "charges": 96346
+ },
+ "notes": ""
+}

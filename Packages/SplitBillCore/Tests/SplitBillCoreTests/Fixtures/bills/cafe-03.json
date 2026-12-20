@@ -1,0 +1,45 @@
+{
+ "id": "cafe-03",
+ "kind": "cafe",
+ "style": "thermal",
+ "lines": [
+  "KATINAT SAIGON KAFE",
+  "Số 5 Hai Bà Trưng, Q.1",
+  "PHIẾU THANH TOÁN",
+  "Order #931  20/12/2026 09:46",
+  "----------------------------------------",
+  "3 Freeze trà xanh                195,000",
+  "  - 50% đường",
+  "3 Bạc xỉu đá (L)                 177,000",
+  "  - Không đường",
+  "3 Trà sữa trân châu (L)          147,000",
+  "----------------------------------------",
+  "Cộng tiền hàng:                  519,000",
+  "VAT 8%:                           41,520",
+  "Tổng cộng:                       560,520",
+  "Thanh toán: Momo",
+  "Cảm ơn bạn!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Freeze trà xanh",
+    "qty": 3,
+    "price": 195000
+   },
+   {
+    "name": "Bạc xỉu đá (L)",
+    "qty": 3,
+    "price": 177000
+   },
+   {
+    "name": "Trà sữa trân châu (L)",
+    "qty": 3,
+    "price": 147000
+   }
+  ],
+  "total": 560520,
+  "charges": 41520
+ },
+ "notes": ""
+}
