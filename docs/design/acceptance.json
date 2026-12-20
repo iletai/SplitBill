@@ -109,6 +109,7 @@
       "note": "not re-scored: legacy frames still carry defects"
     },
     "verdict": "fail",
-    "verdictReason": "new/redrawn frames drawn with 0 raw hex; legacy onboarding P5/P6 and other old frames not redrawn; contrast not measured per pixel; rubric not re-scored. No frame accepted by eye."
+    "verdictReason": "new/redrawn frames drawn with 0 raw hex; legacy onboarding P5/P6 and other old frames not redrawn; contrast not measured per pixel; rubric not re-scored. No frame accepted by eye.",
+    "householdWeight": "per member, step 0.5 (owner decision); household.p2/p5/p6 redrawn"
   }
 }

@@ -1,0 +1,62 @@
+{
+ "id": "restaurant-01",
+ "kind": "restaurant",
+ "style": "thermal",
+ "lines": [
+  "NHÀ HÀNG NGON VILLA",
+  "123 Nguyễn Trãi, P.2, Q.5, TP.HCM",
+  "ĐT: 028 3838 1234",
+  "MST: 0312345678",
+  "PHIẾU THANH TOÁN",
+  "Số HĐ: HD04168",
+  "Bàn: 24   Giờ vào: 19:29",
+  "----------------------------------------",
+  "Tên món         SL   Đ.Giá    T.Tiền",
+  "Lòng bò nướng              1  99.000  99.000",
+  "Rau nấm thập cẩm          2  69.000  138.000",
+  "Tôm sú nướng muối ớt     1  245.000  245.000",
+  "Sting dâu                 5  20.000  100.000",
+  "Pepsi                      2  25.000  50.000",
+  "----------------------------------------",
+  "Tạm tính:                        632.000",
+  "Phí phục vụ 5%:                   31.600",
+  "VAT 8%:                           53.088",
+  "TỔNG CỘNG:                      716.688đ",
+  "Tiền khách đưa:                  800.000",
+  "Tiền thối lại:                    83.312",
+  "Wifi: lauphan123",
+  "Cảm ơn quý khách - Hẹn gặp lại!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Lòng bò nướng",
+    "qty": 1,
+    "price": 99000
+   },
+   {
+    "name": "Rau nấm thập cẩm",
+    "qty": 2,
+    "price": 138000
+   },
+   {
+    "name": "Tôm sú nướng muối ớt",
+    "qty": 1,
+    "price": 245000
+   },
+   {
+    "name": "Sting dâu",
+    "qty": 5,
+    "price": 100000
+   },
+   {
+    "name": "Pepsi",
+    "qty": 2,
+    "price": 50000
+   }
+  ],
+  "total": 716688,
+  "charges": 84688
+ },
+ "notes": ""
+}

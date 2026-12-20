@@ -13,6 +13,7 @@ struct SettingsView: View {
     var body: some View {
         Form {
             ProfileSection()
+            SplitSettingsSection()
             appearanceSection
             ThemeSection()
             PurchasesSection()

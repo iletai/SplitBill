@@ -10,3 +10,7 @@ Quét hóa đơn giấy bằng iPhone, kiểm tra các món, rồi chạm vào n
 - Pro thêm quét không giới hạn, xuất CSV và PDF, biểu đồ và giao diện.
 
 Dữ liệu của bạn nằm trên thiết bị. Không cần tài khoản.
+
+
+Điều khoản sử dụng: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Chính sách quyền riêng tư: https://www.iletai.dev/apps/splitbill/privacy

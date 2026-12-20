@@ -41,17 +41,6 @@ struct ReceiptReviewView: View {
         .accessibilityIdentifier("review.addItem")
     }
 
-    private var lowConfidenceBanner: some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
-            Label("ocr.lowconf.banner \(draft.flagged.count)", systemImage: "exclamationmark.magnifyingglass")
-                .font(.subheadline.weight(.semibold)).foregroundStyle(Color(.lanternInk))
-            Text("ocr.lowconf.body").font(.footnote).foregroundStyle(Color(.inkSecondary))
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .card()
-        .accessibilityElement(children: .combine)
-    }
-
     private var emptyState: some View {
         VStack(spacing: Spacing.md) {
             Image(systemName: "list.bullet.rectangle").font(.largeTitle).foregroundStyle(Color(.inkMeta)).accessibilityHidden(true)
@@ -67,13 +56,14 @@ struct ReceiptReviewView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Spacing.lg) {
-                if !draft.flagged.isEmpty { lowConfidenceBanner }
+                if let reading = model.reading { ScanResultBanner(reading: reading, flagged: draft.flagged.count) }
+                if let lookup = model.lookupURL {
+                    Link(destination: lookup) { Label("rv.einvoice.lookup", systemImage: "arrow.up.right.square").frame(minHeight: 44) }
+                        .font(.subheadline.weight(.semibold))
+                }
                 if draft.items.isEmpty { emptyState } else { receipt }
                 checkRow
-                Button("rv.next") { model.path.append(.assign) }
-                    .buttonStyle(.lantern)
-                    .disabled(draft.items.isEmpty || draft.itemsSubtotal <= 0)
-                    .accessibilityIdentifier("review.next")
+                splitChoice
             }
             .padding(Spacing.lg)
         }
@@ -91,6 +81,18 @@ struct ReceiptReviewView: View {
         .sheet(item: $editing) { ReviewItemEditSheet(draft: draft, lineID: $0.lineID) }
     }
 
+    private var splitChoice: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text("rv.how").font(.headline)
+            SplitChoiceRow(icon: "equal.circle", title: "rv.how.equal", subtitle: "rv.how.equal.sub") { model.choose(.equal) }
+                .disabled(draft.items.isEmpty || draft.itemsSubtotal <= 0 || draft.receiptTotal <= 0)
+                .accessibilityIdentifier("review.splitEqual")
+            SplitChoiceRow(icon: "checklist", title: "rv.how.items", subtitle: "rv.how.items.sub") { model.choose(.items) }
+                .disabled(draft.items.isEmpty || draft.itemsSubtotal <= 0)
+                .accessibilityIdentifier("review.splitItems")
+        }
+    }
+
     @ViewBuilder
     private var totals: some View {
         row("rv.subtotal", Money.string(draft.itemsSubtotal, draft.currency))
@@ -102,7 +104,7 @@ struct ReceiptReviewView: View {
         }
         .accessibilityIdentifier("review.charges")
         ReceiptDivider()
-        row("common.total", Money.string(draft.result.total, draft.currency), bold: true)
+        row("common.total", Money.string(draft.itemsTotal, draft.currency), bold: true)
     }
 
     private func row(_ title: LocalizedStringKey, _ value: String, bold: Bool = false) -> some View {
@@ -117,19 +119,96 @@ struct ReceiptReviewView: View {
     @ViewBuilder
     private var checkRow: some View {
         if let printed = draft.printedTotal {
-            let diff = draft.result.total - printed
-            HStack {
+            let diff = draft.itemsTotal - printed
+            VStack(alignment: .leading, spacing: Spacing.sm) {
                 if diff == 0 {
                     Label("rv.match", systemImage: "checkmark.seal.fill").foregroundStyle(Color(.owed))
                 } else {
                     Label("rv.mismatch \(Money.string(abs(diff), draft.currency))", systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(Color(.owe))
+                    Text("rv.mismatch.body \(Money.string(printed, draft.currency))").font(.footnote).foregroundStyle(Color(.inkSecondary))
+                    Button { model.addDifferenceLine() } label: { Label("rv.difference.add", systemImage: "plus.forwardslash.minus") }
+                        .buttonStyle(.soft)
+                        .accessibilityIdentifier("review.addDifference")
                 }
-                Spacer()
             }
             .font(.subheadline.weight(.semibold))
-            .accessibilityElement(children: .combine)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .contain)
         }
+    }
+}
+
+/// What the scan found: the bill type it read, whether the numbers add up, and how many rows need a look.
+struct ScanResultBanner: View {
+    let reading: BillReading
+    let flagged: Int
+
+    var body: some View {
+        HStack(alignment: .top, spacing: Spacing.md) {
+            Image(systemName: reading.reconciles && flagged == 0 ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
+                .font(.title3)
+                .foregroundStyle(Color(reading.reconciles && flagged == 0 ? .owed : .warn))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(Color(.ink))
+                Text(detail).font(.footnote).foregroundStyle(Color(.inkSecondary))
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(Spacing.md)
+        .background(Color(reading.reconciles && flagged == 0 ? .surfaceWarm : .warnFill), in: .rect(cornerRadius: 14, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+
+    private var kindName: String {
+        if let platform = reading.platform { return platform.displayName }
+        return String(localized: String.LocalizationValue(stringLiteral: "scan.kind.\(reading.kind == .vatInvoice ? "vat" : reading.kind == .eInvoice ? "einvoice" : reading.kind.rawValue)"))
+    }
+
+    private var title: String {
+        reading.reconciles ? String(localized: "rv.banner.ok \(kindName)") : String(localized: "rv.banner.check \(kindName)")
+    }
+
+    private var detail: String {
+        var parts: [String] = []
+        if flagged > 0 { parts.append(String(localized: "ocr.lowconf.banner \(flagged)")) }
+        if reading.warnings.contains(.thousandsShorthand) { parts.append(String(localized: "rv.banner.thousands")) }
+        if reading.warnings.contains(.inclusiveTax) { parts.append(String(localized: "rv.banner.inclusive")) }
+        if reading.warnings.contains(.noPrintedTotal) { parts.append(String(localized: "rv.banner.nototal")) }
+        for case .paymentQRMismatch(let amount) in reading.warnings {
+            parts.append(String(localized: "rv.banner.qr \(Money.string(amount, .vnd))"))
+        }
+        return parts.isEmpty ? String(localized: "rv.banner.ok.detail") : parts.joined(separator: " · ")
+    }
+}
+
+/// One way to split the bill: a full-width button, 64 pt minimum, icon + title + subtitle + chevron.
+private struct SplitChoiceRow: View {
+    let icon: String
+    let title: LocalizedStringKey
+    let subtitle: LocalizedStringKey
+    let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: Spacing.md) {
+                Image(systemName: icon).font(.title2).foregroundStyle(Color(.lanternInk)).frame(width: 32).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.headline).foregroundStyle(Color(.ink))
+                    Text(subtitle).font(.subheadline).foregroundStyle(Color(.inkSecondary))
+                }
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: Spacing.sm)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Color(.inkMeta)).accessibilityHidden(true)
+            }
+            .frame(minHeight: 64)
+            .card()
+            .opacity(isEnabled ? 1 : 0.5)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
     }
 }
 
@@ -140,6 +219,8 @@ extension ChargeKind {
         case .service: "rv.service"
         case .tip: "rv.tip"
         case .discount: "rv.discount"
+        case .shipping: "rv.shipping"
+        case .fee: "rv.fee"
         }
     }
 }

@@ -1,1 +1,1 @@
-chia tiền,tách bill,chia hóa đơn,hóa đơn,nhóm,nợ,VietQR,quét hóa đơn,ăn uống,thanh toán
+tách,tiền,nợ,VietQR,ăn uống,thanh toán,bạn bè,du lịch,chi tiêu,nhà hàng,hội bạn

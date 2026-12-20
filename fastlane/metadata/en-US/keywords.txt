@@ -1,1 +1,1 @@
-bill split,expense,receipt scan,group expense,debt,VietQR,shared cost,restaurant,bill,payment
+expense,group,debt,VietQR,shared cost,restaurant,payment,dinner,friends,roommates,trip

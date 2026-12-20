@@ -257,6 +257,54 @@
         }
       }
     },
+    "adj.allocation": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who pays it"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai chịu"
+          }
+        }
+      }
+    },
+    "adj.allocation.equal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Equally"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia đều"
+          }
+        }
+      }
+    },
+    "adj.allocation.proportional": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By what they had"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theo món"
+          }
+        }
+      }
+    },
     "adj.apply": {
       "localizations": {
         "en": {
@@ -561,6 +609,22 @@
         }
       }
     },
+    "assign.toEqual": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split equally"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia đều"
+          }
+        }
+      }
+    },
     "assign.totals": {
       "localizations": {
         "en": {
@@ -721,6 +785,22 @@
         }
       }
     },
+    "balance.owe.short": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you owe"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bạn nợ"
+          }
+        }
+      }
+    },
     "balance.owed %@": {
       "localizations": {
         "en": {
@@ -749,6 +829,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bạn được nhận"
+          }
+        }
+      }
+    },
+    "balance.owed.short": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "to receive"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "được nhận"
           }
         }
       }
@@ -1393,6 +1489,214 @@
         }
       }
     },
+    "eq.count": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld people · %2$@ shares"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld người · %2$@ phần"
+          }
+        }
+      }
+    },
+    "eq.editTotal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit total"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sửa tổng"
+          }
+        }
+      }
+    },
+    "eq.edited %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edited · receipt says %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã sửa · hóa đơn ghi %@"
+          }
+        }
+      }
+    },
+    "eq.fromReceipt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From the receipt"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theo hóa đơn"
+          }
+        }
+      }
+    },
+    "eq.next": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếp tục"
+          }
+        }
+      }
+    },
+    "eq.none": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick at least one person"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn ít nhất một người"
+          }
+        }
+      }
+    },
+    "eq.resetTotal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the receipt total"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng tổng trên hóa đơn"
+          }
+        }
+      }
+    },
+    "eq.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split equally"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia đều"
+          }
+        }
+      }
+    },
+    "eq.toItems": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split by item instead"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chuyển sang chia theo món"
+          }
+        }
+      }
+    },
+    "eq.total": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total to split"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tổng cần chia"
+          }
+        }
+      }
+    },
+    "eq.weight %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "×%@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "×%@"
+          }
+        }
+      }
+    },
+    "eq.who": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who's in"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai tham gia"
+          }
+        }
+      }
+    },
+    "eq.zero": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a total above 0 ₫"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập tổng lớn hơn 0 ₫"
+          }
+        }
+      }
+    },
     "ex.amount": {
       "localizations": {
         "en": {
@@ -1565,6 +1869,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mô tả"
+          }
+        }
+      }
+    },
+    "ex.items.reference": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items from the receipt, for reference. This expense was split equally."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các món trên hóa đơn, chỉ để tham khảo. Khoản chi này chia đều."
           }
         }
       }
@@ -2486,13 +2806,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Groups"
+            "value": "SplitBill"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nhóm"
+            "value": "Chia Bill"
           }
         }
       }
@@ -2993,6 +3313,86 @@
         }
       }
     },
+    "home.action.collect": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collect by QR"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thu tiền QR"
+          }
+        }
+      }
+    },
+    "home.action.manual": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add by hand"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập tay"
+          }
+        }
+      }
+    },
+    "home.action.scan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan bill"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quét bill"
+          }
+        }
+      }
+    },
+    "home.group.meta %lld %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld people · %lld bills"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld người · %lld bill"
+          }
+        }
+      }
+    },
+    "home.groups": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your groups"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhóm của bạn"
+          }
+        }
+      }
+    },
     "home.navigationTitle": {
       "localizations": {
         "en": {
@@ -3009,6 +3409,38 @@
         }
       }
     },
+    "home.pickGroup": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which group is this for?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bill này của nhóm nào?"
+          }
+        }
+      }
+    },
+    "home.recent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent bills"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bill gần đây"
+          }
+        }
+      }
+    },
     "home.subtitle": {
       "localizations": {
         "en": {
@@ -3021,6 +3453,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nội dung chính của ứng dụng sẽ xuất hiện ở đây."
+          }
+        }
+      }
+    },
+    "home.summary.groups %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld groups"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld nhóm"
+          }
+        }
+      }
+    },
+    "home.summary.owe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You owe"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bạn nợ người khác"
+          }
+        }
+      }
+    },
+    "home.summary.owed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Others owe you"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Người khác nợ bạn"
+          }
+        }
+      }
+    },
+    "home.summary.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your balance"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số dư của bạn"
           }
         }
       }
@@ -3309,6 +3805,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ba số không"
+          }
+        }
+      }
+    },
+    "language.en": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
+          }
+        }
+      }
+    },
+    "language.system": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as phone"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theo máy"
+          }
+        }
+      }
+    },
+    "language.vi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếng Việt"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếng Việt"
           }
         }
       }
@@ -4673,6 +5217,150 @@
         }
       }
     },
+    "rv.banner.check %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: please check"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: cần xem lại"
+          }
+        }
+      }
+    },
+    "rv.banner.inclusive": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VAT is already in the prices"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VAT đã gồm trong giá"
+          }
+        }
+      }
+    },
+    "rv.banner.nototal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No total printed"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bill không in tổng"
+          }
+        }
+      }
+    },
+    "rv.banner.ok %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: everything adds up"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: tổng đã khớp"
+          }
+        }
+      }
+    },
+    "rv.banner.ok.detail": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items, fees and VAT match the printed total."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Món, phí và VAT khớp với tổng in trên bill."
+          }
+        }
+      }
+    },
+    "rv.banner.qr %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The payment QR asks for %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã QR thanh toán ghi %@"
+          }
+        }
+      }
+    },
+    "rv.banner.thousands": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amounts read as thousands"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số tiền hiểu theo nghìn đồng"
+          }
+        }
+      }
+    },
+    "rv.difference.add": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the difference as a line"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm dòng chênh lệch"
+          }
+        }
+      }
+    },
+    "rv.difference.line": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Difference to the printed total"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chênh lệch với tổng in trên bill"
+          }
+        }
+      }
+    },
     "rv.discount": {
       "localizations": {
         "en": {
@@ -4685,6 +5373,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Giảm giá"
+          }
+        }
+      }
+    },
+    "rv.einvoice.lookup": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the tax office lookup"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở trang tra cứu hóa đơn"
           }
         }
       }
@@ -4717,6 +5421,102 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chưa có món nào"
+          }
+        }
+      }
+    },
+    "rv.fee": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Platform fee"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phí dịch vụ app"
+          }
+        }
+      }
+    },
+    "rv.how": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How do you want to split?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia thế nào?"
+          }
+        }
+      }
+    },
+    "rv.how.equal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split the total equally"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia đều tổng tiền"
+          }
+        }
+      }
+    },
+    "rv.how.equal.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everyone pays the same, households by weight"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mỗi người trả như nhau, hộ theo tỉ lệ"
+          }
+        }
+      }
+    },
+    "rv.how.items": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split by item"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia theo món"
+          }
+        }
+      }
+    },
+    "rv.how.items.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap who had what"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạm ai ăn gì"
           }
         }
       }
@@ -4801,18 +5601,18 @@
         }
       }
     },
-    "rv.next": {
+    "rv.mismatch.body %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Assign items"
+            "value": "The bill says %@. Fix a row, or add the difference so the split matches what was paid."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chia món"
+            "value": "Bill ghi %@. Sửa dòng sai, hoặc thêm dòng chênh lệch để tổng chia khớp số đã trả."
           }
         }
       }
@@ -4909,6 +5709,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phí dịch vụ"
+          }
+        }
+      }
+    },
+    "rv.shipping": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delivery fee"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phí giao hàng"
           }
         }
       }
@@ -5046,13 +5862,29 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Capture"
+            "value": "Scan with camera"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chụp"
+            "value": "Chụp bill"
+          }
+        }
+      }
+    },
+    "scan.capture.qr": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan the invoice or its QR"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chụp hóa đơn hoặc mã QR"
           }
         }
       }
@@ -5105,6 +5937,22 @@
         }
       }
     },
+    "scan.file": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-invoice file"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File HĐ điện tử"
+          }
+        }
+      }
+    },
     "scan.flash": {
       "localizations": {
         "en": {
@@ -5137,18 +5985,290 @@
         }
       }
     },
-    "scan.photos": {
+    "scan.kind.auto": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Photos"
+            "value": "Detect"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ảnh"
+            "value": "Tự nhận diện"
+          }
+        }
+      }
+    },
+    "scan.kind.auto.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SplitBill tells a thermal receipt, a VAT invoice, an e-invoice and a delivery app screenshot apart, then reads items, service fee, VAT and discounts."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App tự biết đây là bill in nhiệt, hóa đơn VAT, hóa đơn điện tử hay ảnh chụp app giao đồ ăn, rồi đọc món, phí phục vụ, VAT và giảm giá."
+          }
+        }
+      }
+    },
+    "scan.kind.cafe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Café, milk tea"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cà phê, trà sữa"
+          }
+        }
+      }
+    },
+    "scan.kind.cafe.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size and sugar lines are skipped; a paid topping goes with its drink."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ qua dòng size, đá, đường; topping có tiền được tính vào món của người uống."
+          }
+        }
+      }
+    },
+    "scan.kind.delivery": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grab, ShopeeFood, Be"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grab, ShopeeFood, Be"
+          }
+        }
+      }
+    },
+    "scan.kind.delivery.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a screenshot of the order. Delivery and platform fees are split equally, food discounts by what each person ate."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn ảnh chụp đơn hàng. Phí ship, phí nền tảng chia đều, giảm giá món chia theo món mỗi người ăn."
+          }
+        }
+      }
+    },
+    "scan.kind.einvoice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-invoice"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HĐ điện tử"
+          }
+        }
+      }
+    },
+    "scan.kind.einvoice.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the XML or PDF file from the email for an exact read, or scan the printed invoice and its QR."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở file XML hoặc PDF trong email để đọc chính xác, hoặc chụp hóa đơn in và mã QR tra cứu."
+          }
+        }
+      }
+    },
+    "scan.kind.handwritten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hand-written"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bill viết tay"
+          }
+        }
+      }
+    },
+    "scan.kind.handwritten.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Street-stall bills: 150 is read as 150.000 đ. Every row is marked for a quick check."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bill quán vỉa hè: số 150 được hiểu là 150.000đ. Mọi dòng được đánh dấu để bạn xem nhanh."
+          }
+        }
+      }
+    },
+    "scan.kind.restaurant": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurant"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhà hàng, quán"
+          }
+        }
+      }
+    },
+    "scan.kind.restaurant.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thermal receipts, even faded or curled. Service fee, VAT and discounts are kept apart so they are split fairly."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bill in nhiệt, kể cả bị mờ hay cong. Phí phục vụ, VAT, giảm giá được tách riêng để chia đúng tỉ lệ."
+          }
+        }
+      }
+    },
+    "scan.kind.supermarket": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supermarket"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siêu thị"
+          }
+        }
+      }
+    },
+    "scan.kind.supermarket.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barcodes, weighed goods and line discounts are handled."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ mã vạch, đọc được hàng cân ký và dòng khuyến mãi."
+          }
+        }
+      }
+    },
+    "scan.kind.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What kind of bill?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loại bill nào?"
+          }
+        }
+      }
+    },
+    "scan.kind.vat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VAT invoice"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hóa đơn VAT"
+          }
+        }
+      }
+    },
+    "scan.kind.vat.hint": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reads the table: item, unit, quantity, price, amount, and the 8% or 10% VAT."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đọc bảng: tên hàng, ĐVT, số lượng, đơn giá, thành tiền và thuế suất 8% hoặc 10%."
+          }
+        }
+      }
+    },
+    "scan.photos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From photos"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Từ thư viện"
           }
         }
       }
@@ -5169,18 +6289,66 @@
         }
       }
     },
-    "scan.title": {
+    "scan.tip.flat": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scan receipt"
+            "value": "Lay it flat in good light; avoid the flash on glossy paper."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quét hóa đơn"
+            "value": "Để bill phẳng, đủ sáng; tránh đèn flash trên giấy bóng."
+          }
+        }
+      }
+    },
+    "scan.tip.long": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A long bill? Take several photos from top to bottom, the overlap is removed."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bill dài? Chụp nhiều tấm từ trên xuống, phần trùng sẽ tự bỏ."
+          }
+        }
+      }
+    },
+    "scan.tip.qr": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the QR on the bill in the photo: its amount checks the total."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chụp cả mã QR trên bill: số tiền trong mã giúp kiểm tra tổng."
+          }
+        }
+      }
+    },
+    "scan.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan a bill"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quét bill"
           }
         }
       }
@@ -5585,6 +6753,22 @@
         }
       }
     },
+    "settings.general": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language and splitting"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngôn ngữ và cách chia"
+          }
+        }
+      }
+    },
     "settings.help": {
       "localizations": {
         "en": {
@@ -5597,6 +6781,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trợ giúp & FAQ"
+          }
+        }
+      }
+    },
+    "settings.language": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngôn ngữ"
           }
         }
       }
@@ -5697,6 +6897,54 @@
         }
       }
     },
+    "settings.rounding": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Round shares"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Làm tròn phần chia"
+          }
+        }
+      }
+    },
+    "settings.rounding.footer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For VND bills: each share is rounded and whoever paid takes the odd part, so the total stays exact."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Với bill VND: mỗi phần được làm tròn, người trả tiền chịu phần lẻ, nên tổng vẫn đúng."
+          }
+        }
+      }
+    },
+    "settings.rounding.none": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exact"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không làm tròn"
+          }
+        }
+      }
+    },
     "settings.share": {
       "localizations": {
         "en": {
@@ -5789,6 +7037,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xem các gói"
+          }
+        }
+      }
+    },
+    "split.round.body %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The odd part goes to %@, who paid."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phần lẻ tính cho %@, người đã trả."
+          }
+        }
+      }
+    },
+    "split.round.body.multi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The odd part goes to the largest share."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phần lẻ tính cho người có phần lớn nhất."
+          }
+        }
+      }
+    },
+    "split.round.title %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Round to %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Làm tròn %@"
           }
         }
       }
@@ -6150,13 +7446,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jade"
+            "value": "Amber"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ngọc"
+            "value": "Cam"
           }
         }
       }
@@ -6166,13 +7462,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lantern"
+            "value": "Green"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đèn lồng"
+            "value": "Xanh lá"
           }
         }
       }
@@ -6182,13 +7478,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plum"
+            "value": "Purple"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mận"
+            "value": "Tím"
           }
         }
       }
@@ -6198,13 +7494,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sky"
+            "value": "Blue"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trời"
+            "value": "Xanh dương"
           }
         }
       }
@@ -6241,6 +7537,22 @@
         }
       }
     },
+    "widget.brand": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SplitBill"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia Bill"
+          }
+        }
+      }
+    },
     "widget.description": {
       "localizations": {
         "en": {
@@ -6273,6 +7585,86 @@
         }
       }
     },
+    "widget.lock.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you are owed across groups; tap to scan a bill."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số tiền được nhận ở mọi nhóm; chạm để quét bill."
+          }
+        }
+      }
+    },
+    "widget.lock.name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balance"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Số dư"
+          }
+        }
+      }
+    },
+    "widget.lock.open": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "chưa trả"
+          }
+        }
+      }
+    },
+    "widget.lock.tap": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to scan"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chạm để quét"
+          }
+        }
+      }
+    },
+    "widget.lock.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SplitBill"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chia Bill"
+          }
+        }
+      }
+    },
     "widget.name": {
       "localizations": {
         "en": {
@@ -6300,7 +7692,7 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bạn cần trả"
+            "value": "Bạn nợ"
           }
         }
       }
@@ -6310,13 +7702,77 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You are owed"
+            "value": "To receive"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bạn được nhận"
+            "value": "Được nhận"
+          }
+        }
+      }
+    },
+    "widget.scan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan bill"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quét bill"
+          }
+        }
+      }
+    },
+    "widget.scan.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens SplitBill's bill scanner in one tap."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở màn quét bill chỉ với một chạm."
+          }
+        }
+      }
+    },
+    "widget.scan.name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan a bill"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quét bill"
+          }
+        }
+      }
+    },
+    "widget.scan.sub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the camera"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở thẳng camera"
           }
         }
       }

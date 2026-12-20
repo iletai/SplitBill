@@ -1,0 +1,57 @@
+{
+ "id": "mart-05",
+ "kind": "supermarket",
+ "style": "thermal",
+ "lines": [
+  "LOTTE MART Q.7",
+  "Đ/c: 45 Nguyễn Huệ, Q.1",
+  "MST: 0104918404-123",
+  "HÓA ĐƠN BÁN LẺ",
+  "20/12/2026 18:40  Quầy 03  NV: 0123",
+  "Mặt hàng        SL   Đ.Giá     T.Tiền",
+  "----------------------------------------",
+  "8938505974101 Trứng gà Ba Huân hộp 10",
+  "                       1  33.000  33.000",
+  "KM giảm 10%                       -3.300",
+  "8936017364110 Bánh Oreo socola 133g",
+  "                       2  25.900  51.800",
+  "8934563138165 Mì Hảo Hảo tôm chua cay",
+  "                         1  4.500  4.500",
+  "KM giảm 10%                         -400",
+  "Táo Envy 0,63 kg x 189.000 119.100",
+  "----------------------------------------",
+  "Tổng tiền hàng:                  208.400",
+  "Tổng thanh toán:                 204.700",
+  "Tiền mặt:                        500.000",
+  "Tiền thừa:                       295.300",
+  "Điểm tích lũy: 12",
+  "Cảm ơn quý khách"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Trứng gà Ba Huân hộp 10",
+    "qty": 1,
+    "price": 33000
+   },
+   {
+    "name": "Bánh Oreo socola 133g",
+    "qty": 2,
+    "price": 51800
+   },
+   {
+    "name": "Mì Hảo Hảo tôm chua cay",
+    "qty": 1,
+    "price": 4500
+   },
+   {
+    "name": "Táo Envy",
+    "qty": 1,
+    "price": 119100
+   }
+  ],
+  "total": 204700,
+  "charges": -3700
+ },
+ "notes": ""
+}

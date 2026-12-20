@@ -1,0 +1,66 @@
+{
+ "id": "restaurant-06",
+ "kind": "restaurant",
+ "style": "thermal",
+ "lines": [
+  "BBQ GOGI HOUSE",
+  "123 Nguyễn Trãi, P.2, Q.5, TP.HCM",
+  "ĐT: 028 3838 1234",
+  "MST: 0312345678",
+  "PHIẾU THANH TOÁN",
+  "Số HĐ: HD97104",
+  "Bàn: 14   Giờ vào: 19:52",
+  "----------------------------------------",
+  "1 Gà nướng mật ong               189.000",
+  "2 Gỏi cuốn tôm thịt              110.000",
+  "2 Rau nấm thập cẩm               138.000",
+  "13 Bia Heineken                  455.000",
+  "3 Sting dâu                       60.000",
+  "3 Pepsi                           75.000",
+  "----------------------------------------",
+  "Tạm tính:                      1.027.000",
+  "Voucher thành viên:              -50.000",
+  "TỔNG CỘNG:                      977.000đ",
+  "Tiền khách đưa:                1.000.000",
+  "Tiền thối lại:                    23.000",
+  "Wifi: lauphan123",
+  "Cảm ơn quý khách - Hẹn gặp lại!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Gà nướng mật ong",
+    "qty": 1,
+    "price": 189000
+   },
+   {
+    "name": "Gỏi cuốn tôm thịt",
+    "qty": 2,
+    "price": 110000
+   },
+   {
+    "name": "Rau nấm thập cẩm",
+    "qty": 2,
+    "price": 138000
+   },
+   {
+    "name": "Bia Heineken",
+    "qty": 13,
+    "price": 455000
+   },
+   {
+    "name": "Sting dâu",
+    "qty": 3,
+    "price": 60000
+   },
+   {
+    "name": "Pepsi",
+    "qty": 3,
+    "price": 75000
+   }
+  ],
+  "total": 977000,
+  "charges": -50000
+ },
+ "notes": ""
+}

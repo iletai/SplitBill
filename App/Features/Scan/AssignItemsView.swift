@@ -28,6 +28,11 @@ struct AssignItemsView: View {
         .safeAreaInset(edge: .bottom) { tray }
         .navigationTitle("assign.title")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("assign.toEqual") { model.choose(.equal, replacing: true) }.accessibilityIdentifier("assign.toEqual")
+            }
+        }
         .sheet(item: $splitLine) { line in ItemSharesSheet(draft: draft, lineID: line.id) }
         .sheet(isPresented: $showBreakdown) { BreakdownSheet(draft: draft) }
     }
@@ -74,6 +79,7 @@ struct AssignItemsView: View {
                     .accessibilityIdentifier("assign.done")
             }
             Text("assign.includes").font(.caption).foregroundStyle(Color(.inkMeta))
+            RoundingToggle(draft: draft)
             if typeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: Spacing.sm) { ForEach(draft.people) { trayRow($0, shares) } }
             } else {

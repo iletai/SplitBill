@@ -1,0 +1,73 @@
+{
+ "id": "restaurant-04",
+ "kind": "restaurant",
+ "style": "thermal",
+ "lines": [
+  "BBQ GOGI HOUSE",
+  "123 Nguyen Trai, P.2, Q.5, TP.HCM",
+  "DT: 028 3838 1234",
+  "MST: 0312345678",
+  "PHIEU THANH TOAN",
+  "So HD: HD04510",
+  "Ban: 8   Gio vao: 19:37",
+  "----------------------------------------",
+  "Ten mon         SL   D.Gia    T.Tien",
+  "Goi cuon tom thit          1  55.000  55.000",
+  "Lau thai hai san         2  329.000  658.000",
+  "Long bo nuong              1  99.000  99.000",
+  "Canh chua ca               1  79.000  79.000",
+  "Coca Cola                 4  25.000  100.000",
+  "Khan lanh                    3  3.000  9.000",
+  "Bia Sai Gon xanh         15  22.000  330.000",
+  "----------------------------------------",
+  "Tam tinh:                      1.330.000",
+  "Phi phuc vu 10%:                 133.000",
+  "TONG CONG:                    1.463.000d",
+  "Tien khach dua:                1.500.000",
+  "Tien thoi lai:                    37.000",
+  "Wifi: lauphan123",
+  "Cam on quy khach - Hen gap lai!"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Goi cuon tom thit",
+    "qty": 1,
+    "price": 55000
+   },
+   {
+    "name": "Lau thai hai san",
+    "qty": 2,
+    "price": 658000
+   },
+   {
+    "name": "Long bo nuong",
+    "qty": 1,
+    "price": 99000
+   },
+   {
+    "name": "Canh chua ca",
+    "qty": 1,
+    "price": 79000
+   },
+   {
+    "name": "Coca Cola",
+    "qty": 4,
+    "price": 100000
+   },
+   {
+    "name": "Khan lanh",
+    "qty": 3,
+    "price": 9000
+   },
+   {
+    "name": "Bia Sai Gon xanh",
+    "qty": 15,
+    "price": 330000
+   }
+  ],
+  "total": 1463000,
+  "charges": 133000
+ },
+ "notes": ""
+}

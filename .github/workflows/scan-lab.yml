@@ -1,0 +1,89 @@
+name: Scan Lab
+
+# Bill reading quality, on every push that touches the reader: the core test suite (41 corpus bills read from text,
+# perfect and noisy, plus e-invoice XML and payment QR), then the real Vision pipeline on rendered photos of the
+# same bills (easy + hard shot each). The report lands on the run page and as the `scan-lab` artifact.
+on:
+  push:
+    branches: ['feature/**', develop]
+    paths: ['Packages/SplitBillCore/**', 'scripts/scan-lab/**', '.github/workflows/scan-lab.yml']
+  pull_request:
+    paths: ['Packages/SplitBillCore/**', 'scripts/scan-lab/**']
+  workflow_dispatch:
+
+concurrency:
+  group: scan-lab-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  core-tests:
+    name: SplitBillCore tests
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90  # v1
+        with:
+          xcode-version: latest-stable
+      - name: swift test
+        working-directory: Packages/SplitBillCore
+        run: |
+          set -o pipefail
+          swift test 2>&1 | tee ../../core-tests.log
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## SplitBillCore tests"
+            echo '```'
+            grep -E "✘|error:|failed|passed after|Test run with" core-tests.log | head -150 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-tests-log
+          path: core-tests.log
+
+  ocr-lab:
+    name: Vision OCR on rendered bills
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90  # v1
+        with:
+          xcode-version: latest-stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow numpy
+      - name: Fonts with Vietnamese glyphs (OFL, Google Fonts)
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/google/fonts /tmp/gf
+          git -C /tmp/gf sparse-checkout set ofl/ibmplexmono ofl/notosans ofl/patrickhand
+          mkdir -p /tmp/fonts
+          cp /tmp/gf/ofl/ibmplexmono/IBMPlexMono-Regular.ttf /tmp/gf/ofl/ibmplexmono/IBMPlexMono-Bold.ttf /tmp/fonts/
+          cp "/tmp/gf/ofl/notosans/NotoSans[wdth,wght].ttf" /tmp/fonts/NotoSans.ttf
+          cp /tmp/gf/ofl/patrickhand/PatrickHand-Regular.ttf /tmp/fonts/
+      - name: Render photos
+        run: python3 scripts/scan-lab/render.py /tmp/fonts build/scan-lab/photos
+      - name: Build the harness (app's Vision pipeline + BillReader)
+        run: |
+          mkdir -p build/scan-lab/harness
+          cp scripts/scan-lab/ocr.swift build/scan-lab/harness/main.swift
+          swiftc -O -swift-version 6 -o build/scan-lab/ocr build/scan-lab/harness/main.swift $(find Packages/SplitBillCore/Sources -name '*.swift')
+      - name: Read every photo
+        run: build/scan-lab/ocr build/scan-lab/photos/*.jpg > build/scan-lab/results.jsonl
+      - name: Score
+        run: |
+          python3 scripts/scan-lab/score.py build/scan-lab/results.jsonl build/scan-lab/report.md --min 0.95
+          cat build/scan-lab/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scan-lab
+          path: build/scan-lab

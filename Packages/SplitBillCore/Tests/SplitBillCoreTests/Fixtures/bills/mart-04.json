@@ -1,0 +1,46 @@
+{
+ "id": "mart-04",
+ "kind": "supermarket",
+ "style": "thermal",
+ "lines": [
+  "CIRCLE K VIỆT NAM",
+  "Đ/c: 45 Nguyễn Huệ, Q.1",
+  "MST: 0104918404-123",
+  "HÓA ĐƠN BÁN LẺ",
+  "20/12/2026 18:40  Quầy 03  NV: 0123",
+  "Mặt hàng        SL   Đ.Giá     T.Tiền",
+  "----------------------------------------",
+  "Kem đánh răng P/S 230g       2 x 36.500 73.000",
+  "Nước ngọt Coca Cola 1.5L     4 x 21.000 84.000",
+  "Mì Hảo Hảo tôm chua cay       4 x 4.500 18.000",
+  "----------------------------------------",
+  "Tổng tiền hàng:                  175.000",
+  "Tổng thanh toán:                 175.000",
+  "Tiền mặt:                        500.000",
+  "Tiền thừa:                       325.000",
+  "Điểm tích lũy: 12",
+  "Cảm ơn quý khách"
+ ],
+ "expected": {
+  "items": [
+   {
+    "name": "Kem đánh răng P/S 230g",
+    "qty": 2,
+    "price": 73000
+   },
+   {
+    "name": "Nước ngọt Coca Cola 1.5L",
+    "qty": 4,
+    "price": 84000
+   },
+   {
+    "name": "Mì Hảo Hảo tôm chua cay",
+    "qty": 4,
+    "price": 18000
+   }
+  ],
+  "total": 175000,
+  "charges": 0
+ },
+ "notes": ""
+}

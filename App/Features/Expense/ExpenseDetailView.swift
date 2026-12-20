@@ -51,7 +51,15 @@ struct ExpenseDetailView: View {
                     Text(expense.date, format: .dateTime.day().month().year()).font(.subheadline).foregroundStyle(Color(.inkSecondary))
                 }
                 .frame(maxWidth: .infinity)
-                if !payload.items.isEmpty { receiptSheet(payload) }
+                if !payload.items.isEmpty {
+                    VStack(spacing: Spacing.xs) {
+                        receiptSheet(payload)
+                        // An equal split keeps the scanned lines for reference; nobody is assigned to them.
+                        if expense.mode != .items {
+                            Text("ex.items.reference").font(.footnote).foregroundStyle(Color(.inkSecondary))
+                        }
+                    }
+                }
                 paidCard(payload)
                 sharesCard(payload)
                 if !expense.note.isEmpty { Text(expense.note).card().frame(maxWidth: .infinity, alignment: .leading) }
